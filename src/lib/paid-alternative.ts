@@ -16,7 +16,7 @@
 // reorders anything. When the cheapest store already pays, nothing is added.
 // ─────────────────────────────────────────────────────────────────────────────
 import { REGION_BY_CODE, type RegionCode } from "@/site";
-import { amazonItemUrl, buyLink, ebayAffiliateUrl, PARTNERS, partnerProductUrl, storePays, subId } from "./affiliate";
+import { amazonPricedUrl, buyLink, ebayAffiliateUrl, PARTNERS, partnerProductUrl, storePays, subId } from "./affiliate";
 import { amazonLive } from "@/lib/amazon-live";
 import { getPartnerPrices, storeName } from "./data";
 import { lowestOrderable } from "./history";
@@ -57,7 +57,7 @@ export function paidAlternativeFor(f: Product, region: RegionCode, ebay: EbayPic
   const out: PaidCandidate[] = [];
   if (ebay) out.push({ name: "eBay", p: ebay.p, href: ebayAffiliateUrl(ebay.u, sub), source: "ebay", note: ebay.sh ? "incl. postage" : "free postage" });
   const az = amazonLive(f.ean, region);
-  const azUrl = az && amazonItemUrl(az.asin, region, sub);
+  const azUrl = az && amazonPricedUrl(az, region, sub);
   if (az && azUrl) out.push({ name: "Amazon", p: az.p, href: azUrl, source: "amazon", at: az.at, note: REGION_BY_CODE[region].amazonHost?.replace("www.", "") });
   const feeds = getPartnerPrices();
   for (const p of PARTNERS.filter((x) => x.regions.includes(region))) {

@@ -26,6 +26,6 @@ test("the deals card keeps the prompt rules: once a visit, one slot with the rat
   assert.match(src, /rel="sponsored nofollow noopener"/);
   assert.match(src, /Ad · /);
   const lib = readFileSync(new URL("../src/lib/deal-picks.ts", import.meta.url), "utf8");
-  assert.match(lib, /amazonItemUrl\(/);
+  assert.match(lib, /amazonPricedUrl\(/);
   assert.doesNotMatch(lib, /amazonSearchUrl|\/deals|\/gp\/goldbox/);
 });

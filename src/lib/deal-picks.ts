@@ -10,7 +10,7 @@
 //   • eBay to fill: the daily import's live Buy It Now matches (a photo and a delivered price), most-stocked first.
 //   • Nothing is invented: no "was" price, no saving of ours, no countdown. Server-only: reads data/ at build.
 import type { RegionCode } from "@/site";
-import { amazonItemUrl, ebayAffiliateUrl, subId } from "./affiliate";
+import { amazonPricedUrl, ebayAffiliateUrl, subId } from "./affiliate";
 import { AMAZON_CLOCK, amazonLive } from "./amazon-live";
 import { getEbay, popularIn } from "./data";
 import { money } from "./format";
@@ -50,7 +50,7 @@ export function dealPicksFor(region: RegionCode): DealPicks {
     if (!f.img) continue;
     const a = amazonLive(f.ean, region);
     if (!a) continue;
-    const href = amazonItemUrl(a.asin, region, subId(region, "deals-popup-amazon", f.ean));
+    const href = amazonPricedUrl(a, region, subId(region, "deals-popup-amazon", f.ean));
     if (!href) continue;
     amazon.push({
       id: f.ean, brand: "amazon", name: f.name, img: f.img, price: money(a.p, region), href, at: a.at,

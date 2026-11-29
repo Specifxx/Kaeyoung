@@ -11,6 +11,8 @@ import type { RegionCode } from "@/site";
 export interface AmazonLive {
   /** Amazon's own item, for a /dp/ link instead of a search */
   asin: string;
+  /** Amazon's own vended link to it (detailPageURL), kept exactly as returned: see amazonVendedUrl */
+  u?: string;
   /** new, in stock, in the region's currency, in minor units */
   p: number;
   /** ISO time the price was fetched */
@@ -22,7 +24,7 @@ export interface AmazonLive {
   /** when Amazon's deal ends: the browser hides the saving and badge after it */
   until?: string;
 }
-export interface AmazonLiveFile { fetchedAt: string; prices: Record<string, { asin: string; p: number; off?: number; deal?: string; until?: string }> }
+export interface AmazonLiveFile { fetchedAt: string; prices: Record<string, { asin: string; u?: string; p: number; off?: number; deal?: string; until?: string }> }
 
 /** The clock an Amazon price's "as of" time is shown in: the region's own. */
 export const AMAZON_CLOCK: Partial<Record<RegionCode, { timeZone: string; label: string }>> = {
@@ -59,5 +61,5 @@ function fileFor(region: RegionCode): AmazonLiveFile | null {
 export function amazonLive(ean: string, region: RegionCode): AmazonLive | null {
   const f = fileFor(region);
   const e = f?.prices[ean];
-  return e ? { asin: e.asin, p: e.p, at: f!.fetchedAt, ...(e.off ? { off: e.off } : {}), ...(e.deal ? { deal: e.deal } : {}), ...(e.until ? { until: e.until } : {}) } : null;
+  return e ? { asin: e.asin, ...(e.u ? { u: e.u } : {}), p: e.p, at: f!.fetchedAt, ...(e.off ? { off: e.off } : {}), ...(e.deal ? { deal: e.deal } : {}), ...(e.until ? { until: e.until } : {}) } : null;
 }
