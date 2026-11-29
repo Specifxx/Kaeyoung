@@ -62,7 +62,8 @@ Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*
 ## Money
 
 - Affiliate tags are added at build (`src/lib/affiliate.ts`): `ky-<region>-<placement>-<ean>` in EPN `customid`,
-  Amazon `ascsubtag` and the retailers' `{sub}`; stores get `utm_source=kaeyoung.com`.
+  Amazon `ascsubtag` and the retailers' `{sub}`; stores get `utm_source=kaeyoung.com`. A row with an Amazon API price links Amazon's own
+  vended URL exactly as returned, no ascsubtag added (`amazonPricedUrl`; 2026-11-29): only vended links count toward the API limit.
 - **No banner ads** (owner, 2026-10-30: "cut down on the banner ads … a really nice website"): no eBay strips, no
   AdSense, no nav ad boxes, no side rails (owner, 2026-11-13: off, and replaced). **One exception, which the owner asked for
   explicitly on 2026-11-13: ONE native in-content block per page** (`InlineAds.tsx`, `lib/side-rails.ts`, static

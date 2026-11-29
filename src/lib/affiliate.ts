@@ -155,18 +155,18 @@ export function amazonItemUrl(asin: string, region: RegionCode, sub: string): st
 export function amazonVendedUrl(url: string | undefined, asin: string, region: RegionCode): string | null {
   const tag = amazonTag(region);
   const h = REGION_BY_CODE[region].amazonHost;
-  if (!url || !tag || !h) return null;
+  if (!url || !tag || !h || !/^[A-Z0-9]{10}$/.test(asin)) return null;
   let u: URL;
   try {
     u = new URL(url);
   } catch {
     return null;
   }
-  if (u.protocol !== "https:" || u.host !== h || !u.pathname.includes(`/dp/${asin}`) || u.searchParams.get("tag") !== tag) return null;
+  if (u.protocol !== "https:" || u.host !== h || !new RegExp(`/dp/${asin}(?:[/?]|$)`).test(u.pathname) || u.searchParams.get("tag") !== tag) return null;
   return url;
 }
 
-/** An Amazon-priced item's link: Amazon's vended URL when the build kept one, else our tagged /dp/ link. */
+/** An Amazon-priced item's link: Amazon's vended URL when the build kept one (then `sub` is not added), else our tagged /dp/ link with `sub`. */
 export function amazonPricedUrl(found: { asin: string; u?: string }, region: RegionCode, sub: string): string | null {
   return amazonVendedUrl(found.u, found.asin, region) ?? amazonItemUrl(found.asin, region, sub);
 }
