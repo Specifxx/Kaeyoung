@@ -74,7 +74,7 @@ async function region(code: RegionCode, products: Product[]) {
       const cents = Math.round(pick.amount * 100);
       const ref = median(x.offers.map((o) => o.p));
       if (ref && (cents < ref * 0.6 || cents > ref * 1.6)) continue;
-      prices[x.p.ean] = { asin: it.asin, p: cents, ...(pick.off ? { off: pick.off } : {}), ...(pick.deal ? { deal: pick.deal } : {}), ...(pick.until ? { until: pick.until } : {}) };
+      prices[x.p.ean] = { asin: it.asin, ...(it.detailPageURL ? { u: it.detailPageURL } : {}), p: cents, ...(pick.off ? { off: pick.off } : {}), ...(pick.deal ? { deal: pick.deal } : {}), ...(pick.until ? { until: pick.until } : {}) };
     }
   }
   if (!Object.keys(prices).length) return console.log(`Amazon prices ${code}: none (${api.calls()} calls).`);

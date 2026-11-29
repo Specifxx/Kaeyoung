@@ -145,6 +145,32 @@ export function amazonItemUrl(asin: string, region: RegionCode, sub: string): st
   return `https://${h}/dp/${asin}?tag=${encodeURIComponent(tag)}&ascsubtag=${encodeURIComponent(sub)}`;
 }
 
+/**
+ * The link to an item whose price the Creators API gave us: the API's own detailPageURL, EXACTLY as Amazon returned
+ * it (owner, 2026-11-29). Amazon counts only clicks on its vended links ("retain all the URL parameters", "do not
+ * edit"; linkCode=ogi marks them) toward the shipped revenue that sets our daily API limit after the first 30 days,
+ * so nothing is added, not even ascsubtag. It is used only when it is https, on the region's own Amazon, for this
+ * ASIN and carries our own tag; otherwise our usual tagged /dp/ link stands in.
+ */
+export function amazonVendedUrl(url: string | undefined, asin: string, region: RegionCode): string | null {
+  const tag = amazonTag(region);
+  const h = REGION_BY_CODE[region].amazonHost;
+  if (!url || !tag || !h) return null;
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" || u.host !== h || !u.pathname.includes(`/dp/${asin}`) || u.searchParams.get("tag") !== tag) return null;
+  return url;
+}
+
+/** An Amazon-priced item's link: Amazon's vended URL when the build kept one, else our tagged /dp/ link. */
+export function amazonPricedUrl(found: { asin: string; u?: string }, region: RegionCode, sub: string): string | null {
+  return amazonVendedUrl(found.u, found.asin, region) ?? amazonItemUrl(found.asin, region, sub);
+}
+
 export function amazonSearchUrl(query: string, region: RegionCode, sub: string): string | null {
   const tag = amazonTag(region);
   const h = REGION_BY_CODE[region].amazonHost;

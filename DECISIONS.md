@@ -2052,3 +2052,20 @@ Prompt rules kept: once a visit, sharing the visit's one prompt slot with the ra
 nine seconds on the page, never while typing or over another dialog; ✕ and Escape close it (for the visit during Black
 Friday, for a week after). Premium members never see it where Premium exists. The rate card's "we don't run pop-ups" line
 became "We keep ads light", so it stays true. Released urgently on the owner's word.
+
+## 2026-11-29: Amazon-priced rows link Amazon's own vended URL, unchanged
+
+The owner asked Amazon for a higher Creators API limit. Amazon's "API rates" page sets it by formula: 8,640 requests a
+day for a credential's first 30 days (the US one ends about 8 December), then one a day per US$0.05 of shipped revenue
+"from orders resulting from clicks through links you created using Creators API", provided we "retain all the URL
+parameters that the API returns" and "do not edit any of the URL parameters" (best practices: "alterations of any kind
+to vended links will lead to missing attribution"). Our priced rows linked a /dp/ URL we built ourselves (tag and
+ascsubtag, no `linkCode=ogi`), so those sales most likely never counted, and the limit after 8 December could fall far
+below what this site and its sisters use.
+
+So `fetch-amazon-prices.ts` keeps each item's `detailPageURL` beside its price (`u`, git-ignored with it), and every
+row that shows an Amazon price (the price table, the quick view's tagged link, the paid alternative, the deals card)
+links it exactly as returned (`amazonPricedUrl` / `amazonVendedUrl` in `lib/affiliate.ts`): https, the region's own
+Amazon, this ASIN, our own tag, or our usual tagged /dp/ link stands in. Nothing is appended, so those clicks lose
+`ascsubtag`; the earnings reader groups by tracking ID, never by sub-tag, so no report changes. Unpriced Amazon links
+(search links, the ad block's tiles, "Check Amazon") are not API-vended and keep their sub-tags.

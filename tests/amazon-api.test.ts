@@ -183,3 +183,17 @@ test("both Amazon scripts spend only amazonBudget and run accounts with byAccoun
     assert.doesNotMatch(src, /process\.env\.AMAZON_(SEARCH_BUDGET|BUILD_CALLS)/, f);
   }
 });
+
+test("a priced Amazon row links Amazon's vended URL unchanged, so the sale counts toward the API limit", async () => {
+  const { amazonPricedUrl, amazonVendedUrl } = await import("../src/lib/affiliate");
+  const tag = new URL(amazonItemUrl("B0199980K4", "US", "x")!).searchParams.get("tag")!;
+  const vended = `https://www.amazon.com/dp/B0199980K4?tag=${tag}&linkCode=ogi&language=en_US&th=1&psc=1`;
+  assert.equal(amazonVendedUrl(vended, "B0199980K4", "US"), vended);
+  assert.equal(amazonPricedUrl({ asin: "B0199980K4", u: vended }, "US", "sub"), vended);
+  // Another tag, another ASIN, another store, plain http or no URL: our own tagged link instead.
+  assert.equal(amazonVendedUrl(vended.replace(tag, "someone-20"), "B0199980K4", "US"), null);
+  assert.equal(amazonVendedUrl(vended, "B000000000", "US"), null);
+  assert.equal(amazonVendedUrl(vended, "B0199980K4", "UK"), null);
+  assert.equal(amazonVendedUrl(vended.replace("https:", "http:"), "B0199980K4", "US"), null);
+  assert.equal(amazonPricedUrl({ asin: "B0199980K4" }, "US", "sub"), amazonItemUrl("B0199980K4", "US", "sub"));
+});
