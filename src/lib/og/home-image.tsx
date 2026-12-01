@@ -42,7 +42,7 @@ export interface HomeImageOpts {
   line1: string;
   /** "Pay less." */
   line2: string;
-  /** "Korean skincare prices from real K-beauty stores, side by side." */
+  /** "Skincare and beauty prices from real beauty stores, side by side." */
   blurb: string;
   domain: string;
 }

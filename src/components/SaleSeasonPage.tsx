@@ -16,7 +16,7 @@ export function saleMetadata(slug: SaleSlug): Metadata {
   const y = year(slug);
   return {
     title: `K-beauty ${saleHeading(slug, y)}`,
-    description: `${SALE_SEASONS[slug].name} ${y} Korean skincare deals: in stock today where the cheapest store is at least 10% under the dearest. Same barcode, same size, per region, updated daily.`,
+    description: `${SALE_SEASONS[slug].name} ${y} skincare and beauty deals: in stock today where the cheapest store is at least 10% under the dearest. Same barcode, same size, per region, updated daily.`,
     alternates: { canonical: `/${slug}` },
     ...(saleIndexable(slug, new Date().toISOString().slice(0, 10)) ? {} : { robots: { index: false, follow: true } }),
   };

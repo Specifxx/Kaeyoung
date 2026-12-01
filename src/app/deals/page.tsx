@@ -9,7 +9,7 @@ import { ShareButton } from "@/components/ShareButton";
 
 export const metadata: Metadata = {
   title: "K-beauty deals today",
-  description: "Korean skincare where the cheapest store is at least 10% under the dearest, in stock today. Same barcode, same size, per region, updated daily.",
+  description: "Skincare and beauty where the cheapest store is at least 10% under the dearest, in stock today. Same barcode, same size, per region, updated daily.",
   alternates: { canonical: "/deals" },
 };
 

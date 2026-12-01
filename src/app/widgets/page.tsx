@@ -9,7 +9,7 @@ import { PageHead } from "@/components/Section";
 // Plain HTML only, prerendered at the daily build like every page.
 export const metadata: Metadata = {
   title: "Free K-beauty price links for blogs and stores",
-  description: "Free plain-HTML badges that send your readers to a Korean skincare price comparison across real K-beauty stores in their region. No script, no signup.",
+  description: "Free plain-HTML badges that send your readers to a skincare and beauty price comparison across real beauty stores in their region. No script, no signup.",
   alternates: { canonical: "/widgets" },
 };
 
@@ -30,7 +30,7 @@ export default function Widgets() {
       <PageHead
         eyebrow="Free for your site"
         title="Free K-beauty price links"
-        sub={<>For skincare blogs, routine guides, reviews and stores: one line of HTML that sends readers to today&apos;s prices across real K-beauty stores in their region. No script, no image, no tracking, free.</>}
+        sub={<>For skincare blogs, routine guides, reviews and stores: one line of HTML that sends readers to today&apos;s prices across real beauty stores in their region. No script, no image, no tracking, free.</>}
       />
       <section>
         <h2 className="text-xl font-semibold">A product you review</h2>

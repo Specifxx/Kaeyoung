@@ -165,7 +165,7 @@ export default function StoreCodes({ params }: { params: { store: string } }) {
 
       {others.length > 0 && (
         <nav aria-label="More stores" className="mt-12">
-          <h2 className="h-display mb-3 text-xl">Codes at other K-beauty stores</h2>
+          <h2 className="h-display mb-3 text-xl">Codes at other beauty stores</h2>
           <ul className="flex flex-wrap gap-2">
             {others.map((o) => (
               <li key={o.s.slug}>

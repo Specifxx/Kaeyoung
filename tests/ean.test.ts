@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { eanOf, isKoreanEan, normaliseBarcode, validEan13 } from "@/lib/ean";
+import { eanOf, isKoreanEan, isProductEan, normaliseBarcode, validEan13 } from "@/lib/ean";
 import { ean } from "./helpers";
 
 const SNAIL = ean("880941647000");
@@ -15,6 +15,16 @@ test("only Korea's 880 prefix is K-beauty", () => {
   assert.ok(isKoreanEan(SNAIL));
   assert.ok(!isKoreanEan(ean("490430118637")), "a Japanese barcode (Hada Labo) is not covered");
   assert.ok(!isKoreanEan(ean("069690100002")), "a US barcode is not covered");
+});
+
+test("any retail barcode counts since the all-beauty pivot (2026-12-01)", () => {
+  assert.ok(isProductEan(ean("490430118637")), "a Japanese barcode");
+  assert.ok(isProductEan(ean("360000000000")), "a French barcode (La Roche-Posay, Bioderma)");
+  assert.equal(eanOf({ barcode: "3337875545891" }), "3337875545891");
+  assert.equal(eanOf({ barcode: ean("069690100002") }), ean("069690100002"), "a US barcode");
+  assert.ok(!isProductEan(ean("200000000000")), "an in-store code");
+  assert.ok(!isProductEan(ean("978000000000")), "an ISBN");
+  assert.ok(!isProductEan(ean("990000000000")), "a coupon");
 });
 
 test("barcode, then SKU, then one labelled EAN in the text", () => {

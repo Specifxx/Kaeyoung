@@ -5,7 +5,7 @@ import { PageHead } from "@/components/Section";
 
 export const metadata: Metadata = {
   title: "K-beauty price guides",
-  description: "Price guides for Korean skincare, rebuilt every day from real store prices: the cheapest places to buy each kind of product, and where to buy K-beauty in your country.",
+  description: "Price guides for skincare and beauty, rebuilt every day from real store prices: the cheapest places to buy each kind of product, and where to buy K-beauty in your country.",
   alternates: { canonical: "/guides" },
 };
 

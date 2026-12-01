@@ -56,7 +56,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     .slice(0, 2)
     .map((b) => `${money(b!.offer.p, b!.region)} ${REGIONS.find((x) => x.code === b!.region)!.phrase}`);
   const title = productTitle(f);
-  const description = `${f.name} prices across ${n} K-beauty stores${lows.length ? `, from ${lows.join(" and ")}` : ""}. Same barcode (${f.ean}), every store side by side, updated daily.`;
+  const description = `${f.name} prices across ${n} beauty stores${lows.length ? `, from ${lows.join(" and ")}` : ""}. Same barcode (${f.ean}), every store side by side, updated daily.`;
   return {
     title,
     description,
@@ -334,7 +334,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             product={`${f.name} (${f.ean})`}
             stores={REGIONS.flatMap((r) => (f.offers[r.code] ?? []).map((o) => ({ name: `${storeName(o.s)} (${r.code})`, price: money(o.p, r.code) })))}
           />
-          <ProductFacts f={f} facts={facts} sizes={sizes} updatedAt={meta?.updatedAt} kind="K-beauty stores" />
+          <ProductFacts f={f} facts={facts} sizes={sizes} updatedAt={meta?.updatedAt} kind="beauty stores" />
         </div>
 
         <aside className="space-y-6">

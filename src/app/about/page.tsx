@@ -6,21 +6,21 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "About KaeYoung: who runs it and how matching works",
-  description: "Who runs KaeYoung, how it compares Korean skincare prices: barcode matching, real K-beauty stores only, daily price checks, and how the site is paid for.",
+  description: "Who runs KaeYoung, how it compares skincare and beauty prices: barcode matching, real beauty stores only, daily price checks, and how the site is paid for.",
   alternates: { canonical: "/about" },
 };
 
 export default function About() {
   return (
     <div className="mx-auto max-w-3xl px-4">
-      <PageHead title="About KaeYoung" sub="An independent price guide for Korean skincare. Stay young, pay less." />
+      <PageHead title="About KaeYoung" sub="An independent price guide for skincare and beauty. Stay young, pay less." />
       <Prose>
         <p>
-          KaeYoung checks {STORES.length} real K-beauty stores every day and shows every store&apos;s price for the same product, side by side, in your own currency: the US, UK, Canada, Australia, New Zealand and Europe.
+          KaeYoung checks {STORES.length} real beauty stores every day and shows every store&apos;s price for the same product, side by side, in your own currency: the US, UK, Canada, Australia, New Zealand and Europe.
         </p>
         <h2>Who runs KaeYoung</h2>
         <p>
-          KaeYoung is run by its two co-founders, Bill and George. We started it because buying Korean skincare outside Korea meant opening a dozen store tabs to find out who was cheapest for the exact same bottle. We are a small, independent
+          KaeYoung is run by its two co-founders, Bill and George. We started it because buying popular skincare and K-beauty online meant opening a dozen store tabs to find out who was cheapest for the exact same bottle. We are a small, independent
           team: no brand, store or distributor owns, funds or sponsors us, and none of them can pay to be listed higher.
         </p>
         <p>
@@ -28,12 +28,12 @@ export default function About() {
         </p>
         <h2>How a product is matched</h2>
         <p>
-          Every Korean beauty product carries a 13-digit barcode starting with 880, Korea&apos;s barcode prefix. We match store listings <strong>only</strong> by that barcode, size by size. A listing without one is left out rather than guessed from its title, because the 30 ml and the 100 ml, the old and new packaging, a single sheet and a box of ten all look alike in a title.
+          Every packaged beauty product carries a 13-digit barcode (EAN) or a 12-digit UPC, from CeraVe and The Ordinary to COSRX and Beauty of Joseon. We match store listings <strong>only</strong> by that barcode, size by size. A listing without one is left out rather than guessed from its title, because the 30 ml and the 100 ml, the old and new packaging, a single sheet and a box of ten all look alike in a title.
         </p>
         <p>Testers, samples, short-dated stock, damaged boxes and store-made bundles are left out too. A product gets a page once at least two stores in one region sell it: comparing one shop is not a comparison.</p>
         <h2>Which stores</h2>
         <p>
-          Specialist K-beauty shops and brands&apos; own stores that sell new, sealed product. No open marketplaces in the store list, because counterfeit skincare is common there. eBay and Amazon appear above the store prices as rows labelled as
+          Skincare and K-beauty shops and brands&apos; own stores that sell new, sealed product. No open marketplaces in the store list, because counterfeit skincare is common there. eBay and Amazon appear above the store prices as rows labelled as
           ads, and big international retailers that deliver to your country (YesStyle, Stylevana) sit in their own labelled group as search links, because we can&apos;t read their prices. None of them is ever counted as a store or as &quot;the
           cheapest&quot;.
         </p>

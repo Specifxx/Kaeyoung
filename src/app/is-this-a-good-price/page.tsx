@@ -9,7 +9,7 @@ import { LinkChecker } from "@/components/LinkChecker";
 // /check/<host> file. The copy and FAQ are in the HTML.
 export const metadata: Metadata = {
   title: "Is this a good price? K-beauty price checker",
-  description: `Paste a store's link to a Korean skincare product and see if it's a good price against every store ${SITE.name} compares. Free, no sign-up.`,
+  description: `Paste a store's link to a skincare and beauty product and see if it's a good price against every store ${SITE.name} compares. Free, no sign-up.`,
   alternates: { canonical: "/is-this-a-good-price" },
 };
 
@@ -32,7 +32,7 @@ export default function Page() {
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16">
-      <PageHead title="Is this a good price?" sub="Paste the link to a Korean skincare product at any store and see how its price compares with the cheapest and the typical in-stock price at every other store we read." />
+      <PageHead title="Is this a good price?" sub="Paste the link to a skincare and beauty product at any store and see how its price compares with the cheapest and the typical in-stock price at every other store we read." />
       <LinkChecker />
       <section className="mt-10">
         <h2 className="text-xl font-semibold">How to use it</h2>

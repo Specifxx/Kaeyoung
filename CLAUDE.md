@@ -1,6 +1,6 @@
 # Working in this repo
 
-KaeYoung (kaeyoung.com, tagline "Stay young.") compares Korean skincare and K-beauty prices across real K-beauty stores in the
+KaeYoung (kaeyoung.com, tagline "Stay young.") compares popular skincare and beauty prices (best-sellers like CeraVe, The Ordinary and La Roche-Posay, plus the K-beauty that sells) across real beauty stores in the
 US, UK, Canada, Australia, New Zealand and Europe. A sister site of RiftCompare (`Specifxx/TCGEmpire`) and FigureCompare,
 built on FigureCompare's static engine, but carrying **no Compare branding** (owner, 2026-10-30). Read `README.md`, then
 `DECISIONS.md`.
@@ -39,14 +39,14 @@ Production builds only a commit whose SUBJECT carries `[deploy]` (`scripts/verce
 the next release; use *Production deploy* (or `[deploy]`) only when the owner says it is urgent, and say so.
 Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*` branches never deploy (`vercel.json`).
 
-## Matching: the Korean barcode or nothing
+## Matching: the barcode on the box or nothing (any maker since 2026-12-01)
 
-- A listing is matched ONLY by its EAN-13 with Korea's GS1 prefix 880 (`src/lib/ean.ts`), read from the variant
+- A listing is matched ONLY by a valid EAN-13 or UPC-A outside the internal, book and coupon ranges (`src/lib/ean.ts` `isProductEan`; was Korea's 880 only until the pivot), read from the variant
   barcode, the SKU or a labelled "EAN:" in a single-variant description. No barcode, no listing. Never match on a
   title: sizes, refills, old and new packaging, a single sheet and a box of ten look alike.
 - Every Shopify variant is its own listing (a 30 ml and a 100 ml are two products). `products.json` has no barcode,
   so `/products/<handle>.json` is read once per product and cached in `data/state/barcodes.json`
-  (`fill-barcodes.yml` does big fills on 16 runners). In `mixed` stores only known Korean brands are looked up.
+  (`fill-barcodes.yml` does big fills on 16 runners). In `mixed` stores only known K-beauty or popular beauty brands (`K_BRANDS`, `POPULAR_BRANDS`) are looked up.
 - The title decides only whether a listing belongs (`src/lib/title.ts`): testers, samples, short-dated, damaged,
   pre-owned, store-made bundles and mystery boxes are refused; it also gives the category and size. Every rule
   changed gets a store title in `tests/title.test.ts`. Never refuse " + " (real names: "Rice + Probiotics").

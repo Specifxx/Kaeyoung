@@ -11,6 +11,8 @@
 // build draws them into the static product page (server HTML, Review +
 // AggregateRating JSON-LD). Pages never read the store.
 
+import { isProductEan } from "./ean";
+
 export const SKIN_TYPES = [
   { key: "dry", label: "Dry" },
   { key: "oily", label: "Oily" },
@@ -106,7 +108,7 @@ export function cleanText(s: unknown, max: number): string | null {
 /** Check a submission; an error is a sentence for the shopper. */
 export function validateReview(raw: Partial<ReviewInput>): { ok: true; review: CleanReview } | { ok: false; error: string } {
   const ean = typeof raw.ean === "string" ? raw.ean.trim() : "";
-  if (!/^880\d{10}$/.test(ean)) return { ok: false, error: "That product isn't one we compare." };
+  if (!isProductEan(ean)) return { ok: false, error: "That product isn't one we compare." };
   const stars = Number(raw.stars);
   if (!Number.isInteger(stars) || stars < 1 || stars > 5) return { ok: false, error: "Pick from one to five stars." };
   const body = cleanText(raw.body, BODY_MAX + 1);

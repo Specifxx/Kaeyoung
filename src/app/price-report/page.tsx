@@ -12,7 +12,7 @@ export function generateMetadata(): Metadata {
   const month = reportMonth(getMeta()?.updatedAt);
   return {
     title: `K-beauty price report, ${month}: how much stores differ`,
-    description: "How much the same Korean skincare product costs from store to store this month, region by region, and what a typical cleanser, moisturiser or sunscreen costs. Free to cite.",
+    description: "How much the same skincare and beauty product costs from store to store this month, region by region, and what a typical cleanser, moisturiser or sunscreen costs. Free to cite.",
     alternates: { canonical: "/price-report" },
   };
 }
@@ -30,7 +30,7 @@ export default function PriceReport() {
       <PageHead
         eyebrow="Updated with every day's prices"
         title={`K-beauty price report, ${month}`}
-        sub={<>The same Korean skincare product, matched by its barcode, at real K-beauty stores in each region: how far apart the stores are, and what things typically cost.{asOf ? ` Last updated ${asOf}.` : ""} Free to quote with a link.</>}
+        sub={<>The same skincare and beauty product, matched by its barcode, at real beauty stores in each region: how far apart the stores are, and what things typically cost.{asOf ? ` Last updated ${asOf}.` : ""} Free to quote with a link.</>}
       />
       <section>
         <h2 className="text-xl font-semibold">How much stores differ, by region</h2>

@@ -6,7 +6,7 @@ import { TileGrid } from "@/components/ProductTile";
 import { PageHead } from "@/components/Section";
 
 export const metadata: Metadata = {
-  title: "New Korean skincare in stores",
+  title: "New skincare and beauty in stores",
   description: "K-beauty products that just appeared at two or more stores, newest first, with every store's price compared.",
   alternates: { canonical: "/new" },
 };

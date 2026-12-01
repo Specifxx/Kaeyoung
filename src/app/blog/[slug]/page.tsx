@@ -389,7 +389,7 @@ function AvoidFakes() {
       </P>
       <H2>4. What a barcode does and doesn&apos;t tell you</H2>
       <P>
-        KaeYoung matches every listing by the barcode printed on the box (Korean products&apos; barcodes start with 880), which is how we know two stores sell the identical product and size. A barcode alone does not prove a product is genuine,
+        KaeYoung matches every listing by the barcode printed on the box (every packaged product carries one), which is how we know two stores sell the identical product and size. A barcode alone does not prove a product is genuine,
         because a counterfeit can copy it; that is why we also only list real stores.
       </P>
       <P>

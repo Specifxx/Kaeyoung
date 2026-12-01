@@ -13,7 +13,7 @@ import { Crumbs, JsonLd, faqLd } from "@/lib/seo";
 
 const TITLE = "K-Beauty Creators: Follow & Buy Them a Coffee";
 const DESCRIPTION =
-  "The Korean skincare creators we feature: routines, honest reviews, ingredient explainers and hauls. Follow them, and buy your favourite a coffee. Creators: get featured free.";
+  "The skincare and beauty creators we feature: routines, honest reviews, ingredient explainers and hauls. Follow them, and buy your favourite a coffee. Creators: get featured free.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -101,7 +101,7 @@ export default function CreatorsPage() {
             K-beauty creators we <span className="italic text-accent">love</span>
           </h1>
           <p className="mt-3 text-base leading-7 text-soft">
-            The people who make Korean skincare easy to follow: morning and night routines, honest reviews, ingredient explainers and the
+            The people who make skincare and beauty easy to follow: morning and night routines, honest reviews, ingredient explainers and the
             hauls that find your next favourite. Watch them, follow them, and buy your favourite a coffee.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">

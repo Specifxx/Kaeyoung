@@ -46,12 +46,17 @@ export interface ReadResult {
  *  and the day we asked. */
 export type BarcodeCache = Record<string, { at: string; v: Record<string, string | null> }>;
 
+/** The pivot to all popular beauty (2026-12-01): until then only 880 barcodes were kept, so a product
+ *  with no barcode on record before this day may simply have been a non-Korean one. Ask those again. */
+export const BARCODE_RULE_DAY = "2026-12-01";
+
 /** A variant's barcode does not change, so a product with any barcode is kept
  *  for good. A product that had none is asked again after 30 days, in case the
- *  store fills it in. undefined = ask now. */
+ *  store fills it in, and once more if it was last asked before the pivot. undefined = ask now. */
 export function cachedCodes(entry: BarcodeCache[string] | undefined, now = Date.now()): Record<string, string | null> | undefined {
   if (!entry) return undefined;
   if (Object.values(entry.v).some(Boolean)) return entry.v;
+  if (entry.at < BARCODE_RULE_DAY) return undefined;
   const age = (now - Date.parse(entry.at)) / 86_400_000;
   return age < 30 ? entry.v : undefined;
 }
@@ -63,11 +68,16 @@ const MAX_PAGES = 80;
 export const PRODUCT_LOOKUPS_PER_RUN = 2400;
 export const PACE_MS = 1000;
 
-/** Brands that mark a product as Korean beauty in a shop that also sells
- *  other things (`mixed` stores): only these are worth a barcode lookup
- *  there. The 880 barcode still decides. From the 2026-10-30 probe. */
+/** Brands that mark a product as worth a barcode lookup in a shop that also sells
+ *  other things (`mixed` stores): K-beauty (the 2026-10-30 probe) plus, since the
+ *  2026-12-01 pivot, the best-selling skincare and beauty brands (POPULAR_BRANDS).
+ *  The barcode still decides the match. */
 export const K_BRANDS =
   /\b(cosrx|beauty of joseon|anua|skin1004|round ?lab|torriden|isntree|laneige|innisfree|etude|missha|some ?by ?mi|klairs|purito|medicube|numbuzin|ma:nyo|manyo|mixsoon|abib|axis-y|haruharu|dr\.? ?jart|sulwhasoo|tirtir|banila|pyunkang|heimish|benton|neogen|illiyoon|aestura|biodance|goodal|d'alba|dalba|apieu|a'pieu|tonymoly|holika|skinfood|wishtrend|iunik|cos de baha|elizavecca|mediheal|nacific|rovectin|aprilskin|celimax|vt cosmetics|ample:n|jumiso|beplain|make p:rem|tocobo|thank you farmer|i'm from|im from|papa recipe|hanyul|belif|hera|peripera|rom&nd|romand|clio|3ce|amuse|fwee|kaine|dr\.? ?g|uiq|zeroid|bringgreen|cnp|daeng gi meo ri|ryo|mise en scene|skin&lab|dr\.? ?ceuracle|hince|espoir|huxley|mary ?& ?may|real barrier|atopalm|needly|ongredients|frudia|secret key|it'?s skin|nature republic|the face shop|hyggee|unleashia|wakemake|then i met you|arencia|house of hur|barulab|lador|masil|i[’']?m sorry for my skin|k-?beauty|korean)\b/i;
+
+/** Popular mainstream skincare and beauty brands (2026-12-01 pivot: "all popular beauty and skincare"). */
+export const POPULAR_BRANDS =
+  /\b(cerave|the ordinary|la roche[- ]posay|drunk elephant|neutrogena|cetaphil|paula'?s choice|eucerin|vichy|avene|av[eè]ne|bioderma|olay|garnier|l'?oreal|l'?or[eé]al|clinique|estee lauder|est[eé]e lauder|lancome|lanc[oô]me|kiehl'?s|origins|fresh|glow recipe|summer fridays|tatcha|first aid beauty|sol de janeiro|rare beauty|fenty|charlotte tilbury|tarte|too faced|nars|urban decay|maybelline|revlon|nyx|elf|e\.l\.f\.|colourpop|milk makeup|glossier|supergoop|eltamd|elta md|isdin|skinceuticals|sunday riley|biossance|youth to the people|farmacy|dermalogica|murad|peter thomas roth|stridex|differin|the inkey list|inkey list|byoma|good molecules|naturium|medik8|la prairie|nuxe|caudalie|embryolisse|uriage|ducray|svr|nivea|aveeno|dove|vaseline|simple|burt'?s bees|bio-oil|rodial|elemis|rituals|sisley|shiseido|sk-?ii|hada labo|biore|bior[eé]|anessa|skin aqua|rohto|kose|sana|curel|dhc|fancl|kanebo|cosme decorte|kracie|naive|senka|bifesta)\b/i;
 
 export function stockOf(available: boolean): Stock {
   return available ? "in" : "out";
@@ -98,10 +108,11 @@ export function needsLookup(store: Store, p: ShopifyProduct): boolean {
   if ("refused" in readTitle(p.title)) return false;
   if (!p.variants.some((v) => Number(v.price) > 0)) return false;
   if (p.variants.some((v) => eanOf({ sku: v.sku, barcode: v.barcode }))) return false;
-  return !store.mixed || K_BRANDS.test(`${p.vendor ?? ""} ${p.title}`);
+  const hay = `${p.vendor ?? ""} ${p.title}`;
+  return !store.mixed || K_BRANDS.test(hay) || POPULAR_BRANDS.test(hay);
 }
 
-/** One store product → its listings (one per variant with a Korean barcode). */
+/** One store product → its listings (one per variant with a product barcode). */
 export function listingsFromProduct(
   store: Store,
   p: ShopifyProduct,

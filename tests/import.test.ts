@@ -60,7 +60,8 @@ test("mixed stores look up only Korean brands", () => {
   const mixed = { ...shop, mixed: true };
   const p = (vendor: string, title: string) => product({ vendor, title, variants: [{ id: 9, title: "Default Title", price: "29.95", available: true, sku: "X" }] });
   assert.ok(needsLookup(mixed, p("Anua", "Heartleaf 77% Soothing Toner")));
-  assert.ok(!needsLookup(mixed, p("L'Oreal", "Revitalift Serum")));
+  assert.ok(needsLookup(mixed, p("CeraVe", "Hydrating Facial Cleanser")), "a best-seller is looked up since the 2026-12-01 pivot");
+  assert.ok(!needsLookup(mixed, p("Acme", "Scented Candle")));
 });
 
 test("a tester variant is refused, the full size kept", () => {
@@ -75,7 +76,8 @@ test("a tester variant is refused, the full size kept", () => {
 test("barcode cache: found codes kept, empty ones re-asked after 30 days", () => {
   const now = Date.parse("2026-10-30");
   assert.deepEqual(cachedCodes({ at: "2025-01-01", v: { "1": A } }, now), { "1": A });
-  assert.deepEqual(cachedCodes({ at: "2026-10-20", v: { "1": null } }, now), { "1": null });
+  assert.equal(cachedCodes({ at: "2026-10-20", v: { "1": null } }, now), undefined, "no barcode before the 2026-12-01 pivot: ask again");
+  assert.deepEqual(cachedCodes({ at: "2026-12-02", v: { "1": null } }, Date.parse("2026-12-03")), { "1": null });
   assert.equal(cachedCodes({ at: "2026-09-01", v: { "1": null } }, now), undefined);
   assert.equal(cachedCodes(undefined, now), undefined);
 });
