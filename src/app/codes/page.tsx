@@ -9,7 +9,7 @@ import { REGION_BY_CODE } from "@/site";
 export function generateMetadata(): Metadata {
   return {
     title: `K-beauty discount codes, ${codesMonth()}`,
-    description: "Discount codes and deals published by the K-beauty stores themselves, checked every morning, with shoppers' votes on whether each code worked.",
+    description: "Discount codes and deals published by the beauty stores themselves, checked every morning, with shoppers' votes on whether each code worked.",
     alternates: { canonical: "/codes" },
   };
 }

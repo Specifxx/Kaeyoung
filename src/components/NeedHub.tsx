@@ -26,13 +26,13 @@ export function needMetadata(kind: NeedKind, slug: string): Metadata {
   const title =
     kind === "ingredient"
       ? `${n.name} K-beauty: compare ${count} products' prices`
-      : `Korean skincare for ${lower(n)}: ${count} products compared`;
+      : `Skincare and beauty for ${lower(n)}: ${count} products compared`;
   return {
     title,
     description:
       kind === "ingredient"
-        ? `${count} Korean skincare products named for ${lower(n)}, with every K-beauty store's price compared side by side in the US, UK, Canada, Australia, New Zealand and Europe. Matched by barcode, updated daily.`
-        : `${count} Korean skincare products whose names say they are for ${lower(n)}, with every K-beauty store's price compared side by side. Matched by barcode, updated daily.`,
+        ? `${count} skincare and beauty products named for ${lower(n)}, with every beauty store's price compared side by side in the US, UK, Canada, Australia, New Zealand and Europe. Matched by barcode, updated daily.`
+        : `${count} skincare and beauty products whose names say they are for ${lower(n)}, with every beauty store's price compared side by side. Matched by barcode, updated daily.`,
     alternates: { canonical: needPath(n) },
     ...(needIndexable(count) ? {} : { robots: { index: false, follow: true } }),
   };
@@ -103,12 +103,12 @@ export function NeedIndex({ kind }: { kind: NeedKind }) {
       <Crumbs items={[{ name: root.name, path: root.path }]} />
       <PageHead
         eyebrow={root.eyebrow}
-        title={kind === "ingredient" ? "Korean skincare by ingredient" : "Korean skincare by skin concern"}
+        title={kind === "ingredient" ? "Skincare and beauty by ingredient" : "Skincare and beauty by skin concern"}
         sub={
           <p>
             {kind === "ingredient"
-              ? "Centella, snail mucin, niacinamide, PDRN: pick an ingredient and compare every product named for it across real K-beauty stores."
-              : "Pick what you are shopping for and compare every product whose name says it is made for it, across real K-beauty stores."}{" "}
+              ? "Centella, snail mucin, niacinamide, PDRN: pick an ingredient and compare every product named for it across real beauty stores."
+              : "Pick what you are shopping for and compare every product whose name says it is made for it, across real beauty stores."}{" "}
             Or shop{" "}
             <Link prefetch={false} href={other.path} className="font-medium text-ink underline underline-offset-4">
               {other.name.toLowerCase()}

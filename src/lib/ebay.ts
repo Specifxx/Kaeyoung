@@ -106,7 +106,7 @@ export const EBAY_EMPTY_RECHECK_DAYS = [1, 7, 21] as const;
  */
 export const EBAY_REGION_DAILY_CAP: Partial<Record<RegionCode, number>> = { UK: 480, CA: 320, EU: 160 };
 
-/** A region whose empty searches wait this many times longer (EU: few local sellers list Korean barcodes). */
+/** A region whose empty searches wait this many times longer (EU: few local sellers list barcodes). */
 export const EBAY_EMPTY_RECHECK_SCALE: Partial<Record<RegionCode, number>> = { EU: 3 };
 
 /** The region searched first when everything else ties (owner, 2026-11-01: "prioritise the US"). */

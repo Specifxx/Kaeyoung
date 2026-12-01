@@ -7,9 +7,9 @@ export const SITE = {
   domain: "kaeyoung.com",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://kaeyoung.com").replace(/\/$/, ""),
   slogan: "Stay young.",
-  tagline: "Compare Korean skincare prices across real K-beauty stores",
+  tagline: "Compare skincare and beauty prices across real stores: best-sellers and K-beauty",
   description:
-    "Compare Korean skincare and K-beauty prices across real K-beauty stores in the US, UK, Canada, Australia, New Zealand and Europe. Matched by the barcode on the box, updated daily.",
+    "Where to buy popular skincare and beauty best-sellers cheapest, from CeraVe and The Ordinary to K-beauty, across real stores in the US, UK, Canada, Australia, New Zealand and Europe. Matched by the barcode on the box, updated daily.",
   /** Every contact address on the site (owner, 2026-10-30: the family inbox). */
   email: "compareempire@gmail.com",
   /** A product gets a page only when this many stores in one region sell it

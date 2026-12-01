@@ -3,7 +3,7 @@
 // (2026-11-06, Stylevana through Awin). Pure functions here; scripts/partner-feeds.ts downloads the feed in the
 // daily import and writes data/public/partners.json; the price table reads it through lib/data.ts.
 //
-// Rules, as for Amazon's and eBay's rows: the barcode is the only match (a Korean 880 EAN, never a title), the
+// Rules, as for Amazon's and eBay's rows: the barcode is the only match (an EAN, never a title), the
 // price is never converted (a row priced in a currency maps to the one region that charges it), a price under 60%
 // or over 160% of that region's in-stock store median is dropped (another size, a bundle, a typo), only in-stock
 // rows are kept, and a partner row is never a store, never the cheapest, never a deal, the feed or history.

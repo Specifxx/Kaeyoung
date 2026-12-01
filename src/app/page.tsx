@@ -25,26 +25,26 @@ import { homeShelves } from "@/lib/home-shelves";
 
 export const metadata: Metadata = {
   // 60 characters, keyword first, brand last (SEO audit, 2026-11-03).
-  title: { absolute: `Korean Skincare Price Comparison: K-Beauty Stores | ${SITE.name}` },
+  title: { absolute: `Where to Buy Skincare & Beauty Cheapest | ${SITE.name}` },
   description: SITE.description,
   alternates: { canonical: "/" },
 };
 
 /**
  * The homepage's step tiles (owner, 2026-11-01: no "Toners & pads" on the homepage, so it doesn't put men off).
- * The basics anyone uses lead; "More K-beauty" (sets, tools, gifts) takes the toner tile's place. The /toners hub,
+ * The basics anyone uses lead; "More beauty" (sets, tools, gifts) takes the toner tile's place. The /toners hub,
  * nav entry and guides stay.
  */
 const HOME_STEPS: CatKey[] = ["cleansers", "moisturisers", "sunscreen", "serums", "body-hair", "masks", "eye-care", "lip-care", "makeup", "other"];
 
 const FAQ: [string, string][] = [
   [
-    "Where is the cheapest place to buy Korean skincare?",
-    "It depends on the product and where you live: a different K-beauty store is cheapest for different products, and prices move every week. We compare every store's own price for the same barcode, size by size, every day, and show the cheapest in-stock store first for your country.",
+    "Where is the cheapest place to buy popular skincare and beauty products?",
+    "It depends on the product and where you live: a different store is cheapest for different products, and prices move every week. We compare every store's own price for the same barcode, size by size, every day, and show the cheapest in-stock store first for your country.",
   ],
   [
     "Are the products genuine?",
-    "We only list specialist K-beauty stores selling new, sealed product, never open marketplaces where fakes hide. A listing is matched only by the Korean barcode on the box, so testers, samples, short-dated and damaged stock are left out.",
+    "We only list real beauty and skincare stores selling new, sealed product, never open marketplaces where fakes hide. A listing is matched only by the barcode on the box, so testers, samples, short-dated and damaged stock are left out.",
   ],
   [
     "Do the prices include shipping?",
@@ -64,6 +64,8 @@ export default function Home() {
   const counts = catCounts();
   const brands = getBrands().slice(0, 16);
   // The Holiday Edit line goes to the gift sets post once it is live (it is dated), else to today's deals.
+  // The same shelves the eBay and Amazon searches put first (lib/home-shelves.ts, owner 2026-11-19).
+  const shelves = REGIONS.map((r) => ({ r, ...homeShelves(r.code, all) }));
   const giftHref = POST_BY_SLUG["kbeauty-gift-sets"] ? "/blog/kbeauty-gift-sets" : "/deals";
   return (
     <>
@@ -91,12 +93,12 @@ export default function Home() {
                 </Link>
               )}
             </p>
-            <p className="mo-enter eyebrow mb-4 text-accent-deep" style={{ ["--mo-d" as string]: 0 }}>Korean skincare price comparison</p>
+            <p className="mo-enter eyebrow mb-4 text-accent-deep" style={{ ["--mo-d" as string]: 0 }}>Skincare and beauty price comparison</p>
             <h1 className="mo-enter h-display max-w-3xl [--mo-d:1] text-[2.4rem] leading-[1.05] sm:text-6xl">
               Stay young. <span className="mo-shine italic text-accent">Pay less.</span>
             </h1>
             <p className="home-sub mo-enter mt-3 max-w-xl text-base leading-relaxed text-soft sm:mt-5 sm:text-lg" style={{ ["--mo-d" as string]: 2 }}>
-              Every K-beauty store&apos;s price for the same product, side by side. {stores ? `${stores} stores` : "Real stores"}, matched by the barcode on the box and checked every day.
+              Best-sellers like CeraVe, The Ordinary and COSRX: every store&apos;s price for the same product, side by side. {stores ? `${stores} stores` : "Real stores"}, matched by the barcode on the box and checked every day.
             </p>
             <RegionChips className="mo-enter mt-6 hidden [--mo-d:2] md:flex" />
             <div className="mo-enter mt-4 hidden max-w-xl md:block" style={{ ["--mo-d" as string]: 3 }}>
@@ -118,6 +120,17 @@ export default function Home() {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
+        {/* Popular first (owner, 2026-12-01: "put this higher up, so it attracts people"): right under the hero, above the step tiles. */}
+        {shelves.map(({ r, pop }) => (
+          <div key={r.code} className={`rp rp-${r.code}`}>
+            {pop.length > 0 && (
+              <Section title={`Popular ${r.phrase}`} sub="Best-sellers in skincare and beauty: stocked by the most stores and rated by shoppers." href="/popular" more="All popular">
+                <TileGrid products={pop} region={r.code} rail />
+              </Section>
+            )}
+          </div>
+        ))}
+
         {/* Category first (2026-11-10, PriceRunner-style): every step as a photo tile of its own most popular products. */}
         <section className="mt-6 md:mt-8">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
@@ -142,35 +155,26 @@ export default function Home() {
         {/* The visitor's own last product pages (their browser only): a return visit starts where the last one ended. */}
         <RecentlyViewed prefix="ky" />
 
-        {REGIONS.map((r) => {
-          // The same shelves the eBay and Amazon searches put first (lib/home-shelves.ts, owner 2026-11-19).
-          const { pop, deals, fresh } = homeShelves(r.code, all);
-          return (
-            <div key={r.code} className={`rp rp-${r.code}`}>
-              {pop.length > 0 && (
-                <Section title={`Popular ${r.phrase}`} sub="The K-beauty staples: stocked by the most stores and rated by shoppers." href="/popular" more="All popular">
-                  <TileGrid products={pop} region={r.code} rail />
+        {shelves.map(({ r, pop, deals, fresh }) => (
+          <div key={r.code} className={`rp rp-${r.code}`}>
+            {deals.length > 0 && (
+              <Section title={`Biggest savings ${r.phrase}`} sub="Same barcode, same size, at least 10% cheaper at one store." href="/deals" more="All deals">
+                <TileGrid products={deals} region={r.code} rail />
+              </Section>
+            )}
+            {/* New arrivals from md up: a phone gets two shelves, popular and savings (2026-11-19). */}
+            {fresh.length > 0 && (
+              <div className="hidden md:block">
+                <Section title="New arrivals" href="/new" more="Everything new">
+                  <TileGrid products={fresh} region={r.code} />
                 </Section>
-              )}
-              {deals.length > 0 && (
-                <Section title={`Biggest savings ${r.phrase}`} sub="Same barcode, same size, at least 10% cheaper at one store." href="/deals" more="All deals">
-                  <TileGrid products={deals} region={r.code} rail />
-                </Section>
-              )}
-              {/* New arrivals from md up: a phone gets two shelves, popular and savings (2026-11-19). */}
-              {fresh.length > 0 && (
-                <div className="hidden md:block">
-                  <Section title="New arrivals" href="/new" more="Everything new">
-                    <TileGrid products={fresh} region={r.code} />
-                  </Section>
-                </div>
-              )}
-              {!deals.length && !pop.length && (
-                <p className="card mt-10 p-6 text-center text-soft">No store {r.phrase} has products in stock right now. Try another region.</p>
-              )}
-            </div>
-          );
-        })}
+              </div>
+            )}
+            {!deals.length && !pop.length && (
+              <p className="card mt-10 p-6 text-center text-soft">No store {r.phrase} has products in stock right now. Try another region.</p>
+            )}
+          </div>
+        ))}
 
         {/* The one ad block (owner, 2026-11-13): between sections, below the hero and the product grids. */}
         <InlineAds page="home" />
@@ -196,7 +200,7 @@ export default function Home() {
           <ol data-reveal="stagger" className="grid gap-4 sm:grid-cols-3">
             {[
               ["Matched by barcode", "Every listing is matched on the barcode printed on the box, size by size. No barcode, no match: we never guess from a title."],
-              ["Real K-beauty stores", "Specialist Korean skincare shops selling new, sealed product. No open marketplaces, where fakes hide. Paid links are labelled."],
+              ["Real beauty stores", "Skincare and K-beauty shops selling new, sealed product. No open marketplaces, where fakes hide. Paid links are labelled."],
               ["Checked every day", "Prices and stock are re-read daily, and each product keeps its price history, so you can tell a real deal from a usual price."],
             ].map(([t, d], i) => (
               <li key={t} className={`rounded-2xl p-5 ${["tint-rose", "tint-lavender", "tint-mint"][i]}`}>

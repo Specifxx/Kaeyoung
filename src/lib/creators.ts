@@ -43,7 +43,7 @@ export interface Creator {
 //   {
 //     slug: "some-creator",
 //     name: "Some Creator",
-//     blurb: "Korean skincare routines, honest reviews and ingredient explainers",
+//     blurb: "Skincare and beauty routines, honest reviews and ingredient explainers",
 //     links: [
 //       { platform: "YouTube", url: "https://youtube.com/@somecreator", handle: "@somecreator" },
 //       { platform: "Instagram", url: "https://instagram.com/somecreator", handle: "@somecreator" },

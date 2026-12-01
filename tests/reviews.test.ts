@@ -5,14 +5,15 @@ import { reviewFlags, summarize, validateReview, SCHEMA_MIN_RATINGS, PAGE_REVIEW
 import { adminKeyOk, sameSite, visitorLimit } from "@/lib/reviews-http";
 import { addReview, decide, loadStore, setStatus, type Store } from "@/lib/reviews-store";
 import { buildFile } from "../scripts/reviews-export";
+import { ean } from "./helpers";
 import { judgeReviews } from "../scripts/ops-monitor";
 import { applyFilters, imageUrl, norm, packImage, searchRows, NO_FILTERS, type IndexRow } from "@/lib/browse";
 
-const EAN = "8809416470000";
+const EAN = ean("880941647000");
 
-test("a rating needs a Korean barcode and 1–5 stars; words are optional", () => {
+test("a rating needs a product barcode and 1–5 stars; words are optional", () => {
   assert.equal(validateReview({ ean: EAN, stars: 5 }).ok, true);
-  assert.equal(validateReview({ ean: "4901234567894", stars: 5 }).ok, false);
+  assert.equal(validateReview({ ean: "12345", stars: 5 }).ok, false);
   assert.equal(validateReview({ ean: EAN, stars: 0 }).ok, false);
   assert.equal(validateReview({ ean: EAN, stars: 4.5 }).ok, false);
   assert.equal(validateReview({ ean: EAN, stars: 4, body: "too short" }).ok, false);

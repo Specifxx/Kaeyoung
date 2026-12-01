@@ -16,7 +16,7 @@ export function generateMetadata(): Metadata {
   const y = year();
   return {
     title: `K-beauty Black Friday deals ${y}`,
-    description: `Black Friday and Cyber Monday ${y} Korean skincare deals: in stock today where the cheapest store is at least 10% under the dearest. Same barcode, same size, per region, updated daily.`,
+    description: `Black Friday and Cyber Monday ${y} skincare and beauty deals: in stock today where the cheapest store is at least 10% under the dearest. Same barcode, same size, per region, updated daily.`,
     alternates: { canonical: "/black-friday" },
   };
 }

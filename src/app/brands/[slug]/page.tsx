@@ -27,7 +27,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       `${b.name} prices compared`,
       `${b.name} prices`,
     ),
-    description: `Compare ${b.name} prices across ${stores} K-beauty stores in the US, UK, Canada, Australia, New Zealand and Europe. ${b.products.length} products, matched by barcode, updated daily.`,
+    description: `Compare ${b.name} prices across ${stores} beauty stores in the US, UK, Canada, Australia, New Zealand and Europe. ${b.products.length} products, matched by barcode, updated daily.`,
     alternates: { canonical: `/brands/${b.slug}` },
   };
 }
@@ -48,7 +48,7 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
       <PageHead
         eyebrow="Brand"
         title={`${b.name} prices`}
-        sub={`${brandKo(b.name) ? `${b.name} (${brandKo(b.name)} in Korean): ` : ""}${list.length} ${b.name} products compared across K-beauty stores, matched by barcode, size by size. Most widely stocked first; prices show for your region.`}
+        sub={`${brandKo(b.name) ? `${b.name} (${brandKo(b.name)} in Korean): ` : ""}${list.length} ${b.name} products compared across beauty stores, matched by barcode, size by size. Most widely stocked first; prices show for your region.`}
       />
       <Browse brand={b.slug}>
       {cats.map((c) => {

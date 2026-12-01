@@ -9,7 +9,7 @@ import { shareRows } from "@/lib/og/share-rows";
 // whose price differs most between stores. src/lib/og/guide-image.tsx.
 export const dynamicParams = false;
 export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
-export const alt = "The same Korean skincare product at different K-beauty stores: cheapest and dearest price";
+export const alt = "The same skincare and beauty product at different beauty stores: cheapest and dearest price";
 export const size = GUIDE_IMAGE_SIZE;
 export const contentType = "image/png";
 

@@ -8,8 +8,8 @@ import { storeBadge } from "@/lib/store-badge";
 
 // The store-owner page every site in the family shares (owner, 2026-11-04).
 export const metadata: Metadata = {
-  title: "List your K-beauty store, free",
-  description: "Run a store that sells Korean skincare? Get it listed on KaeYoung's price comparison for free: shoppers comparing prices go straight to your product pages.",
+  title: "List your beauty store, free",
+  description: "Run a store that sells skincare and beauty? Get it listed on KaeYoung's price comparison for free: shoppers comparing prices go straight to your product pages.",
   alternates: { canonical: "/list-your-store" },
 };
 
@@ -24,7 +24,7 @@ export default function Page() {
           badge={storeBadge(`${SITE.url}/stores`, "K-beauty prices compared on KaeYoung")}
           showTitle={false}
           site="KaeYoung"
-          what="Korean skincare"
+          what="Skincare and beauty"
           markets={markets}
           storeCount={STORES.length}
           regions={REGIONS.map((r) => [r.code, r.name])}
@@ -34,7 +34,7 @@ export default function Page() {
           suggestHref="/stores#suggest"
           buttonClassName="btn-pop btn-buy px-6 py-2 text-sm"
         >
-          <li><strong>The Korean barcode on each variant.</strong> We match products only by their EAN-13 (prefix 880), never by title, so a size or a variant without a barcode is left out.</li>
+          <li><strong>The barcode on each variant.</strong> We match products only by their EAN-13 (any valid barcode), never by title, so a size or a variant without a barcode is left out.</li>
         </ListYourStore>
       </Prose>
     </div>

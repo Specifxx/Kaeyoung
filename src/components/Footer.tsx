@@ -15,7 +15,7 @@ export function Footer({ updated }: { updated?: string | null }) {
             <span className="font-display text-xl font-semibold">KaeYoung</span>
           </div>
           <p className="mt-3 text-soft">
-            Korean skincare prices from real K-beauty stores, matched by the barcode on the box and checked every day. {SITE.slogan}
+            skincare and beauty prices from real beauty stores, matched by the barcode on the box and checked every day. {SITE.slogan}
           </p>
           {updated && <p className="mt-3 text-xs text-soft">Prices updated {updated}.</p>}
           <p className="mt-3 text-xs text-soft">
