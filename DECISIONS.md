@@ -2094,3 +2094,9 @@ Bill (2026-12-01): "pivot kaeyoung into all popular beauty and skincare product 
 - **Copy and titles** say skincare and beauty, decision first ("Where to Buy Skincare & Beauty Cheapest"). Blog posts about K-beauty stay: they are still true and still rank.
 - **Home page**: the Popular shelf moved to directly under the hero, above "Shop by step", retitled from "the K-beauty staples" to best-sellers in skincare and beauty.
 - **Not done here**: no new stores were added (the cloud container cannot reach shops to probe them). Mainstream-brand coverage comes from the existing mixed stores and the K-beauty shops' non-Korean lines; a probe for mainstream Shopify skincare stores is the next step. Amazon rows stay API-priced only; InRewards (Sephora, iHerb US) and Awin links are unchanged.
+
+## 2026-12-01: The sale bar's paid link is its button
+
+Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
+TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
+owner's go (decision card, 1 Dec 07:36 UTC).
