@@ -12,7 +12,6 @@ const PLANS: Record<Plan, { price: string; per: string; note: string }> = {
 };
 
 const FEATURES = [
-  "No banner ads, on every page and on your phone",
   "Up to 200 price alerts (free: 25)",
   "Your watch list with today's lowest price",
   "Back-in-stock and price-drop emails for every product on your list",

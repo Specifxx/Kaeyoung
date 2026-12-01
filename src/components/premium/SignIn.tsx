@@ -57,7 +57,7 @@ function AccountHub() {
         ) : (
           <a href="/premium" className="mt-6 block rounded-xl bg-gradient-to-br from-[#d03872] to-[#7a1f45] p-4 text-white">
             <span className="block text-xs font-bold uppercase tracking-widest text-amber-300">★ Premium · 14 days free</span>
-            <span className="mt-1 block text-sm">No banner ads and up to 200 price and restock alerts. Start the free trial →</span>
+            <span className="mt-1 block text-sm">Up to 200 price and restock alerts. Start the free trial →</span>
           </a>
         )}
         <button type="button" className="mt-6 text-sm text-soft underline" onClick={() => { writeStored(null); location.reload(); }}>
