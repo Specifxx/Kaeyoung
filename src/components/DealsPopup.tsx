@@ -9,7 +9,7 @@
 //   • Real products only (lib/deal-picks.ts, static /deal-picks/<region>): Amazon's price with its time, dropped after 24 hours,
 //     and Amazon's own deal badge, dropped after Amazon's own end; eBay's delivered Buy It Now price. Labelled Ad, rel sponsored.
 //     No "was" price, no saving of ours, no countdown.
-//   • Premium (ad-free) members never see it. During Black Friday mode its ✕ hides it for the visit; after, for OFFER_CLOSE_DAYS.
+//   • Premium members see it like everyone else (owner, 2026-12-01). During Black Friday mode its ✕ hides it for the visit; after, for OFFER_CLOSE_DAYS.
 import { useEffect, useState } from "react";
 import { useRegion } from "./RegionPicker";
 import { usePremium } from "./premium/usePremium";
@@ -58,7 +58,7 @@ export function DealsPopup({ dealsHref = "/deals" }: { dealsHref?: string }) {
   const premium = usePremium();
   const [data, setData] = useState<DealPicks | null>(null);
   const [open, setOpen] = useState(false);
-  const member = premium.status === "member";
+  const member = false; // Premium members see the offers too (owner, 2026-12-01)
 
   useEffect(() => {
     if (member || premium.status === "loading" || !slotFree()) return;

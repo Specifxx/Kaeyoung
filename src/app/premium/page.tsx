@@ -7,9 +7,9 @@ import { PREMIUM_PRICE_LINE } from "@/lib/premium-member";
 
 // KaeYoung Premium (owner, 2026-11-19: "a premium feature … like with the deals and everything"). Static; the browser asks the
 // shared account service. Comparing prices, the cheapest price and the deals page stay free for everyone.
-const DESCRIPTION = `KaeYoung Premium: no banner ads and up to 200 price-drop and back-in-stock alerts on a watch list that follows you. ${PREMIUM_PRICE_LINE}. Comparing prices stays free.`;
+const DESCRIPTION = `KaeYoung Premium: up to 200 price-drop and back-in-stock alerts on a watch list that follows you. ${PREMIUM_PRICE_LINE}. Comparing prices stays free.`;
 export const metadata: Metadata = {
-  title: "Premium: no ads, 200 price alerts",
+  title: "Premium: 200 price alerts",
   description: DESCRIPTION,
   alternates: { canonical: "/premium" },
 };
@@ -20,14 +20,13 @@ export default function PremiumPage() {
       <PageHead
         eyebrow="New · 14 days free"
         title={`${SITE.name} Premium`}
-        sub="Comparing K-beauty prices stays free, and so do price alerts, back-in-stock emails and today's deals. Premium is for people who watch a lot of products and want a calmer site."
+        sub="Comparing K-beauty prices stays free, and so do price alerts, back-in-stock emails and today's deals. Premium is for people who watch a lot of products and want alerts that follow them."
       />
       <PremiumPanel />
       <div className="mt-8">
       <Prose>
         <h2>What you get</h2>
         <ul>
-          <li><strong>No banner ads.</strong> The sponsored block and the phone ad dock disappear while you are signed in. Price tables, the stores in them and their order do not change.</li>
           <li><strong>Up to 200 alerts</strong> instead of 25: price drops at the price you pick, and an email when a sold-out product is back at any store in your region.</li>
           <li><strong>A watch list</strong> at <a href="/watches">My watch list</a>: every alert you have set, with today&rsquo;s lowest in-stock price, on every device you sign in on.</li>
         </ul>
