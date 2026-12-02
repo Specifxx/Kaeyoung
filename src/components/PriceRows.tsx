@@ -2,14 +2,19 @@
 // A client component (2026-11-10, "Heavy pages"): the product page sends each region's rows once as data, not as
 // a server tree whose cart, vote and link islands each carried their own copy of the row in the RSC payload.
 // The rows of a price table, shared by the product page and the quick view.
-// Pinned rows (eBay first, Amazon second) sit above the stores, drawn like a
-// store row and labelled "Paid link"; they are never counted as a store or the best price.
+//
+// Order (mobile fixes, 2026-12-02, BUG-02/05): the cheapest row first, then the stores in delivered-total order, then the
+// paid marketplace rows (eBay, Amazon, partner feeds) in a clearly labelled "Sponsored" section below the cheapest stores.
+// The one exception is the cheapest row of all: when a marketplace row beats every store's delivered total it leads the list
+// with the BEST PRICE tag, and the header names it too. Paid rows are never counted as a store.
 import type { Offer } from "@/lib/types";
 import { OutLink } from "./OutLink";
 import { AMAZON_PRICE_DISCLAIMER, AmazonPrice } from "./AmazonPrice";
 import { StoreVote } from "./StoreVote";
 import { CartAddButton } from "./cart/CartAddButton";
 import { BestTag } from "./BestTag";
+import { LiveAgo } from "./LiveAgo";
+import { ago } from "@/lib/format";
 
 const STOCK: Record<Offer["st"], { label: string; cls: string }> = {
   in: { label: "In stock", cls: "bg-save-pale text-save" },
@@ -20,14 +25,24 @@ export interface RowData {
   name: string;
   sub: string | null;
   price: string | null;
+  /** The delivered total (item + delivery) when delivery is known and charged: the row's main price (BUG-05). */
+  total?: string | null;
+  /** The delivered total in minor units, or null when delivery is unknown: the sort key. */
+  totalCents?: number | null;
+  /** When this row's price and stock were last checked (ISO): the row reads "In stock as of …" (BUG-08), never bare "In stock". */
+  checkedAt?: string | null;
   status: Offer["st"] | null;
   href: string;
   paid: boolean;
   highlight?: boolean;
   /** The cheapest row is a plain store that pays us nothing (owner, 2026-11-18): a small neutral "Best price" tag instead of the highlight. */
   plainBest?: boolean;
+  /** The cheapest row of all, marketplace or store: the big BEST PRICE tag (mobile fixes, 2026-12-02). */
+  bestTag?: boolean;
   /** The tag's "i" hint (lib/best-tag.ts), only when the list has an eBay row. */
   bestHint?: string | null;
+  /** A paid marketplace or partner row: drawn in the "Sponsored" section below the stores, never ranked with them. */
+  sponsored?: boolean;
   /** eBay and Amazon: pinned first (owner, 2026-10-30), drawn exactly like a store row (owner, 2026-11-01). */
   brand?: "ebay" | "amazon";
   /** eBay or Amazon with no price to show: an "Also check on …" search row, tinted to stand out (owner, 2026-11-06). */
@@ -64,24 +79,45 @@ export interface RowsData {
   stores: RowData[];
 }
 
-export function PriceRows({ pinned, overseas = [], overseasTo, stores }: RowsData) {
+/** Cheapest first by delivered total: rows with a known total by that total, then rows with unknown delivery by item price,
+ *  then sold out. Mirrors the table's own sort (PriceTable.tsx) for the affiliated stores orderRows grouped with the pinned rows. */
+function byTotal(a: RowData, b: RowData): number {
+  const rank = (x: RowData) => (x.status === "out" ? 2 : x.totalCents != null ? 0 : 1);
+  return rank(a) - rank(b) || (a.totalCents ?? a.cart?.priceCents ?? Infinity) - (b.totalCents ?? b.cart?.priceCents ?? Infinity);
+}
+
+export function PriceRows({ pinned, overseas = [], overseasTo, stores, large = false }: RowsData & { large?: boolean }) {
+  // orderRows (lib/row-order.ts) groups the affiliated in-stock stores with the pinned rows; here they rank with the stores again.
+  const storeRows = [...stores, ...pinned.filter((r) => !r.sponsored)].sort(byTotal);
+  const sponsored = pinned.filter((r) => r.sponsored);
+  // The cheapest row of all leads the list with the BEST PRICE tag; the rest of the paid rows sit below the stores.
+  const first = sponsored.find((r) => r.bestTag) ?? null;
+  const sponsoredRest = sponsored.filter((r) => r !== first);
+  const anyTotal = storeRows.some((r) => r.total != null);
   return (
     <div className="space-y-2">
-      {pinned.length > 0 && (
-        <div className="space-y-2" aria-label="Also sold by">
-          {pinned.map((r) => (
-            <Row key={r.name} {...r} />
-          ))}
-          {pinned.some((r) => r.live) && <p className="px-1 text-[11px] text-soft">* Amazon price: {AMAZON_PRICE_DISCLAIMER}</p>}
-        </div>
-      )}
+      {anyTotal && <p className="px-1 text-xs text-soft">Sorted by total incl. shipping. The big price is what one item costs delivered.</p>}
+      {first && <Row {...first} large={large} />}
       <ol data-reveal="stagger" className="space-y-2">
-        {stores.map((r) => (
+        {storeRows.map((r) => (
           <li key={r.event.source}>
             <Row {...r} />
           </li>
         ))}
       </ol>
+      {sponsoredRest.length > 0 && (
+        <section aria-label="Sponsored" className="space-y-2 rounded-xl border border-dashed border-line bg-subtle/60 p-2.5">
+          <p className="px-1 text-xs font-semibold text-soft">
+            Sponsored <span className="font-normal">· paid links: we may earn a commission if you buy, at no cost to you</span>
+          </p>
+          <div className="space-y-2">
+            {sponsoredRest.map((r) => (
+              <Row key={r.name} {...r} large={large} />
+            ))}
+          </div>
+          {sponsoredRest.some((r) => r.live) && <p className="px-1 text-xs text-soft">* Amazon price: {AMAZON_PRICE_DISCLAIMER}</p>}
+        </section>
+      )}
       {/* Below every store row (owner, 2026-11-06: the price rows run straight on from eBay and Amazon). */}
       {overseas.length > 0 && (
         <div className="rounded-xl border border-dashed border-line bg-card px-3.5 py-3" aria-label="Big retailers that deliver here">
@@ -98,9 +134,6 @@ export function PriceRows({ pinned, overseas = [], overseasTo, stores }: RowsDat
             ))}
           </div>
         </div>
-      )}
-      {stores.some((r) => r.checkout) && (
-        <p className="px-1 text-[11px] text-soft">&ldquo;Buy&rdquo; opens that store&apos;s own checkout with this item in the bag. You pay the store directly.</p>
       )}
     </div>
   );
@@ -127,8 +160,24 @@ function Deals({ deal, dealLabel, offer }: Pick<RowData, "deal" | "dealLabel" | 
   );
 }
 
-function Row({ name, sub, price, status, href, paid, highlight = false, plainBest = false, bestHint = null, brand, check = false, internal = false, from = false, ship, live, checkout = false, deal, dealLabel, offer, event, vote, cart }: RowData) {
+function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight = false, plainBest = false, bestTag = false, bestHint = null, brand, check = false, internal = false, from = false, ship, live, checkout = false, deal, dealLabel, offer, event, vote, cart, large = false }: RowData & { large?: boolean }) {
   const s = status ? STOCK[status] : null;
+  // BUG-08: stock is always "as of" a check, never a bare "In stock". The server's text is corrected in the browser (LiveAgo).
+  const stockLabel = s && status === "in" && checkedAt ? (
+    <span className={`chip ${s.cls}`}>
+      In stock as of <LiveAgo iso={checkedAt} initial={ago(checkedAt)} />
+    </span>
+  ) : s ? (
+    <span className={`chip ${s.cls}`}>{s.label}</span>
+  ) : null;
+  const mainPrice = total && total !== price ? total : price;
+  // BUG-01: a button that opens a checkout must say so. buyLink no longer builds checkout links, so this is the safety net,
+  // not the usual label: the usual button says Shop, a search row says Check eBay / Amazon, a sold-out row says View.
+  const buttonLabel = (
+    <>
+      {checkout ? "Go to checkout" : check && brand ? `Check ${brand === "ebay" ? "eBay" : "Amazon"}` : brand ? "Shop" : status === "out" ? "View" : price ? "Shop" : "Search"} <span aria-hidden>→</span>
+    </>
+  );
   return (
     <div
       className={`mo-row pr ${
@@ -143,8 +192,9 @@ function Row({ name, sub, price, status, href, paid, highlight = false, plainBes
           {vote && <StoreVote url={vote} name={name} className="pr-v" />}
         </p>
         <p className="pr-s">
-          {s && <span className={`chip ${s.cls}`}>{s.label}</span>}
+          {stockLabel}
           {plainBest && <BestTag hint={bestHint} />}
+          {bestTag && <BestTag big />}
           {sub && <span className={highlight ? "font-semibold text-save" : ""}>{sub}</span>}
           {ship && <span>{ship}</span>}
           {paid && (brand ? <span className="chip bg-subtle text-soft">Ad · Paid link</span> : <span>Paid link</span>)}
@@ -157,17 +207,26 @@ function Row({ name, sub, price, status, href, paid, highlight = false, plainBes
       </div>
       {price && live && <AmazonPrice price={price} at={live.at} timeZone={live.timeZone} zoneLabel={live.zoneLabel} off={live.off} deal={live.deal} until={live.until} />}
       {price && !live && (
-        <span className={highlight ? "pr-p text-accent-deep" : "pr-p"}>
-          {from && <span className="mr-1 text-xs font-normal text-soft">from</span>}
-          {price}
+        <span className={`${highlight ? "pr-p text-accent-deep" : "pr-p"} ${large ? "text-xl" : ""}`}>
+          {total && total !== price ? (
+            <>
+              <span className="block text-right">{total}</span>
+              <span className="block text-right text-xs font-normal text-soft">item {price}</span>
+            </>
+          ) : (
+            <>
+              {from && <span className="mr-1 text-xs font-normal text-soft">from</span>}
+              {mainPrice}
+            </>
+          )}
         </span>
       )}
       {cart && (
         <CartAddButton href={href} productUrl={vote ?? href} storeName={name} title={cart.title} priceCents={cart.priceCents} currency={cart.currency} image={cart.image} className="hidden text-soft sm:inline-flex" />
       )}
       {internal ? (
-        <a href={href} className={`btn-pop pr-b ${brand === "amazon" ? "btn-amazon" : "btn-buy"}`}>
-          {check && brand ? `Check ${brand === "ebay" ? "eBay" : "Amazon"}` : brand ? "Shop" : status === "out" ? "View" : checkout ? "Buy" : price ? "Shop" : "Search"} <span aria-hidden>→</span>
+        <a href={href} className="btn-pop pr-b btn-buy">
+          {buttonLabel}
         </a>
       ) : (
         <OutLink
@@ -176,10 +235,11 @@ function Row({ name, sub, price, status, href, paid, highlight = false, plainBes
           event={event}
           title={checkout ? `Opens ${name}'s checkout with this item` : undefined}
           className={`btn-pop pr-b ${
-            brand === "amazon" ? "btn-amazon" : brand || highlight ? "btn-buy" : "border border-line bg-card text-ink hover:border-soft"
+            // BUG-02: the Amazon row takes the same button style as every other row: no more amber standout with no price.
+            brand || highlight ? "btn-buy" : "border border-line bg-card text-ink hover:border-soft"
           }`}
         >
-          {check && brand ? `Check ${brand === "ebay" ? "eBay" : "Amazon"}` : brand ? "Shop" : status === "out" ? "View" : checkout ? "Buy" : price ? "Shop" : "Search"} <span aria-hidden>→</span>
+          {buttonLabel}
         </OutLink>
       )}
     </div>
