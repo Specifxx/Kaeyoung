@@ -3,18 +3,20 @@ import assert from "node:assert/strict";
 import { buyLink } from "@/lib/affiliate";
 import { STORES } from "@/content/stores";
 
-// The buy button goes straight to the store's checkout (owner, 2026-11-06), only where nothing is lost by it.
+// The buy button goes to the store's own product page, never its checkout (mobile test, 2026-12-02, BUG-01): a "View deal"
+// that landed on a payment form, with the item already in the cart, read as unsafe and lost the sale. The old Shopify cart
+// permalink is gone on purpose.
 const store = STORES.find((s) => !s.affiliate)!;
 const page = `${store.base}/products/a-mask`;
 
-test("an in-stock Shopify offer with its variant opens the store's checkout with one of it", () => {
+test("an in-stock Shopify offer with its variant opens the store's product page, never its checkout", () => {
   const l = buyLink({ s: store.id, p: 1800, st: "in", u: page, v: "44876543210987" });
-  assert.equal(l.to, "checkout");
+  assert.equal(l.to, "product");
   const u = new URL(l.href);
   assert.equal(u.origin, new URL(store.base).origin);
-  assert.equal(u.pathname, "/cart/44876543210987:1");
+  assert.equal(u.pathname, "/products/a-mask");
+  assert.ok(!l.href.includes("/cart/"), l.href);
   assert.equal(u.searchParams.get("utm_source"), "kaeyoung.com");
-  assert.equal(u.searchParams.get("utm_campaign"), "checkout");
 });
 
 test("sold out, no variant, or a bad variant: the product page as before", () => {
