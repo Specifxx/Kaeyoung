@@ -15,6 +15,7 @@ import { AMAZON_CLOCK, amazonLive } from "@/lib/amazon-live";
 import { readAsins, type AsinFile } from "@/lib/amazon-asins";
 import { deliveryNote } from "@/lib/shipping";
 import { money } from "@/lib/format";
+import { isEbayStale, shortDate } from "@/lib/ebay";
 import type { EbayPick, Product } from "@/lib/types";
 import { orderRows } from "@/lib/row-order";
 import { bestPriceHint, isPlainBest } from "@/lib/best-tag";
@@ -68,12 +69,15 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const clock = AMAZON_CLOCK[region];
   const pinned: RowData[] = [];
   const cartTitle = f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? `${f.brand} ${f.name}` : f.name;
+  // The build's date: an eBay price verified before today is stale (owner, 2026-12-02: kept, with its last-checked time).
+  const today = new Date().toISOString().slice(0, 10);
+  const ebayStale = ebay && isEbayStale(ebay.at, today);
   if (ebayUrl)
     pinned.push({
       // No listing priced: a standout "Also check on eBay" search row instead (owner, 2026-11-06).
       name: ebay ? "eBay" : "Also check on eBay",
       // The cheapest new local listing the last search found, delivered: listings come and go, so "from".
-      sub: ebay ? `New, ${ebay.sh ? "incl. postage" : "free postage"}` : `New listings on ${ebayShopHost(region)?.replace("www.", "")}`,
+      sub: ebay ? `New, ${ebay.sh ? "incl. postage" : "free postage"}${ebayStale ? ` · last checked ${shortDate(ebay.at!)}` : ""}` : `New listings on ${ebayShopHost(region)?.replace("www.", "")}`,
       check: !ebay,
       brand: "ebay",
       price: ebay ? money(ebay.p, region) : null,
@@ -134,9 +138,10 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const winner = best
     ? pinned
         .filter((p) => (p.brand === "ebay" || p.brand === "amazon") && p.status === "in" && (p.cart?.priceCents ?? 0) > 0)
-        .filter((p) => p.cart!.priceCents < bestTotal! && p.cart!.priceCents >= bestTotal! * BEST_MAX_UNDER_STORES)
-        .sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null
-    : null;
+        .filter((p) => p.cart!.priceCents < bestTotal! && p.cart!.priceCents >= bestTotal! * BEST_MAX_UNDER_STORES)        .sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null
+    // No store in stock: the cheapest priced eBay or Amazon row is the cheapest price there is (the import already bounds an
+    // eBay pick against the stores' median, so no 25% guard applies here).
+    : priced.sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null;
   if (winner) {
     winner.highlight = true;
     winner.bestTag = true;
@@ -145,6 +150,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const ship = getShipping();
   const promos = getPromos();
   const fmt = (m: number) => money(m, region);
+  // The cheapest in-stock store's row, for the header's cheapest row (below): captured while the rows are built.
+  let bestStoreRow: RowData | null = null;
   const stores: RowData[] = offers.map((o) => {
     const link = buyLink(o);
     // A multi-buy or free gift the store's own cart applied (lib/promos.ts): a note, never the row's price or its rank.
@@ -156,8 +163,7 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
     // The delivered total (BUG-05): the row's main price when delivery is known, and the sort key. deliveryFor is null when the
     // quote cannot say (between the last charged basket and the free threshold): those rows rank after the known ones, by price.
     const totalCents = o.st === "out" ? null : deliveredTotalOf(o, region);
-    return {
-      name: storeName(o.s),
+    return {      name: storeName(o.s),
       // The cheapest plain store gets the small "Best price" tag (owner, 2026-11-18), not a sub line; one that pays us keeps "Lowest store price".
       sub: o === best && !plainBest ? "Lowest store price" : null,
       // A sold-out row keeps its place at the bottom with no price (2026-11-06): a stale price there read as a deal.
@@ -180,6 +186,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
       event: { source: o.s, region, placement, ean: f.ean, to: link.to },
       ...(o.st !== "out" ? { cart: { title: cartTitle, image: f.img, priceCents: o.p, currency: r.currency } } : {}),
     };
+    if (o === best) bestStoreRow = row;
+    return row;
   });
   // Cheapest first by delivered total (BUG-05, DexCompare's rank rule): in-stock rows with a known total by that total, then in-stock
   // rows with unknown delivery by item price, then sold out. orderRows keeps this order inside the stores it returns.
@@ -210,8 +218,7 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   }
   // The presentation order is the rows' own (PriceRows.tsx, BUG-02): cheapest store first, paid marketplace rows in a labelled
   // "Sponsored" section below the stores. orderRows still groups the rows (lib/row-order.ts), PriceRows draws them.
-  return { ...orderRows(pinned, stores), overseas, overseasTo: r.name };
-}
+  return { ...orderRows(pinned, stores), overseas, overseasTo: r.name };}
 
 export function PriceTable({ f, region, ebay, placement = "table" }: { f: Product; region: RegionCode; ebay?: EbayPick; placement?: string }) {
   return <PriceRows {...priceRows(f, region, ebay, placement)} />;
