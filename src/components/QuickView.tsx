@@ -128,14 +128,14 @@ export function QuickView() {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={head.name}>
       <button type="button" aria-label="Close" tabIndex={-1} className="qv-backdrop absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onClick={close} />
-      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-line bg-card shadow-2xl sm:rounded-3xl">
+      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-line bg-card shadow-2xl sm:rounded-3xl">
         <div className="flex items-start gap-4 border-b border-line p-4 sm:p-5">
-          <div className="grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-2xl plate">
+          <div className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-2xl plate">
             <ProductImage src={head.img} alt={head.name} label={head.brand || "K-beauty"} eager className="h-full w-full object-contain p-2" />
           </div>
           <div className="min-w-0 flex-1">
             {head.brand && <p className="eyebrow truncate">{head.brand}</p>}
-            <h2 className="h-display mt-0.5 text-lg leading-snug">{short}</h2>
+            <h2 className="h-display mt-0.5 text-xl leading-snug">{short}</h2>
             {data && data !== "loading" && data.size && <p className="mt-1 text-xs text-soft">{data.size}</p>}
             {data && data !== "loading" && <ShareButton title={short} path={`/product/${head.slug}`} texts={data.share} className="mt-2" />}
           </div>
@@ -146,7 +146,7 @@ export function QuickView() {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
-          <h3 className="mb-3 text-sm font-semibold">Every store&apos;s price</h3>
+          <h3 className="mb-3 text-base font-semibold">Every store&apos;s price</h3>
           {data === "loading" ? (
             <Skeleton />
           ) : data ? (
@@ -164,7 +164,7 @@ export function QuickView() {
           )}
         </div>
         <div className="border-t border-line p-4 sm:px-5">
-          <Link prefetch={false} href={href} onClick={hide} className="btn-pop btn-buy flex min-h-[44px] w-full justify-center px-5 py-2.5 text-[15px]" data-qv-full-page>
+          <Link prefetch={false} href={href} onClick={hide} className="btn-pop btn-buy flex min-h-12 w-full justify-center px-5 py-3 text-base" data-qv-full-page>
             See full page: price history and details <span aria-hidden>→</span>
           </Link>
         </div>
@@ -177,12 +177,12 @@ function Skeleton() {
   return (
     <div className="space-y-2" aria-label="Loading prices" aria-busy="true">
       {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3">
+        <div key={i} className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3.5">
           <div className="flex-1 space-y-1.5">
             <div className="qv-shimmer h-3.5 w-1/3 rounded" />
             <div className="qv-shimmer h-2.5 w-1/4 rounded" />
           </div>
-          <div className="qv-shimmer h-8 w-20 rounded-full" />
+          <div className="qv-shimmer h-9 w-24 rounded-full" />
         </div>
       ))}
     </div>
