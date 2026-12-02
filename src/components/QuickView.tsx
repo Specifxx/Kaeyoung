@@ -154,7 +154,7 @@ export function QuickView() {
               const rows = data.rows[r.code];
               return (
                 <div key={r.code} className={`rp rp-${r.code}`}>
-                  {rows ? <PriceRows {...rows} /> : <p className="rounded-xl border border-line p-4 text-sm text-soft">No store {r.phrase} lists this product yet. The full page shows where it is sold.</p>}
+                  {rows ? <PriceRows {...rows} large /> : <p className="rounded-xl border border-line p-4 text-sm text-soft">No store {r.phrase} lists this product yet. The full page shows where it is sold.</p>}
                 </div>
               );
             })
