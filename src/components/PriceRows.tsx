@@ -2,12 +2,11 @@
 // A client component (2026-11-10, "Heavy pages"): the product page sends each region's rows once as data, not as
 // a server tree whose cart, vote and link islands each carried their own copy of the row in the RSC payload.
 // The rows of a price table, shared by the product page and the quick view.
-//
 // Order (mobile fixes, 2026-12-02, BUG-02/05): the cheapest row first, then the stores in delivered-total order, then the
 // paid marketplace rows (eBay, Amazon, partner feeds) in a clearly labelled "Sponsored" section below the cheapest stores.
 // The one exception is the cheapest row of all: when a marketplace row beats every store's delivered total it leads the list
-// with the BEST PRICE tag, and the header names it too. Paid rows are never counted as a store.
-import type { Offer } from "@/lib/types";
+// with the BEST PRICE tag, and the header names it too. Paid rows are never counted as a store. In the quick view the pinned
+// rows are drawn larger (owner, 2026-12-02): a bigger price, a bigger Shop button, more room.import type { Offer } from "@/lib/types";
 import { OutLink } from "./OutLink";
 import { AMAZON_PRICE_DISCLAIMER, AmazonPrice } from "./AmazonPrice";
 import { StoreVote } from "./StoreVote";
@@ -77,6 +76,10 @@ export interface RowsData {
   /** the region's name, for "Big retailers that deliver to Australia" */
   overseasTo?: string;
   stores: RowData[];
+  /** The row the page's cheapest-price header shows (owner, 2026-12-02): the cheapest priced row, eBay or Amazon included when
+   *  one genuinely beats the cheapest store, else the cheapest in-stock store's row; null when nothing has a price. Only
+   *  `priceRows` sets it; the rows themselves never read it. */
+  cheapest?: RowData | null;
 }
 
 /** Cheapest first by delivered total: rows with a known total by that total, then rows with unknown delivery by item price,
@@ -97,8 +100,7 @@ export function PriceRows({ pinned, overseas = [], overseasTo, stores, large = f
   return (
     <div className="space-y-2">
       {anyTotal && <p className="px-1 text-xs text-soft">Sorted by total incl. shipping. The big price is what one item costs delivered.</p>}
-      {first && <Row {...first} large={large} />}
-      <ol data-reveal="stagger" className="space-y-2">
+      {first && <Row {...first} large={large} />}      <ol data-reveal="stagger" className="space-y-2">
         {storeRows.map((r) => (
           <li key={r.event.source}>
             <Row {...r} />
@@ -160,8 +162,7 @@ function Deals({ deal, dealLabel, offer }: Pick<RowData, "deal" | "dealLabel" | 
   );
 }
 
-function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight = false, plainBest = false, bestTag = false, bestHint = null, brand, check = false, internal = false, from = false, ship, live, checkout = false, deal, dealLabel, offer, event, vote, cart, large = false }: RowData & { large?: boolean }) {
-  const s = status ? STOCK[status] : null;
+function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight = false, plainBest = false, bestTag = false, bestHint = null, brand, check = false, internal = false, from = false, ship, live, checkout = false, deal, dealLabel, offer, event, vote, cart, large = false }: RowData & { large?: boolean }) {  const s = status ? STOCK[status] : null;
   // BUG-08: stock is always "as of" a check, never a bare "In stock". The server's text is corrected in the browser (LiveAgo).
   const stockLabel = s && status === "in" && checkedAt ? (
     <span className={`chip ${s.cls}`}>
@@ -205,7 +206,7 @@ function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight
           <Deals deal={deal} dealLabel={dealLabel} offer={offer} />
         </p>
       </div>
-      {price && live && <AmazonPrice price={price} at={live.at} timeZone={live.timeZone} zoneLabel={live.zoneLabel} off={live.off} deal={live.deal} until={live.until} />}
+      {price && live && <AmazonPrice price={price} at={live.at} timeZone={live.timeZone} zoneLabel={live.zoneLabel} off={live.off} deal={live.deal} until={live.until} large={large} />}
       {price && !live && (
         <span className={`${highlight ? "pr-p text-accent-deep" : "pr-p"} ${large ? "text-xl" : ""}`}>
           {total && total !== price ? (
