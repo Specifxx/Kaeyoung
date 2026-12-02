@@ -42,5 +42,4 @@ test("premium members see every ad: no ad-free machinery is left anywhere (owner
     assert.doesNotMatch(fs.readFileSync(f, "utf8"), /usePremium|isPremium|data-adfree/, f);
   }
   // And ad-free is not sold as a Premium benefit: the Premium page says what it does not do, and that includes removing ads.
-  assert.match(fs.readFileSync("src/app/premium/page.tsx", "utf8"), /remove any ads/);
-});
+  assert.match(fs.readFileSync("src/app/premium/page.tsx", "utf8"), /remove any ads/);});
