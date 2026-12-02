@@ -134,9 +134,13 @@ export function SearchBox({ big = false }: { big?: boolean }) {
           aria-autocomplete="list"
           role="combobox"
           autoComplete="off"
-          className={`min-w-0 flex-1 bg-transparent font-sans text-ink placeholder:text-soft focus:outline-none ${big ? "text-lg" : "text-sm"}`}
+          enterKeyHint="search"
+          inputMode="search"
+          // 16px on phones (mobile fixes, 2026-12-02, BUG-03): a smaller input made iOS zoom in and clipped the typed text, so the
+          // search bar never showed the whole query. The box is full-width on phones (Header.tsx) and expands with its text.
+          className={`min-w-0 flex-1 bg-transparent font-sans text-ink placeholder:text-soft focus:outline-none ${big ? "text-lg" : "text-base"}`}
         />
-        <button type="submit" className={`btn-buy rounded-full font-semibold ${big ? "px-6 py-2" : "px-4 py-1 text-sm"}`}>
+        <button type="submit" className={`btn-buy min-h-[40px] rounded-full font-semibold ${big ? "px-6 py-2" : "px-4 py-2 text-sm"}`}>
           Search
         </button>
       </form>

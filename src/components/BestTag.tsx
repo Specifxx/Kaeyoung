@@ -4,11 +4,11 @@
 import { useState } from "react";
 import { BEST_PRICE_TAG } from "@/lib/best-tag";
 
-export function BestTag({ hint }: { hint?: string | null }) {
+export function BestTag({ hint, big = false }: { hint?: string | null; big?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <span className="inline-flex flex-wrap items-center gap-1" data-best-tag>
-      <span className="chip bg-subtle text-soft">{BEST_PRICE_TAG}</span>
+      <span className={`chip ${big ? "bg-save px-2.5 py-1 text-sm text-white dark:text-bg" : "bg-subtle text-soft"}`}>{BEST_PRICE_TAG}</span>
       {hint && (
         <>
           <button
@@ -17,7 +17,7 @@ export function BestTag({ hint }: { hint?: string | null }) {
             aria-label={hint}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-line text-[10px] font-semibold leading-none text-soft hover:border-soft"
+            className="inline-flex h-6 w-6 min-h-[24px] min-w-[24px] items-center justify-center rounded-full border border-line text-xs font-semibold leading-none text-soft hover:border-soft"
           >
             i
           </button>
