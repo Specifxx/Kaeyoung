@@ -1,27 +1,27 @@
 {
- "updatedAt": "2026-11-30T20:30:03.530Z",
+ "updatedAt": "2026-12-02T03:36:30.157Z",
  "stores": {
   "stylevana": {
    "live": [
     {
-     "id": "aw-4187449",
-     "code": "SVCMD",
-     "title": "K-Beauty First - Cyber Monday Drop - Up to 50% off",
-     "terms": "Member Exclusive: -20% on $99+ and -16% on $59+",
-     "start": "2026-11-29T16:00:00.000Z",
-     "end": "2026-12-01T15:59:00.000Z",
+     "id": "aw-4187494",
+     "code": "AFFFOO21",
+     "title": "Foodology Sale - up to 21% off",
+     "terms": "21% off on Foodology on US$99, 18% on rest on $99",
+     "start": "2026-11-30T16:00:00.000Z",
+     "end": "2026-12-31T15:59:00.000Z",
      "regions": "all",
-     "seen": "2026-11-30"
+     "seen": "2026-12-02"
     },
     {
-     "id": "aw-4179194",
-     "code": "AFF26BF",
-     "title": "2026 Black Friday: Up to 27% off",
-     "terms": "Member Exclusive: 27% off on $149+. 25% off on $79+. 18% off with no minimum spend. Guest Checkout: 10% off no minimum spend",
-     "start": "2026-11-26T16:00:00.000Z",
-     "end": "2026-12-01T15:59:00.000Z",
+     "id": "aw-4192744",
+     "code": "AFFPYU21",
+     "title": "Pyunkang Yul Perks: Up to 21% off + FREE Gift",
+     "terms": "Enjoy 21% off Pyunkang Yul orders over $79 plus a FREE full-sized gift, or get 18% off sitewide on $79+",
+     "start": "2026-11-30T16:00:00.000Z",
+     "end": "2026-12-31T15:59:00.000Z",
      "regions": "all",
-     "seen": "2026-11-27"
+     "seen": "2026-12-02"
     },
     {
      "id": "aw-4179209",
@@ -32,6 +32,16 @@
      "end": "2026-12-31T15:59:00.000Z",
      "regions": "all",
      "seen": "2026-11-26"
+    },
+    {
+     "id": "aw-4156340",
+     "code": "AFFBOJ21",
+     "title": "Beauty of Joseon Perks: Up to 21% off + FREE Gift",
+     "terms": "Unlock 21% off Beauty of Joseon and a FREE full-sized gift at $99+, or take 18% off sitewide on $99+",
+     "start": "2026-11-01T06:32:00.000Z",
+     "end": "2026-12-31T06:32:00.000Z",
+     "regions": "all",
+     "seen": "2026-12-02"
     },
     {
      "id": "aw-4018901",
@@ -74,6 +84,28 @@
    ],
    "ended": [
     {
+     "id": "aw-4179194",
+     "code": "AFF26BF",
+     "title": "2026 Black Friday: Up to 27% off",
+     "terms": "Member Exclusive: 27% off on $149+. 25% off on $79+. 18% off with no minimum spend. Guest Checkout: 10% off no minimum spend",
+     "start": "2026-11-26T16:00:00.000Z",
+     "end": "2026-12-01T15:59:00.000Z",
+     "regions": "all",
+     "seen": "2026-11-27",
+     "ended": "2026-12-02"
+    },
+    {
+     "id": "aw-4187449",
+     "code": "SVCMD",
+     "title": "K-Beauty First - Cyber Monday Drop - Up to 50% off",
+     "terms": "Member Exclusive: -20% on $99+ and -16% on $59+",
+     "start": "2026-11-29T16:00:00.000Z",
+     "end": "2026-12-01T15:59:00.000Z",
+     "regions": "all",
+     "seen": "2026-11-30",
+     "ended": "2026-12-02"
+    },
+    {
      "id": "aw-4119284",
      "code": "AFFADV26",
      "title": "Advent Calendar Sale",
@@ -91,17 +123,6 @@
      "terms": "Enjoy 21% off ANUA orders over $99 plus a FREE full-sized gift, or get 18% off sitewide on $99+",
      "start": "2026-10-31T16:00:00.000Z",
      "end": "2026-11-30T15:59:00.000Z",
-     "regions": "all",
-     "seen": "2026-11-26",
-     "ended": "2026-11-30"
-    },
-    {
-     "id": "aw-4156340",
-     "code": "AFFBOJ21",
-     "title": "Beauty of Joseon Perks: Up to 21% off + FREE Gift",
-     "terms": "Unlock 21% off Beauty of Joseon and a FREE full-sized gift at $99+, or take 18% off sitewide on $99+",
-     "start": "2026-11-01T06:32:00.000Z",
-     "end": "2026-11-30T06:32:00.000Z",
      "regions": "all",
      "seen": "2026-11-26",
      "ended": "2026-11-30"
