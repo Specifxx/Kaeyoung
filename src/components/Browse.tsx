@@ -22,6 +22,11 @@ export function Browse({ cat = "", brand = "", search = false, children }: { cat
   const [f, setF] = useState<Filters>({ ...NO_FILTERS, cat });
   const [touched, setTouched] = useState(search);
   const [shown, setShown] = useState(STEP);
+  // BUG-04: on a phone the filters filled the whole first screen and no result was visible. They sit behind a "Filters" button
+  // there; on a wider screen they stay out, as before.
+  const [showFilters, setShowFilters] = useState(false);
+  const activeFilters =
+    (f.cat ? 1 : 0) + (f.brand ? 1 : 0) + Object.values(f.facets).filter(Boolean).length + (f.minStars > 0 ? 1 : 0) + (f.inStock ? 1 : 0) + (f.maxPrice > 0 ? 1 : 0);
 
   const need = () => {
     if (!rows) loadIndex().then((r) => {
@@ -92,6 +97,15 @@ export function Browse({ cat = "", brand = "", search = false, children }: { cat
             <option key={s.key} value={s.key}>{s.label}</option>
           ))}
         </select>
+        <button
+          type="button"
+          onClick={() => setShowFilters((v) => !v)}
+          aria-expanded={showFilters}
+          className="inline-flex h-10 items-center justify-center rounded-full border border-line bg-card px-4 text-sm font-semibold text-ink hover:border-soft sm:hidden"
+        >
+          Filters{activeFilters ? ` (${activeFilters})` : ""}
+        </button>
+        <div className={showFilters ? "contents" : "hidden sm:contents"}>
         {!cat && (
           <select value={f.cat} onChange={(e) => set({ cat: e.target.value })} onFocus={need} aria-label="Product type" className={sel}>
             <option value="">Every type</option>
@@ -125,6 +139,7 @@ export function Browse({ cat = "", brand = "", search = false, children }: { cat
           <input type="checkbox" checked={f.inStock} onChange={(e) => set({ inStock: e.target.checked })} className="accent-[rgb(var(--accent))]" />
           In stock near me
         </label>
+        </div>
         {touched && (
           <button type="button" onClick={clear} className="h-10 rounded-full px-3 text-left text-sm font-semibold text-accent-deep hover:underline sm:text-center">
             Clear
