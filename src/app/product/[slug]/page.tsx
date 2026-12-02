@@ -6,7 +6,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { needIndexable, needPath, needsOfName } from "@/lib/needs";
 import { culledTarget } from "@/lib/culled";
 import { CAT_BY_KEY, REGIONS, SITE, type RegionCode } from "@/site";
-import { productIndexed, bestIn, brandKo, cheapestDelivered, familyKey, getMeta, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, productsForNeed, regionsOf, spreadIn, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
+import { productIndexed, bestIn, bestTotalIn, brandKo, cheapestDelivered, familyKey, getMeta, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, productsForNeed, regionsOf, spreadIn, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
 import { dayNumber, lowestOrderable } from "@/lib/history";
 import { decimal, money, niceDate, pct } from "@/lib/format";
 import { prebuiltProducts } from "@/lib/index-tiers";
@@ -242,7 +242,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           )}
 
           {REGIONS.map((r) => {
-            const b = bestIn(f, r.code);
+            // The header names the same cheapest store the table puts first (mobile fixes, 2026-12-02, BUG-05): cheapest by
+            // delivered total, not by item price. The big number stays the store's item price; the total is on its row.
+            const priced = bestIn(f, r.code);
+            const totalBest = bestTotalIn(f, r.code);
+            const b = priced && totalBest ? { ...priced, offer: totalBest } : priced;
             const s = spreadIn(f, r.code);
             return (
               <div key={r.code} className={`rp rp-${r.code} mt-5`}>
@@ -268,9 +272,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                             event={{ source: b.offer.s, region: r.code, placement: "hero", ean: f.ean, to: link.to }}
                             className="btn-pop btn-buy mt-4 px-7 py-2.5 text-[15px]"
                           >
-                            {link.to === "checkout" ? "Buy" : "Shop"} at {storeName(b.offer.s)} <span aria-hidden>→</span>
+                            Shop at {storeName(b.offer.s)} <span aria-hidden>→</span>
                           </OutLink>
-                          {link.to === "checkout" && <p className="mt-1.5 text-xs text-soft">Straight to {storeName(b.offer.s)}&apos;s checkout with this item in the bag.</p>}
                           {(() => {
                             // The cheapest paid row within 20% when the cheapest store pays nothing (lib/paid-alternative.ts).
                             const alt = paidAlternativeFor(f, r.code, ebay[r.code], "hero_alt");
@@ -324,9 +327,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           <details className="fine mt-3 text-xs leading-relaxed text-soft">
             <summary>How these prices are checked</summary>
           <p className="mt-2">
-            Prices are what each store&apos;s own site showed at our last daily check{meta ? ` (${niceDate(meta.updatedAt)})` : ""}, before delivery, and they can change at any time: the store&apos;s checkout is always the final price. Delivery
+            Prices are what each store&apos;s own site showed at our last daily check{meta ? ` (${niceDate(meta.updatedAt)})` : ""}, and they can change at any time: the store&apos;s checkout is always the final price. The big price on each row is the total for one item with delivery, where we know the delivery cost; the item price sits under it, and rows are sorted by that total, cheapest first. Delivery
             costs are each store&apos;s own quote for a small order to one city in your region, checked weekly; they can differ for your address. Every store listing here carries this product&apos;s barcode ({f.ean}), so it is the same product and
-            size, not a look-alike. Multi-buys and free gifts are what the store&apos;s own cart charged for 1, 2 and 3 of this product in the last two days; stores stay in single-item price order.{" "}
+            size, not a look-alike. Multi-buys and free gifts are what the store&apos;s own cart charged for 1, 2 and 3 of this product in the last two days.{" "}
             <Link prefetch={false} href="/basket" className="font-medium text-accent-deep hover:underline">Buying several products? Compare a whole basket →</Link>
           </p>
           </details>
@@ -425,7 +428,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </div>
               {low && (
                 <OutLink href={buyLink(low).href} event={{ source: low.s, region: r.code, placement: "buybar", ean: f.ean, to: buyLink(low).to }} className="btn-pop btn-buy px-6">
-                  {buyLink(low).to === "checkout" ? "Buy" : "Shop"}
+                  Shop
                 </OutLink>
               )}
             </div>
@@ -471,7 +474,7 @@ function Faq({ f, regions, rated, facts, sizes }: { f: Product; regions: RegionC
   ]);
   qa.push([
     "Are these prices with shipping?",
-    "The prices are each store's own listed price, before delivery, and they are sorted by that price. Under each store we show what delivery cost in that store's own quote for a small order to a city in your region (checked weekly), and from what order total it becomes free, when we know it. Your address can change the cost, so check the store's checkout before you buy. Buying several products? The basket compares whole orders with delivery.",
+    "The big price on each row is the total for one item with delivery, where we know the delivery cost, and the rows are sorted by that total, cheapest first. The item price sits under the total. Under each store we show what delivery cost in that store's own quote for a small order to a city in your region (checked weekly), and from what order total it becomes free, when we know it. Your address can change the cost, so check the store's checkout before you buy. Buying several products? The basket compares whole orders with delivery.",
   ]);
   return (
     <>
