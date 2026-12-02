@@ -288,8 +288,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                             event={{ source: b!.offer.s, region: r.code, placement: "hero", ean: f.ean, to: link.to }}
                             className="btn-pop btn-buy mt-4 px-7 py-2.5 text-[15px]"
                           >
-                            Shop at {storeName(b.offer.s)} <span aria-hidden>→</span>
-                          </OutLink>                          {(() => {
+                            Shop at {storeName(b!.offer.s)} <span aria-hidden>→</span>
+                          </OutLink>
+                          {(() => {
                             // The cheapest paid row within 20% when the cheapest store pays nothing (lib/paid-alternative.ts).
                             const alt = paidAlternativeFor(f, r.code, ebay[r.code], "hero_alt");
                             return alt ? (
