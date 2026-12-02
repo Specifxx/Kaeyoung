@@ -157,6 +157,24 @@ html:not([data-region]) .rn-US { display: none; }
     /* 44px tap target on phones (mobile fixes, 2026-12-02, BUG-07). */
     @apply min-h-11 shrink-0 px-4 py-1.5;
   }
+  /* Quick view (components/QuickView.tsx, owner 2026-12-02): the pinned eBay and Amazon rows are the ad, so in the quick view
+     they are bigger than a store row: a larger price, a larger Shop button, more room, on phones and desktops alike. The
+     best-price row stays the most prominent (its green ground and Best price tag are untouched). */
+  .qv-pins .pr {
+    @apply px-4 py-4;
+  }
+  .qv-pins .pr-n {
+    @apply text-base;
+  }
+  .qv-pins .pr-s {
+    @apply text-[13px];
+  }
+  .qv-pins .pr-p {
+    @apply text-xl;
+  }
+  .qv-pins .pr-b {
+    @apply min-h-12 px-5 py-2.5 text-base;
+  }
   /* Product tiles (components/Tiles.tsx): short names for ProductTile's look, so a hub of 200 tiles stays small. */
   .pt {
     @apply flex flex-col overflow-hidden;
@@ -717,8 +735,7 @@ html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) 
 }
 
 /* Premium members see the same ads as everyone (owner, 2026-12-01/02: ad-free is not a Premium feature). The old
-   html[data-adfree] rules and the boot script that set the flag are gone; this note stays so nobody re-adds them. */
-
+   ad-free CSS rules and the boot script that set the flag are gone; this note stays so nobody re-adds them. */
 /* xmas-logo:start (the same block on every Compare site) */
 /* ---------------------------------------------------------------------------
    Christmas logo (owner, 2026-11-20: "put a Santa hat on top of the logos for all
