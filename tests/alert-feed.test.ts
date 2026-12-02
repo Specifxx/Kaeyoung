@@ -29,11 +29,12 @@ test("the feed route is a static file, and the page never names RiftCompare or l
   }
 });
 
-test("members see no banner ads: the boot script, the sync and the CSS are all in place; price tables are untouched", () => {
+test("premium members see the same ads as everyone: no ad-free boot script, sync or hiding CSS (owner, 2026-12-01/02)", () => {
   const layout = fs.readFileSync("src/app/layout.tsx", "utf8");
-  assert.match(layout, /ADFREE_BOOT_SCRIPT/);
-  assert.match(layout, /<AdFreeSync \/>/);
+  assert.doesNotMatch(layout, /ADFREE_BOOT_SCRIPT/);
+  assert.doesNotMatch(layout, /<AdFreeSync \/>/);
   const css = fs.readFileSync("src/app/globals.css", "utf8");
-  assert.match(css, /html\[data-adfree\] \[data-ad="inline"\]/);
-  assert.doesNotMatch(css, /html\[data-adfree\][^{]*(PriceTable|price-table|\.pr-)/);
+  assert.doesNotMatch(css, /html\[data-adfree\]\s*\[data-ad="inline"\]/);
+  assert.doesNotMatch(fs.readFileSync("src/lib/premium-member.ts", "utf8"), /export const ADFREE_BOOT_SCRIPT/);
+  assert.ok(!fs.existsSync("src/components/premium/AdFreeSync.tsx"), "the sync component is gone");
 });
