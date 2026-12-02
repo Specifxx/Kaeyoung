@@ -12,7 +12,7 @@ import { decimal, money, niceDate, pct } from "@/lib/format";
 import { prebuiltProducts } from "@/lib/index-tiers";
 import { buyLink } from "@/lib/affiliate";
 import { ProductImage } from "@/components/ProductImage";
-import { PriceTable } from "@/components/PriceTable";
+import { PriceTable, priceRows } from "@/components/PriceTable";
 import { PriceHistory } from "@/components/Sparkline";
 import { RegionTabs } from "@/components/RegionPicker";
 import { TileGrid } from "@/components/ProductTile";
@@ -248,33 +248,48 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             const totalBest = bestTotalIn(f, r.code);
             const b = priced && totalBest ? { ...priced, offer: totalBest } : priced;
             const s = spreadIn(f, r.code);
+            // The cheapest priced row overall (owner, 2026-12-02): a priced eBay or Amazon row that genuinely beats the cheapest
+            // store leads the header, not the store; the table already highlights it. Null when nothing has a price.
+            const rows = priceRows(f, r.code, ebay[r.code]);
+            const cheapest = rows.cheapest;
+            const pinWin = cheapest && rows.pinned.includes(cheapest) ? cheapest : null;
             return (
               <div key={r.code} className={`rp rp-${r.code} mt-5`}>
-                {b ? (
+                {cheapest ? (
                   <div className="card p-5">
-                    <p className="text-sm text-soft">Lowest store price {r.phrase}</p>
-                    <p className="mt-0.5 text-4xl font-semibold tabular-nums tracking-tight text-ink">{money(b.offer.p, r.code)}</p>
+                    <p className="text-sm text-soft">{pinWin ? "Lowest price" : "Lowest store price"} {r.phrase}</p>
+                    <p className="mt-0.5 text-4xl font-semibold tabular-nums tracking-tight text-ink">{pinWin ? pinWin.price : money(b!.offer.p, r.code)}</p>
                     <p className="mt-1 text-sm text-soft">
-                      at <span className="font-medium text-ink">{storeName(b.offer.s)}</span> · {b.stores} store{b.stores === 1 ? "" : "s"} compared
-                      {s != null && s >= 0.05 ? (
+                      at <span className="font-medium text-ink">{pinWin ? pinWin.name : storeName(b!.offer.s)}</span>
+                      {b ? <> · {b.stores} store{b.stores === 1 ? "" : "s"} compared</> : null}
+                      {b && s != null && s >= 0.05 ? (
                         <>
                           {" "}· <span className="font-semibold text-save">save up to {pct(s)}</span>
                         </>
                       ) : null}
                     </p>
-                    <DeliveredLine f={f} region={r.code} />
-                    {(() => {
-                      const link = buyLink(b.offer);
+                    {b ? <DeliveredLine f={f} region={r.code} /> : null}
+                    {pinWin ? (
+                      <OutLink
+                        href={pinWin.href}
+                        paid={pinWin.paid}
+                        event={{ ...pinWin.event, placement: "hero" }}
+                        className="btn-pop btn-buy mt-4 px-7 py-2.5 text-[15px]"
+                      >
+                        Shop at {pinWin.name} <span aria-hidden>→</span>
+                      </OutLink>
+                    ) : (
+                    (() => {
+                      const link = buyLink(b!.offer);
                       return (
                         <>
                           <OutLink
                             href={link.href}
-                            event={{ source: b.offer.s, region: r.code, placement: "hero", ean: f.ean, to: link.to }}
+                            event={{ source: b!.offer.s, region: r.code, placement: "hero", ean: f.ean, to: link.to }}
                             className="btn-pop btn-buy mt-4 px-7 py-2.5 text-[15px]"
                           >
                             Shop at {storeName(b.offer.s)} <span aria-hidden>→</span>
-                          </OutLink>
-                          {(() => {
+                          </OutLink>                          {(() => {
                             // The cheapest paid row within 20% when the cheapest store pays nothing (lib/paid-alternative.ts).
                             const alt = paidAlternativeFor(f, r.code, ebay[r.code], "hero_alt");
                             return alt ? (
@@ -292,11 +307,12 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                           })()}
                         </>
                       );
-                    })()}
+                    })()
+                    )}
                     <div>
                       <AddToBasket slug={f.slug} />
                     </div>
-                    <WatchPrice productId={f.ean} region={r.code} priceCents={b.offer.p} />
+                    <WatchPrice productId={f.ean} region={r.code} priceCents={pinWin ? (pinWin.cart?.priceCents ?? b!.offer.p) : b!.offer.p} />
                   </div>
                 ) : (
                   <div className="card p-5 text-sm">
@@ -402,11 +418,20 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {REGIONS.map((r) => {
         const low = lowestOrderable(f.offers[r.code]);
         const alt = low ? paidAlternativeFor(f, r.code, ebay[r.code], "buybar_alt") : null;
+        // The bar shows the cheapest priced row overall (owner, 2026-12-02), same rule as the hero above.
+        const rows = priceRows(f, r.code, ebay[r.code]);
+        const cheapest = rows.cheapest;
+        const pinWin = cheapest && rows.pinned.includes(cheapest) ? cheapest : null;
         return (
           <div key={r.code} className={`rp rp-${r.code}`}>
             <div data-buybar className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-card/95 px-4 py-2.5 backdrop-blur md:hidden">
               <div className="min-w-0 flex-1">
-                {low ? (
+                {pinWin ? (
+                  <>
+                    <p className="truncate text-xs text-soft">Lowest {r.phrase}: {pinWin.name}</p>
+                    <p className="text-xl font-semibold tabular-nums">{pinWin.price}</p>
+                  </>
+                ) : low ? (
                   <>
                     <p className="truncate text-xs text-soft">Lowest {r.phrase}: {storeName(low.s)}</p>
                     <p className="text-xl font-semibold tabular-nums">{money(low.p, r.code)}</p>
@@ -426,7 +451,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   <p className="text-sm text-soft">No store {r.phrase} has it in stock</p>
                 )}
               </div>
-              {low && (
+              {pinWin ? (
+                <OutLink href={pinWin.href} paid={pinWin.paid} event={{ ...pinWin.event, placement: "buybar" }} className="btn-pop btn-buy px-6">
+                  Shop
+                </OutLink>
+              ) : low && (
                 <OutLink href={buyLink(low).href} event={{ source: low.s, region: r.code, placement: "buybar", ean: f.ean, to: buyLink(low).to }} className="btn-pop btn-buy px-6">
                   Shop
                 </OutLink>
