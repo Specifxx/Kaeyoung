@@ -135,10 +135,11 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   // best price"): a priced eBay or Amazon row strictly under the cheapest in-stock store's delivered total, but never more than 25% under it
   // (that is a wrong product, not a deal). It also carries the big BEST PRICE tag (mobile fixes, 2026-12-02): the cheapest row, marketplace
   // or store, is the one the header names and the table puts first.
+  const priced = pinned.filter((p) => (p.brand === "ebay" || p.brand === "amazon") && p.status === "in" && (p.cart?.priceCents ?? 0) > 0);
   const winner = best
-    ? pinned
-        .filter((p) => (p.brand === "ebay" || p.brand === "amazon") && p.status === "in" && (p.cart?.priceCents ?? 0) > 0)
-        .filter((p) => p.cart!.priceCents < bestTotal! && p.cart!.priceCents >= bestTotal! * BEST_MAX_UNDER_STORES)        .sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null
+    ? priced
+        .filter((p) => p.cart!.priceCents < bestTotal! && p.cart!.priceCents >= bestTotal! * BEST_MAX_UNDER_STORES)
+        .sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null
     // No store in stock: the cheapest priced eBay or Amazon row is the cheapest price there is (the import already bounds an
     // eBay pick against the stores' median, so no 25% guard applies here).
     : priced.sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null;
@@ -163,7 +164,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
     // The delivered total (BUG-05): the row's main price when delivery is known, and the sort key. deliveryFor is null when the
     // quote cannot say (between the last charged basket and the free threshold): those rows rank after the known ones, by price.
     const totalCents = o.st === "out" ? null : deliveredTotalOf(o, region);
-    return {      name: storeName(o.s),
+    const row: RowData = {
+      name: storeName(o.s),
       // The cheapest plain store gets the small "Best price" tag (owner, 2026-11-18), not a sub line; one that pays us keeps "Lowest store price".
       sub: o === best && !plainBest ? "Lowest store price" : null,
       // A sold-out row keeps its place at the bottom with no price (2026-11-06): a stale price there read as a deal.
@@ -218,7 +220,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   }
   // The presentation order is the rows' own (PriceRows.tsx, BUG-02): cheapest store first, paid marketplace rows in a labelled
   // "Sponsored" section below the stores. orderRows still groups the rows (lib/row-order.ts), PriceRows draws them.
-  return { ...orderRows(pinned, stores), overseas, overseasTo: r.name };}
+  return { ...orderRows(pinned, stores), overseas, overseasTo: r.name, cheapest: winner ?? bestStoreRow };
+}
 
 export function PriceTable({ f, region, ebay, placement = "table" }: { f: Product; region: RegionCode; ebay?: EbayPick; placement?: string }) {
   return <PriceRows {...priceRows(f, region, ebay, placement)} />;

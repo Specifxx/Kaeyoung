@@ -6,7 +6,8 @@
 // paid marketplace rows (eBay, Amazon, partner feeds) in a clearly labelled "Sponsored" section below the cheapest stores.
 // The one exception is the cheapest row of all: when a marketplace row beats every store's delivered total it leads the list
 // with the BEST PRICE tag, and the header names it too. Paid rows are never counted as a store. In the quick view the pinned
-// rows are drawn larger (owner, 2026-12-02): a bigger price, a bigger Shop button, more room.import type { Offer } from "@/lib/types";
+// rows are drawn larger (owner, 2026-12-02): a bigger price, a bigger Shop button, more room.
+import type { Offer } from "@/lib/types";
 import { OutLink } from "./OutLink";
 import { AMAZON_PRICE_DISCLAIMER, AmazonPrice } from "./AmazonPrice";
 import { StoreVote } from "./StoreVote";
@@ -100,7 +101,8 @@ export function PriceRows({ pinned, overseas = [], overseasTo, stores, large = f
   return (
     <div className="space-y-2">
       {anyTotal && <p className="px-1 text-xs text-soft">Sorted by total incl. shipping. The big price is what one item costs delivered.</p>}
-      {first && <Row {...first} large={large} />}      <ol data-reveal="stagger" className="space-y-2">
+      {first && <Row {...first} large={large} />}
+      <ol data-reveal="stagger" className="space-y-2">
         {storeRows.map((r) => (
           <li key={r.event.source}>
             <Row {...r} />
@@ -162,7 +164,8 @@ function Deals({ deal, dealLabel, offer }: Pick<RowData, "deal" | "dealLabel" | 
   );
 }
 
-function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight = false, plainBest = false, bestTag = false, bestHint = null, brand, check = false, internal = false, from = false, ship, live, checkout = false, deal, dealLabel, offer, event, vote, cart, large = false }: RowData & { large?: boolean }) {  const s = status ? STOCK[status] : null;
+function Row({ name, sub, price, total, checkedAt, status, href, paid, highlight = false, plainBest = false, bestTag = false, bestHint = null, brand, check = false, internal = false, from = false, ship, live, checkout = false, deal, dealLabel, offer, event, vote, cart, large = false }: RowData & { large?: boolean }) {
+  const s = status ? STOCK[status] : null;
   // BUG-08: stock is always "as of" a check, never a bare "In stock". The server's text is corrected in the browser (LiveAgo).
   const stockLabel = s && status === "in" && checkedAt ? (
     <span className={`chip ${s.cls}`}>
