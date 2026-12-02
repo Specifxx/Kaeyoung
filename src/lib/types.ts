@@ -84,6 +84,9 @@ export interface EbayPick {
   u: string;
   t: string;
   img: string | null;
+  /** the day this listing was last checked, YYYY-MM-DD (scripts/ebay-import.ts stamps it): the row shows "last checked" from it,
+   *  and a row is kept when a later search finds nothing (mobile fixes, 2026-12-02: keep the last price, never an empty row). */
+  at?: string;
 }
 export type EbayData = Record<string, Partial<Record<RegionCode, EbayPick>>>;
 
