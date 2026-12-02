@@ -1,12 +1,11 @@
-// One region's price table. Stores are in price order (orderable first), each
-// with what delivery costs when its weekly quote is known (lib/shipping.ts);
-// eBay and Amazon take the top two rows (owner, 2026-10-30), drawn exactly like
-// a store row (owner, 2026-11-01: "blend in and look exactly the same"), then the
-// beauty partners; all sit above the stores, labelled "Paid link", never counted
-// as a store and never the "best price" (family rule: commission never re-ranks).
+// One region's price table. Stores are in delivered-total order (cheapest first, orderable first), each with what delivery costs
+// when its weekly quote is known (lib/shipping.ts); eBay, Amazon and the paid partner rows sit in a labelled "Sponsored" section
+// below the stores (mobile fixes, 2026-12-02, BUG-02), drawn like a store row, except the cheapest row of all, marketplace or
+// store, which leads the list with the BEST PRICE tag. Paid rows are never counted as a store; a marketplace row is the best price
+// only when it beats the cheapest store's delivered total (and not by more than 25%).
 import { REGION_BY_CODE, type RegionCode } from "@/site";
 import { amazonItemUrl, amazonPricedUrl, buyLink, amazonSearchUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, partnerAwinId, partnerProductUrl, partnersFor, searchQuery, storePays, subId } from "@/lib/affiliate";
-import { getInrewards, getPartnerPrices, getPromos, getShipping, storeName } from "@/lib/data";
+import { bestTotalIn, deliveredTotalOf, getInrewards, getMeta, getPartnerPrices, getPromos, getShipping, storeName } from "@/lib/data";
 import { STORE_BY_ID } from "@/content/stores";
 import { awinProgrammeFor } from "@/lib/awin";
 import { awinOffers, bestPerItem, dealNote, liveDeal, offerNote, type AwinPromotion } from "@/lib/promos";
@@ -40,13 +39,20 @@ const asinsFor = (r: RegionCode) => {
 /** An eBay or Amazon price more than 25% under the cheapest store is a wrong product, never the best price. */
 const BEST_MAX_UNDER_STORES = 0.75;
 
-/** One region's rows, eBay first and Amazon second, then partners, then the
- *  stores in price order. Plain data, so the quick view (/q/<slug>) draws the
- *  same rows as the product page. */
+/** One region's rows: the cheapest store first by delivered total, then the
+ *  stores in total order, then the paid marketplace rows in a labelled
+ *  "Sponsored" section (mobile fixes, 2026-12-02, BUG-02/05: the list used to
+ *  open with eBay, Amazon and the paid rows, and sorted by the item price
+ *  while showing it, so it read out of order). Plain data, so the quick view
+ *  (/q/<slug>) draws the same rows as the product page. */
 export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, placement = "table"): RowsData {
   const offers = f.offers[region] ?? [];
   const r = REGION_BY_CODE[region];
-  const best = offers.find((o) => o.st !== "out");
+  // Cheapest by delivered total (lib/data.ts bestTotalIn), not by item price: the header, the BEST PRICE tag and the first row
+  // must name the same store.
+  const best = bestTotalIn(f, region);
+  const bestTotal = best ? deliveredTotalOf(best, region) ?? best.p : null;
+  const checkedAt = getMeta()?.updatedAt ?? null;
   const q = searchQuery(f);
   const sub = subId(region, `${placement}_pinned`, f.ean);
   const ebayUrl = ebay ? ebayAffiliateUrl(ebay.u, sub) : ebaySearchUrl(q, region, sub);
@@ -75,6 +81,10 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
       // A priced eBay row works like a store row (owner, 2026-11-06): in stock, thumbs and the cart list.
       status: ebay ? "in" : null,
       href: ebayUrl,
+      sponsored: true,
+      // The listing's last-checked day (scripts/ebay-import.ts stamps it; a search that finds nothing keeps the last price and
+      // moves this date, so the row never goes blank). Without one, the release's last check (checkedAt) stands in.
+      checkedAt: ebay?.at ?? checkedAt,
       // Every price row has an Add to cart (owner, 2026-11-17): the search row's line opens this tagged link and says "See today's price".
       ...(ebay ? { vote: ebay.u } : {}),
       cart: { title: cartTitle, image: f.img, priceCents: ebay ? ebay.p : 0, currency: r.currency },
@@ -92,6 +102,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
       // Amazon's own listing works like a store row too; the cart list drops its price after 24 hours (lib/cart-list.ts).
       status: liveUrl && live ? "in" : null,
       href: amazonUrl,
+      sponsored: true,
+      checkedAt: live?.at ?? checkedAt,
       ...(liveUrl && live ? { vote: liveUrl, cart: { title: cartTitle, image: f.img, priceCents: live.p, currency: r.currency } } : {}),
       live: liveUrl && live && clock ? { at: live.at, timeZone: clock.timeZone, zoneLabel: clock.label, off: live.off, deal: live.deal, until: live.until } : undefined,
       paid: true,
@@ -110,22 +122,24 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
     const productHref = fed && partnerProductUrl(p, fed.u, sub);
     const offer = paid ? offersNote(partnerAwinId(p), region) : null;
     if (fed && productHref) {
-      pinned.push({ name: p.name, sub: `${p.note}, this exact barcode`, price: money(fed.p, region), status: "in", href: productHref, paid: true, offer, cart: { title: cartTitle, image: f.img, priceCents: fed.p, currency: r.currency }, event: { ...event, placement: `${placement}_pinned` } });
+      pinned.push({ name: p.name, sub: `${p.note}, this exact barcode`, price: money(fed.p, region), status: "in", href: productHref, paid: true, sponsored: true, checkedAt, offer, cart: { title: cartTitle, image: f.img, priceCents: fed.p, currency: r.currency }, event: { ...event, placement: `${placement}_pinned` } });
       continue;
     }
     overseas.push({ name: p.name, sub: p.note, price: null, status: null, href, paid, offer, cart: { title: cartTitle, image: f.img, priceCents: 0, currency: r.currency }, event });
   }
   // The cheapest row of the table carries the highlight, whichever row it is (owner, 2026-11-18, withdrawing "eBay and Amazon are never the
-  // best price"): a priced eBay or Amazon row strictly under the cheapest in-stock store, but never more than 25% under it (that is a
-  // wrong product, not a deal). Row order is unchanged: eBay, Amazon, then the stores.
+  // best price"): a priced eBay or Amazon row strictly under the cheapest in-stock store's delivered total, but never more than 25% under it
+  // (that is a wrong product, not a deal). It also carries the big BEST PRICE tag (mobile fixes, 2026-12-02): the cheapest row, marketplace
+  // or store, is the one the header names and the table puts first.
   const winner = best
     ? pinned
         .filter((p) => (p.brand === "ebay" || p.brand === "amazon") && p.status === "in" && (p.cart?.priceCents ?? 0) > 0)
-        .filter((p) => p.cart!.priceCents < best.p && p.cart!.priceCents >= best.p * BEST_MAX_UNDER_STORES)
+        .filter((p) => p.cart!.priceCents < bestTotal! && p.cart!.priceCents >= bestTotal! * BEST_MAX_UNDER_STORES)
         .sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null
     : null;
   if (winner) {
     winner.highlight = true;
+    winner.bestTag = true;
     winner.sub = `Lowest price · ${winner.sub ?? ""}`.replace(/ · $/, "");
   }
   const ship = getShipping();
@@ -139,12 +153,19 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
     const lowest = !!(per && best && per.q > 1 && per.each < best.p);
     const store = STORE_BY_ID[o.s];
     const plainBest = o === best && !winner && isPlainBest({ paid: storePays(o.s) });
+    // The delivered total (BUG-05): the row's main price when delivery is known, and the sort key. deliveryFor is null when the
+    // quote cannot say (between the last charged basket and the free threshold): those rows rank after the known ones, by price.
+    const totalCents = o.st === "out" ? null : deliveredTotalOf(o, region);
     return {
       name: storeName(o.s),
       // The cheapest plain store gets the small "Best price" tag (owner, 2026-11-18), not a sub line; one that pays us keeps "Lowest store price".
       sub: o === best && !plainBest ? "Lowest store price" : null,
       // A sold-out row keeps its place at the bottom with no price (2026-11-06): a stale price there read as a deal.
       price: o.st === "out" ? null : money(o.p, region),
+      total: totalCents != null && totalCents !== o.p ? money(totalCents, region) : null,
+      totalCents,
+      // When the row was last checked (BUG-08): the release's last import, shown as "In stock as of …", never a bare "In stock".
+      checkedAt,
       status: o.st,
       href: link.href,
       vote: o.u,
@@ -159,6 +180,12 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
       event: { source: o.s, region, placement, ean: f.ean, to: link.to },
       ...(o.st !== "out" ? { cart: { title: cartTitle, image: f.img, priceCents: o.p, currency: r.currency } } : {}),
     };
+  });
+  // Cheapest first by delivered total (BUG-05, DexCompare's rank rule): in-stock rows with a known total by that total, then in-stock
+  // rows with unknown delivery by item price, then sold out. orderRows keeps this order inside the stores it returns.
+  stores.sort((a, b) => {
+    const rank = (x: RowData) => (x.status === "out" ? 2 : x.totalCents != null ? 0 : 1);
+    return rank(a) - rank(b) || (a.totalCents ?? a.cart?.priceCents ?? Infinity) - (b.totalCents ?? b.cart?.priceCents ?? Infinity);
   });
   // No Amazon price: the unpriced "Check on Amazon" row (owner, 2026-11-17: "even if there are no Amazon prices available, we should have
   // an option to check on Amazon in our price rows"), a pinned affiliate row at the TOP with eBay (owner, 2026-11-17), on the page and the quick view, the item's own page where the
@@ -176,11 +203,13 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
         status: null,
         href,
         paid: true,
+        sponsored: true,
         cart: { title: cartTitle, image: f.img, priceCents: 0, currency: r.currency },
         event: { source: "amazon", region, placement: "check_amazon", ean: f.ean },
       });
   }
-  // Owner, 2026-11-17: every affiliated row at the top by price, then the cheapest plain store, then the rest (lib/row-order.ts).
+  // The presentation order is the rows' own (PriceRows.tsx, BUG-02): cheapest store first, paid marketplace rows in a labelled
+  // "Sponsored" section below the stores. orderRows still groups the rows (lib/row-order.ts), PriceRows draws them.
   return { ...orderRows(pinned, stores), overseas, overseasTo: r.name };
 }
 
