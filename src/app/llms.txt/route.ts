@@ -14,6 +14,7 @@ export function GET() {
     `> ${SITE.description} ${getProducts().length.toLocaleString("en-US")} products compared. Prices are each store's own, in its own currency, never converted. Only beauty stores, never open marketplaces.`,
     "",
     "## Main pages",
+    `- [Compare Korean skincare prices](${SITE.url}/compare-korean-skincare-prices): every store's price for the same barcode, size by size`,
     `- [Popular K-beauty](${SITE.url}/popular): stocked by the most stores`,
     `- [Deals](${SITE.url}/deals): same barcode, at least 10% cheaper at one store`,
     `- [Brands](${SITE.url}/brands)`,
