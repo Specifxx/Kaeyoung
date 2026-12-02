@@ -37,7 +37,7 @@ export default function PremiumPage() {
         </p>
         <h2>What it does not do</h2>
         <p>
-          It does not change which stores are shown or in what order, hide any price, or promise stock: alerts use the same daily store check as the site, so a product that sells out within hours can be gone by the time you click.
+          It does not change which stores are shown or in what order, hide any price, remove any ads, or promise stock: alerts use the same daily store check as the site, so a product that sells out within hours can be gone by the time you click.
           Prices are the lowest in-stock store price, before delivery.
         </p>
         <p>Questions? <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>

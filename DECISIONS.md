@@ -2100,3 +2100,13 @@ Bill (2026-12-01): "pivot kaeyoung into all popular beauty and skincare product 
 Owner (1 Dec): "make the see the deals underlined and the ad the actual button for all sites". The partner link (eBay Daily Deals or
 TCGplayer's standing offer) is the yellow pill with its "Ad" label inside; our own deals page is an underlined link. Released urgently on the
 owner's go (decision card, 1 Dec 07:36 UTC).
+
+## 2026-12-02 — Premium ad suppression is gone entirely; eBay prices stay stale-labelled; the header shows the cheapest row (owner)
+
+Premium users see every ad. The `data-adfree` machinery left over from 1 Dec is removed, not just switched off: no boot script, no `AdFreeSync`, no `html[data-adfree]` CSS, no `data-adfree` check in any ad component. Nothing in the code gates an ad, an eBay row, a TCGplayer row or an Amazon row on premium status, and ad-free is not a Premium benefit anywhere in the copy (the Premium page's "What it does not do" says so).
+
+eBay rows keep the last price when a search finds nothing (scripts/ebay-import.ts no longer deletes the pick; a fresh pick is stamped with the date it was verified, `EbayPick.at`), and the row says "last checked 30 Nov" when that date is before today (lib/ebay.ts `isEbayStale`). An empty row / Search button never replaces a price we have.
+
+The cheapest-price header matches the cheapest priced row: `priceRows` returns `cheapest` (a priced eBay or Amazon row that genuinely beats the cheapest store, within the 25% guard, else the cheapest in-stock store), and the product page's hero and phone buy bar show it, with its own Shop button. The table already highlighted such a winner since 18 Nov.
+
+Positioning (owner, 2026-12-02): the pinned eBay and Amazon rows already sit at the point of decision, first in "Every store's price" on the product page and in the quick view, with the cheapest row highlighted; a priced eBay or Amazon row is never shown only as a search link. Rows stay ranked by item price, cheapest first; delivery is shown under each row and the hero's delivered line says when delivery changes the cheapest, because delivery is unknown for most stores and cannot be ranked on. The quick view's pinned rows are now drawn larger (`.qv-pins` in `app/globals.css`, `PriceRows large`): a larger price, a larger Shop button and more room, on phones and desktops alike; the store rows are untouched, and the best-price row stays the most prominent. No display ads: affiliate positioning only (owner, 2026-11-26).

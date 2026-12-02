@@ -81,6 +81,10 @@ export interface EbayPick {
   p: number;
   /** the postage included in `p` (minor units; 0 = free). Absent on a row from before 2026-10-31: never shown. */
   sh?: number;
+  /** the date (YYYY-MM-DD) the price was last verified by a search that found it (scripts/ebay-import.ts, owner 2026-12-02: a
+   *  search that finds nothing keeps the last price and its date, so the row can say when it was last checked). Absent on a
+   *  pick written before then: its date is unknown, so no label. */
+  at?: string;
   u: string;
   t: string;
   img: string | null;

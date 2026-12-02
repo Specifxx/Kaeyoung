@@ -210,12 +210,6 @@ export async function openBilling(token: string): Promise<{ url: string } | { me
   return j.url ? { url: j.url } : { message: j.error || "Couldn't open billing. Try again." };
 }
 
-// AD-FREE FOR MEMBERS (owner, 2026-11-16: Premium needed real value). A member's browser sets data-adfree on <html> before first paint, from the
-// membership it cached (the hourly re-check in AdFreeSync corrects it), and globals.css hides the banner ads and the phone dock under it.
-// Price tables, stores, their order and the paid rows inside them are untouched: this removes banners, nothing else, and the one CDN copy
-// of every page stays the same for everyone.
-export const ADFREE_BOOT_SCRIPT = ``; // no-op since 2026-12-01: Premium keeps the ads (owner)
-
 /** Funnel events (GA4, best-effort, consent-respecting): premium_corner_click, premium_view, premium_trial_click, premium_signin_redirect, premium_checkout_open. Added 2026-11-16 because Dex Premium had no numbers at all. */
 export function trackPremium(event: string, params: Record<string, unknown> = {}): void {
   try {
