@@ -210,6 +210,9 @@ export async function openBilling(token: string): Promise<{ url: string } | { me
   return j.url ? { url: j.url } : { message: j.error || "Couldn't open billing. Try again." };
 }
 
+// Ad-free was a Premium feature until 2026-12-01/02 (owner: premium members see all ads; ad-free is removed as a Premium feature
+// entirely, from pricing pages, benefit tables, FAQs and code). The boot script, the AdFreeSync component and the
+// CSS that hid the banner ads and the phone dock are gone; this note stays so nobody re-adds them.
 /** Funnel events (GA4, best-effort, consent-respecting): premium_corner_click, premium_view, premium_trial_click, premium_signin_redirect, premium_checkout_open. Added 2026-11-16 because Dex Premium had no numbers at all. */
 export function trackPremium(event: string, params: Record<string, unknown> = {}): void {
   try {
