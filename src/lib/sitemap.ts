@@ -65,6 +65,7 @@ function pageUrls(): SitemapUrl[] {
     u("/", 1),
     ...CATEGORIES.map((c) => u(`/${c.key}`, 0.9)),
     u("/popular", 0.8),
+    u("/compare-korean-skincare-prices", 0.8),
     u("/deals", 0.8),
     u("/black-friday", 0.8),
     u("/cyber-monday", 0.8),

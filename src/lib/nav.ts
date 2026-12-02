@@ -46,6 +46,7 @@ export function navGroups(counts: Record<CatKey, number>, topBrands: { slug: str
         // Black Friday, then Cyber Monday, while the strip shows (lib/black-friday.ts saleStrip).
         ...saleLinks(),
         { href: "/popular", label: "Popular" },
+        { href: "/compare-korean-skincare-prices", label: "Compare skincare prices" },
         { href: "/deals", label: "Deals today" },
         { href: "/codes", label: "Discount codes" },
         { href: "/basket", label: "Basket compare" },
