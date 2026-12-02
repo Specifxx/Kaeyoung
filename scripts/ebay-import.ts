@@ -124,8 +124,9 @@ async function main() {
     const items = ((await r.json()) as { itemSummaries?: EbayItem[] }).itemSummaries ?? [];
     const pick = ebayPick(items, f.offers[region] ?? [], region);
     const entry = (data[f.ean] ??= {});
-    if (pick) entry[region] = pick;
-    else delete entry[region];
+    // Owner, 2026-12-02: a search that finds nothing keeps the last price we have, with the date it was last verified, instead of
+    // an empty row: the row shows "last checked <date>". A fresh pick is stamped with today; a kept one keeps its old date.
+    if (pick) entry[region] = { ...pick, at: today };
     if (!Object.keys(entry).length) delete data[f.ean];
     checked[`${f.ean}:${region}`] = today;
     await new Promise((res) => setTimeout(res, 150));

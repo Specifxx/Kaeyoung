@@ -47,6 +47,15 @@ export function statedPostage(it: EbayItem, currency: string, minor: number): nu
 /** May a stored row be shown? Only one with its postage known (rows from before 2026-10-31 have none). */
 export const ebayRowShown = (pick: EbayPick | undefined): pick is EbayPick => !!pick && pick.sh != null;
 
+/** Is an eBay price stale (owner, 2026-12-02: keep the last price with its last-checked time, never an empty row)? True when
+ *  the price was verified on a day before `today`; a pick with no date was written before dates were kept, so it says nothing. */
+export const isEbayStale = (at: string | undefined, today: string): boolean => !!at && at < today;
+
+/** "30 Nov" for a YYYY-MM-DD date, for the stale eBay row's "last checked" line. */
+export function shortDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
 // Counterfeit K-beauty overwhelmingly ships from these; genuine stock from a
 // real seller is listed from Korea, the US, Europe or Australia.
 const BOOTLEG_ORIGINS = new Set(["CN", "HK"]);

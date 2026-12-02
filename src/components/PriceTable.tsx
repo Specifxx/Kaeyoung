@@ -16,6 +16,7 @@ import { AMAZON_CLOCK, amazonLive } from "@/lib/amazon-live";
 import { readAsins, type AsinFile } from "@/lib/amazon-asins";
 import { deliveryNote } from "@/lib/shipping";
 import { money } from "@/lib/format";
+import { isEbayStale, shortDate } from "@/lib/ebay";
 import type { EbayPick, Product } from "@/lib/types";
 import { orderRows } from "@/lib/row-order";
 import { bestPriceHint, isPlainBest } from "@/lib/best-tag";
@@ -62,12 +63,15 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const clock = AMAZON_CLOCK[region];
   const pinned: RowData[] = [];
   const cartTitle = f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? `${f.brand} ${f.name}` : f.name;
+  // The build's date: an eBay price verified before today is stale (owner, 2026-12-02: kept, with its last-checked time).
+  const today = new Date().toISOString().slice(0, 10);
+  const ebayStale = ebay && isEbayStale(ebay.at, today);
   if (ebayUrl)
     pinned.push({
       // No listing priced: a standout "Also check on eBay" search row instead (owner, 2026-11-06).
       name: ebay ? "eBay" : "Also check on eBay",
       // The cheapest new local listing the last search found, delivered: listings come and go, so "from".
-      sub: ebay ? `New, ${ebay.sh ? "incl. postage" : "free postage"}` : `New listings on ${ebayShopHost(region)?.replace("www.", "")}`,
+      sub: ebay ? `New, ${ebay.sh ? "incl. postage" : "free postage"}${ebayStale ? ` · last checked ${shortDate(ebay.at!)}` : ""}` : `New listings on ${ebayShopHost(region)?.replace("www.", "")}`,
       check: !ebay,
       brand: "ebay",
       price: ebay ? money(ebay.p, region) : null,
@@ -118,12 +122,14 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   // The cheapest row of the table carries the highlight, whichever row it is (owner, 2026-11-18, withdrawing "eBay and Amazon are never the
   // best price"): a priced eBay or Amazon row strictly under the cheapest in-stock store, but never more than 25% under it (that is a
   // wrong product, not a deal). Row order is unchanged: eBay, Amazon, then the stores.
+  const priced = pinned.filter((p) => (p.brand === "ebay" || p.brand === "amazon") && p.status === "in" && (p.cart?.priceCents ?? 0) > 0);
   const winner = best
-    ? pinned
-        .filter((p) => (p.brand === "ebay" || p.brand === "amazon") && p.status === "in" && (p.cart?.priceCents ?? 0) > 0)
+    ? priced
         .filter((p) => p.cart!.priceCents < best.p && p.cart!.priceCents >= best.p * BEST_MAX_UNDER_STORES)
         .sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null
-    : null;
+    // No store in stock: the cheapest priced eBay or Amazon row is the cheapest price there is (the import already bounds an
+    // eBay pick against the stores' median, so no 25% guard applies here).
+    : priced.sort((a, b) => a.cart!.priceCents - b.cart!.priceCents)[0] ?? null;
   if (winner) {
     winner.highlight = true;
     winner.sub = `Lowest price · ${winner.sub ?? ""}`.replace(/ · $/, "");
@@ -131,6 +137,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
   const ship = getShipping();
   const promos = getPromos();
   const fmt = (m: number) => money(m, region);
+  // The cheapest in-stock store's row, for the header's cheapest row (below): captured while the rows are built.
+  let bestStoreRow: RowData | null = null;
   const stores: RowData[] = offers.map((o) => {
     const link = buyLink(o);
     // A multi-buy or free gift the store's own cart applied (lib/promos.ts): a note, never the row's price or its rank.
@@ -139,7 +147,7 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
     const lowest = !!(per && best && per.q > 1 && per.each < best.p);
     const store = STORE_BY_ID[o.s];
     const plainBest = o === best && !winner && isPlainBest({ paid: storePays(o.s) });
-    return {
+    const row: RowData = {
       name: storeName(o.s),
       // The cheapest plain store gets the small "Best price" tag (owner, 2026-11-18), not a sub line; one that pays us keeps "Lowest store price".
       sub: o === best && !plainBest ? "Lowest store price" : null,
@@ -159,6 +167,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
       event: { source: o.s, region, placement, ean: f.ean, to: link.to },
       ...(o.st !== "out" ? { cart: { title: cartTitle, image: f.img, priceCents: o.p, currency: r.currency } } : {}),
     };
+    if (o === best) bestStoreRow = row;
+    return row;
   });
   // No Amazon price: the unpriced "Check on Amazon" row (owner, 2026-11-17: "even if there are no Amazon prices available, we should have
   // an option to check on Amazon in our price rows"), a pinned affiliate row at the TOP with eBay (owner, 2026-11-17), on the page and the quick view, the item's own page where the
@@ -181,7 +191,8 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
       });
   }
   // Owner, 2026-11-17: every affiliated row at the top by price, then the cheapest plain store, then the rest (lib/row-order.ts).
-  return { ...orderRows(pinned, stores), overseas, overseasTo: r.name };
+  // The header's cheapest row is the pinned winner when one beats the cheapest store, else that store's row.
+  return { ...orderRows(pinned, stores), overseas, overseasTo: r.name, cheapest: winner ?? bestStoreRow };
 }
 
 export function PriceTable({ f, region, ebay, placement = "table" }: { f: Product; region: RegionCode; ebay?: EbayPick; placement?: string }) {

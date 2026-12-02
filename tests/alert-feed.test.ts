@@ -29,11 +29,18 @@ test("the feed route is a static file, and the page never names RiftCompare or l
   }
 });
 
-test("members see no banner ads: the boot script, the sync and the CSS are all in place; price tables are untouched", () => {
+test("premium members see every ad: no ad-free machinery is left anywhere (owner, 2026-12-02)", () => {
   const layout = fs.readFileSync("src/app/layout.tsx", "utf8");
-  assert.match(layout, /ADFREE_BOOT_SCRIPT/);
-  assert.match(layout, /<AdFreeSync \/>/);
+  assert.doesNotMatch(layout, /ADFREE_BOOT_SCRIPT|AdFreeSync|data-adfree/);
   const css = fs.readFileSync("src/app/globals.css", "utf8");
-  assert.match(css, /html\[data-adfree\] \[data-ad="inline"\]/);
-  assert.doesNotMatch(css, /html\[data-adfree\][^{]*(PriceTable|price-table|\.pr-)/);
+  assert.doesNotMatch(css, /data-adfree/);
+  const member = fs.readFileSync("src/lib/premium-member.ts", "utf8");
+  assert.doesNotMatch(member, /ADFREE_BOOT_SCRIPT|data-adfree/);
+  assert.equal(fs.existsSync("src/components/premium/AdFreeSync.tsx"), false);
+  // No ad row is gated on premium status anywhere: the price rows and the ad dock carry no premium check.
+  for (const f of ["src/components/PriceRows.tsx", "src/components/PriceTable.tsx", "src/components/AdDock.tsx", "src/components/InlineAds.tsx"]) {
+    assert.doesNotMatch(fs.readFileSync(f, "utf8"), /usePremium|isPremium|data-adfree/, f);
+  }
+  // And ad-free is not sold as a Premium benefit: the Premium page says what it does not do, and that includes removing ads.
+  assert.match(fs.readFileSync("src/app/premium/page.tsx", "utf8"), /remove any ads/);
 });
