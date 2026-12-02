@@ -100,11 +100,7 @@ html:not([data-region]) .rn-US { display: none; }
   [data-theme="night"] .btn-buy {
     @apply text-bg;
   }
-  /* Amazon's own button colour (owner, 2026-11-18): a calm amber, distinct from the site's buy button and from eBay's.
-     Dark text on amber in both themes; used only by the Amazon row of a price list and quick view. */
-  .btn-amazon {
-    @apply border border-[#B7791F] bg-[#F5A524] text-[#111] hover:bg-[#DC8A0B] hover:opacity-100;
-  }
+  /* Amazon's row takes the same button as every other row (mobile fixes, 2026-12-02, BUG-02): the old amber Amazon button class is gone. */
   .chip {
     @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold;
   }
@@ -115,7 +111,7 @@ html:not([data-region]) .rn-US { display: none; }
     @apply transition hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-[0_10px_30px_-14px_rgb(var(--accent)/0.45)];
   }
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-soft;
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-soft;
   }
   /* The price summary's tables (components/ProductFacts.tsx): one short class, drawn for up to six regions. */
   .pf {
@@ -158,7 +154,8 @@ html:not([data-region]) .rn-US { display: none; }
     @apply text-lg font-semibold tabular-nums;
   }
   .pr-b {
-    @apply shrink-0 px-4 py-1.5;
+    /* 44px tap target on phones (mobile fixes, 2026-12-02, BUG-07). */
+    @apply min-h-11 shrink-0 px-4 py-1.5;
   }
   /* Product tiles (components/Tiles.tsx): short names for ProductTile's look, so a hub of 200 tiles stays small. */
   .pt {
@@ -628,9 +625,11 @@ html[data-scrolled] header.sticky {
 /* motion:end */
 
 /* The in-content ad block (components/InlineAds.tsx; owner, 2026-11-13, in place of the side rails): its height is reserved here, in
-   the server HTML, so nothing moves when the tiles arrive. Two rows of larger tiles: header, label, picture, two title lines, price. */
+   the server HTML, so nothing moves when the tiles arrive. Two rows of larger tiles: header, label, picture, two title lines, price.
+   Phones show one sideways-scrolling row, so the reserve is small there (mobile fixes, 2026-12-02, BUG-06: a 600px empty block
+   under the prices read as a broken page while the tiles loaded). */
 .inline-ad-empty {
-  min-height: 600px;
+  min-height: 280px;
   border-color: transparent;
   background: transparent;
 }
@@ -717,12 +716,8 @@ html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) 
   .phone-rail-sm > * { flex-basis: 38%; }
 }
 
-/* Premium members see no banner ads (owner, 2026-11-19; lib/premium-member.ts ADFREE_BOOT_SCRIPT): the one in-content ad block and the
-   phone ad dock. Price tables, the stores in them, their order and the paid rows inside them are untouched. */
-html[data-adfree] [data-ad="inline"],
-html[data-adfree] [data-dock] {
-  display: none !important;
-}
+/* Premium members see the same ads as everyone (owner, 2026-12-01/02: ad-free is not a Premium feature). The old
+   html[data-adfree] rules and the boot script that set the flag are gone; this note stays so nobody re-adds them. */
 
 /* xmas-logo:start (the same block on every Compare site) */
 /* ---------------------------------------------------------------------------
