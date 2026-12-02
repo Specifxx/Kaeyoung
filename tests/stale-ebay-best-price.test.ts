@@ -65,7 +65,7 @@ test("quick view draws the pinned eBay and Amazon rows larger, best price still 
   // more room, on phones and desktops alike; the store rows are untouched.
   const rows = fs.readFileSync("src/components/PriceRows.tsx", "utf8");
   assert.match(rows, /large = false \}: RowsData & \{ large\?: boolean \}/);
-  assert.match(rows, /className=\{large \? "space-y-2 qv-pins" : "space-y-2"\}/);
+  assert.match(rows, /<section aria-label="Sponsored"/);
   assert.match(rows, /<Row key=\{r\.name\} \{\.\.\.r\} large=\{large\} \/>/);
   assert.match(rows, /<AmazonPrice[^>]*large=\{large\} \/>/);
   const css = fs.readFileSync("src/app/globals.css", "utf8");
