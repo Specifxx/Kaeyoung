@@ -34,7 +34,7 @@ export function HolidayStrip({ today = new Date().toISOString().slice(0, 10) }: 
         if (!h) return null;
         return (
           <a key={r.code} href={ebayAffiliateUrl(`https://${h}/deals`, subId(r.code, "offer-bar"))} rel="sponsored nofollow noopener" target="_blank" className={`rp rp-inline rp-${r.code} underline-offset-2 hover:underline`} style={{ color: "#d4d4d8" }}>
-            eBay Daily Deals · Ad
+            eBay Daily Deals
           </a>
         );
       })}
