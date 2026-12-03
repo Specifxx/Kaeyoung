@@ -69,7 +69,15 @@ function amazonRow(r: Rails): RowProps | null {
 }
 
 /** The block. `page` says where it sits (home, product, list…) for the click report; one per page. */
-export function InlineAds({ page, className = "mt-12" }: { page: string; className?: string }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const INLINE_ADS_ON = false;
+
+export function InlineAds(props: { page: string; className?: string }) {
+  if (!INLINE_ADS_ON) return null;
+  return <InlineAdsOn {...props} />;
+}
+
+function InlineAdsOn({ page, className = "mt-12" }: { page: string; className?: string }) {
   const rails = useRails(true);
   const rows = rails ? [ebayRow(rails), amazonRow(rails)].filter((x): x is RowProps => !!x) : [];
   const failed = rails !== null && rows.length === 0;
@@ -138,7 +146,15 @@ function Row({ brand, heading, label, tiles, more, region, page }: RowProps & { 
 }
 
 /** Phones: the eBay tiles in the phone dock (AdDock.tsx). Never Amazon. */
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const RAIL_DOCK_ON = false;
+
 export function RailDock() {
+  if (!RAIL_DOCK_ON) return null;
+  return <RailDockOn />;
+}
+
+function RailDockOn() {
   return (
     <DockGate minWidth={DOCK_MIN_WIDTH}>
       <DockItems />
