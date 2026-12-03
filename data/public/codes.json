@@ -1,8 +1,18 @@
 {
- "updatedAt": "2026-12-02T03:36:30.157Z",
+ "updatedAt": "2026-12-03T08:29:50.064Z",
  "stores": {
   "stylevana": {
    "live": [
+    {
+     "id": "aw-4195478",
+     "code": "SVVRCMD12",
+     "title": "VANA REWARD CLUB Members' Days",
+     "terms": "VIP Extra 30% off. Superfan Extra 25% off. Insider Extra 20% off (No min spend) + Free gifts on US$139+",
+     "start": "2026-12-02T06:46:00.000Z",
+     "end": "2026-12-04T15:59:00.000Z",
+     "regions": "all",
+     "seen": "2026-12-03"
+    },
     {
      "id": "aw-4187494",
      "code": "AFFFOO21",
