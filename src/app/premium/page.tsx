@@ -18,7 +18,7 @@ export default function PremiumPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pb-12">
       <PageHead
-        eyebrow="New · 14 days free"
+        eyebrow="New"
         title={`${SITE.name} Premium`}
         sub="Comparing K-beauty prices stays free, and so do price alerts, back-in-stock emails and today's deals. Premium is for people who watch a lot of products and want alerts that follow them."
       />
@@ -32,8 +32,8 @@ export default function PremiumPage() {
         </ul>
         <h2>How it works</h2>
         <p>
-          Sign in on {SITE.name} with Google, Discord or an emailed link (no password), pick monthly or yearly, and start the 14-day trial through Stripe&rsquo;s secure checkout.
-          You are not charged until day 15, and you can cancel any time from <strong>Manage billing</strong> on this page. If it lapses, the extras stop; your free alerts keep working.
+          Sign in on {SITE.name} with Google, Discord or an emailed link (no password), pick monthly or yearly, and subscribe through Stripe&rsquo;s secure checkout.
+          You can cancel any time from <strong>Manage billing</strong> on this page. If it lapses, the extras stop; your free alerts keep working.
         </p>
         <h2>What it does not do</h2>
         <p>
