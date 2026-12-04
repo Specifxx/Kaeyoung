@@ -35,6 +35,8 @@ export function Footer({ updated }: { updated?: string | null }) {
             <li><Link prefetch={false} href="/guides" className="text-soft hover:text-ink">Price guides</Link></li>
             <li><Link prefetch={false} href="/blog" className="text-soft hover:text-ink">Blog</Link></li>
             <li><Link prefetch={false} href="/contact" className="text-soft hover:text-ink">Contact us</Link></li>
+            {/* Suggest a store (owner, 2026-12-04: "make sure suggest a store is visible"). */}
+            <li><Link prefetch={false} href="/stores#suggest" className="text-soft hover:text-ink">Suggest a store</Link></li>
             <li><Link prefetch={false} href="/privacy" className="text-soft hover:text-ink">Privacy</Link></li>
             <li><Link prefetch={false} href="/terms" className="text-soft hover:text-ink">Terms</Link></li>
           </ul>
