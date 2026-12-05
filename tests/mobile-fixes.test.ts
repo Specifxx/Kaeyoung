@@ -19,8 +19,8 @@ const row = (over: Partial<RowData>): RowData => ({
   event: { source: "shop", region: "us", placement: "table" },
   ...over,
 });
-const html = (pinned: RowData[], stores: RowData[], large = false) =>
-  renderToStaticMarkup(createElement(PriceRows, { pinned, stores, large }));
+const html = (pinned: RowData[], stores: RowData[]) =>
+  renderToStaticMarkup(createElement(PriceRows, { pinned, stores }));
 const fiveHoursAgo = new Date(Date.now() - 5 * 3_600_000).toISOString();
 
 test("BUG-02: the cheapest row leads, paid rows blend in at the top as ordinary rows, stores come next, no Sponsored box", () => {
@@ -65,7 +65,9 @@ test("BUG-01: a checkout link, if one ever appears, is labelled 'Go to checkout'
 test("BUG-02: the Amazon row takes the same button style as the other rows", () => {
   const out = html([row({ name: "Amazon", brand: "amazon", paid: true, sponsored: true, check: true, price: null, status: null, event: { source: "amazon", region: "us", placement: "check_amazon" } })], [row({})]);
   assert.doesNotMatch(out, /btn-amazon/);
-  assert.match(out, /btn-buy/);
+  // Owner, 2026-12-05: the paid row's button is the store row's button (no btn-buy on a non-highlighted row).
+  assert.doesNotMatch(out, /btn-buy/);
+  assert.match(out, /pr-b border border-line bg-card text-ink/);
 });
 
 test("BUG-03: the search input is 16px, so a phone never zooms in and clips the query", () => {

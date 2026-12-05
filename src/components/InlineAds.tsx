@@ -85,7 +85,7 @@ function InlineAdsOn({ page, className = "mt-12" }: { page: string; className?: 
     <section
       data-ad="inline"
       data-ad-page={page}
-      aria-label="Sponsored links"
+      aria-label="Ad links"
       hidden={failed}
       className={`inline-ad ${rows.length ? "" : "inline-ad-empty"} rounded-2xl border border-line bg-card p-4 sm:p-5 ${className}`}
     >
@@ -107,7 +107,7 @@ function InlineAdsOn({ page, className = "mt-12" }: { page: string; className?: 
 function Row({ brand, heading, label, tiles, more, region, page }: RowProps & { region: string; page: string }) {
   const placement = `inline_${brand}_${page}`;
   return (
-    <div role="group" aria-label={`Sponsored: ${label}`} className="mt-4">
+    <div role="group" aria-label={`Ad: ${label}`} className="mt-4">
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-semibold text-ink">
           {heading} <span className="text-xs font-normal text-soft">· Ad</span>
@@ -179,5 +179,5 @@ function DockItems() {
       </OutLink>
     ));
   if (items.length === 0) return null;
-  return <AdDock label={`Sponsored: on ${rails.ebay.label}`} items={items} placement="dock_ebay" minWidth={DOCK_MIN_WIDTH} />;
+  return <AdDock label={`Ad: on ${rails.ebay.label}`} items={items} placement="dock_ebay" minWidth={DOCK_MIN_WIDTH} />;
 }

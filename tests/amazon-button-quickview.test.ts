@@ -11,7 +11,9 @@ test("no Amazon-amber button anywhere: the row uses the buy button like eBay", (
   assert.doesNotMatch(css, /\.btn-amazon/, "the amber class is gone");
   const rows = read("src/components/PriceRows.tsx");
   assert.doesNotMatch(rows, /btn-amazon/);
-  assert.match(rows, /brand \|\| highlight \? "btn-buy"/);
+  // Owner, 2026-12-05: a paid row has the same button as a store row; only the Best price row is highlighted.
+  assert.match(rows, /highlight \? "btn-buy" : "border border-line bg-card text-ink hover:border-soft"/);
+  assert.doesNotMatch(rows, /brand \|\| highlight/);
 });
 
 test("the quick view's full-page link is a 48px button naming price history and details", () => {

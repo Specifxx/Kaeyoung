@@ -60,21 +60,16 @@ test("priceRows returns the cheapest priced row, and the product page header sho
   assert.match(page, /Shop at \{pinWin\.name\}/, "the hero's button goes to the cheapest row");
 });
 
-test("quick view draws the pinned eBay and Amazon rows larger, best price still most prominent", () => {
-  // Owner, 2026-12-02: the quick view ads were a bit small. The pinned rows get a bigger price, a bigger Shop button and
-  // more room, on phones and desktops alike; the store rows are untouched.
+test("quick view draws the pinned eBay and Amazon rows at the same size as store rows (owner, 2026-12-05)", () => {
+  // Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top: no larger rows, no qv-pins styling.
   const rows = fs.readFileSync("src/components/PriceRows.tsx", "utf8");
-  assert.match(rows, /large = false \}: RowsData & \{ large\?: boolean \}/);
+  assert.doesNotMatch(rows, /\blarge\b/);
   assert.doesNotMatch(rows, /<section aria-label="Sponsored"/);
-  assert.match(rows, /<Row \{\.\.\.r\} large=\{large\} \/>/);
-  assert.match(rows, /<AmazonPrice[^>]*large=\{large\} \/>/);
   const css = fs.readFileSync("src/app/globals.css", "utf8");
-  assert.match(css, /\.qv-pins \.pr \{\n    @apply px-4 py-4;/);
-  assert.match(css, /\.qv-pins \.pr-p \{\n    @apply text-xl;/);
-  assert.match(css, /\.qv-pins \.pr-b \{\n    @apply min-h-12 px-5 py-2\.5 text-base;/);
-  assert.match(fs.readFileSync("src/components/QuickView.tsx", "utf8"), /<PriceRows \{\.\.\.rows\} large \/>/);
-  assert.match(fs.readFileSync("src/components/AmazonPrice.tsx", "utf8"), /large \? "text-xl" : "text-lg"/);
-  // The best-price row stays the most prominent: its green ground and Best price tag are untouched by the large treatment.
+  assert.doesNotMatch(css, /\.qv-pins/);
+  assert.match(fs.readFileSync("src/components/QuickView.tsx", "utf8"), /<PriceRows \{\.\.\.rows\} \/>/);
+  assert.doesNotMatch(fs.readFileSync("src/components/AmazonPrice.tsx", "utf8"), /text-xl/);
+  // The best-price row keeps its Best price tag; its green ground is the only highlight.
   assert.match(rows, /highlight && !check \? "border-save\/50 bg-save\/5" : "border-line bg-card"/);
   assert.match(rows, /plainBest && <BestTag hint=\{bestHint\} \/>/);
 });
