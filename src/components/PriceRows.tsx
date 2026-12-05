@@ -101,44 +101,21 @@ export function PriceRows({ pinned, overseas = [], overseasTo, stores, large = f
   return (
     <div className="space-y-2">
       {anyTotal && <p className="px-1 text-xs text-soft">Sorted by total incl. shipping. The big price is what one item costs delivered.</p>}
-      {first && <Row {...first} large={large} />}
+      {/* Owner, 2026-12-05: eBay, Amazon and every partner link blend in as ordinary price rows at the TOP, with no "Sponsored"
+          box and no block below the stores. Only the small "Ad · Paid link" tag says what they are. The cheapest row leads. */}
       <ol data-reveal="stagger" className="space-y-2">
+        {[...(first ? [first] : []), ...sponsoredRest, ...overseas.map((r) => ({ ...r, cart: undefined }))].map((r, i) => (
+          <li key={`top-${i}-${r.event.source}`}>
+            <Row {...r} large={large} />
+          </li>
+        ))}
         {storeRows.map((r) => (
           <li key={r.event.source}>
             <Row {...r} />
           </li>
         ))}
       </ol>
-      {sponsoredRest.length > 0 && (
-        <section aria-label="Sponsored" className="space-y-2 rounded-xl border border-dashed border-line bg-subtle/60 p-2.5">
-          <p className="px-1 text-xs font-semibold text-soft">
-            Sponsored <span className="font-normal">· paid links: we may earn a commission if you buy, at no cost to you</span>
-          </p>
-          <div className="space-y-2">
-            {sponsoredRest.map((r) => (
-              <Row key={r.name} {...r} large={large} />
-            ))}
-          </div>
-          {sponsoredRest.some((r) => r.live) && <p className="px-1 text-xs text-soft">* Amazon price: {AMAZON_PRICE_DISCLAIMER}</p>}
-        </section>
-      )}
-      {/* Below every store row (owner, 2026-11-06: the price rows run straight on from eBay and Amazon). */}
-      {overseas.length > 0 && (
-        <div className="rounded-xl border border-dashed border-line bg-card px-3.5 py-3" aria-label="Big retailers that deliver here">
-          <p className="text-sm font-semibold">Big K-beauty retailers that deliver{overseasTo ? ` to ${overseasTo}` : ""}</p>
-          <p className="mt-0.5 text-xs text-soft">
-            Not part of the store comparison: we can&apos;t read their prices, so each button searches their site. Compare at their checkout, with delivery and any import charges.
-          </p>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {overseas.map((r) => (
-              <OutLink key={r.name} href={r.href} paid={r.paid} event={r.event} className={`btn-pop px-3.5 py-1.5 text-sm ${r.paid ? "btn-buy" : "border border-line bg-card text-ink hover:border-soft"}`}>
-                {r.name} <span className={`text-xs font-normal ${r.paid ? "opacity-90" : "text-soft"}`}>· {r.sub}{r.paid ? " · Paid link" : ""}</span>
-                {r.offer && <span className={`text-xs font-medium ${r.paid ? "" : "text-accent-deep"}`}>· {r.offer}</span>} <span aria-hidden>→</span>
-              </OutLink>
-            ))}
-          </div>
-        </div>
-      )}
+      {[first, ...sponsoredRest].some((r) => r?.live) && <p className="px-1 text-xs text-soft">* Amazon price: {AMAZON_PRICE_DISCLAIMER}</p>}
     </div>
   );
 }

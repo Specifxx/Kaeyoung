@@ -15,9 +15,9 @@ test("a priced eBay or Amazon row under the cheapest store's delivered total tak
   assert.match(src, /highlight: o === best && !winner && !plainBest,/, "only one row is highlighted");
 });
 
-test("the rows still go through orderRows; PriceRows draws cheapest first with Sponsored below", () => {
+test("the rows still go through orderRows; PriceRows draws cheapest first, paid rows blended in at the top (no Sponsored box)", () => {
   assert.match(src, /\.\.\.orderRows\(pinned, stores\)/);
   const rows = readFileSync(new URL("../src/components/PriceRows.tsx", import.meta.url), "utf8");
-  assert.match(rows, /aria-label="Sponsored"/);
+  assert.doesNotMatch(rows, /aria-label="Sponsored"/);
   assert.match(rows, /Sorted by total incl\. shipping/);
 });

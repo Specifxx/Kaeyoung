@@ -23,15 +23,14 @@ const html = (pinned: RowData[], stores: RowData[], large = false) =>
   renderToStaticMarkup(createElement(PriceRows, { pinned, stores, large }));
 const fiveHoursAgo = new Date(Date.now() - 5 * 3_600_000).toISOString();
 
-test("BUG-02: the cheapest row leads, stores come next, paid rows sit in a labelled Sponsored section below", () => {
+test("BUG-02: the cheapest row leads, paid rows blend in at the top as ordinary rows, stores come next, no Sponsored box", () => {
   const ebay = row({ name: "eBay", brand: "ebay", paid: true, sponsored: true, price: "$9.00", cart: { title: "x", image: null, priceCents: 900, currency: "USD" }, event: { source: "ebay", region: "us", placement: "table_pinned" } });
   const dear = row({ name: "Dear", price: "$12.00", total: "$14.00", totalCents: 1400, cart: { title: "x", image: null, priceCents: 1200, currency: "USD" }, event: { source: "dear", region: "us", placement: "table" } });
   const cheap = row({ name: "Cheap", price: "$10.00", total: "$11.00", totalCents: 1100, cart: { title: "x", image: null, priceCents: 1000, currency: "USD" }, event: { source: "cheap", region: "us", placement: "table" } });
   const out = html([ebay], [dear, cheap]);
-  assert.match(out, /Sponsored/);
+  assert.doesNotMatch(out, /Sponsored/);
   assert.ok(out.indexOf("Cheap") < out.indexOf("Dear"), "stores cheapest first");
-  assert.ok(out.indexOf("Dear") < out.indexOf("eBay"), "paid rows below the stores");
-  assert.ok(out.indexOf("Sponsored") < out.indexOf("eBay"), "the paid rows sit under the Sponsored label");
+  assert.ok(out.indexOf("eBay") < out.indexOf("Cheap"), "paid rows sit at the top, above the stores");
 });
 
 test("BUG-02: a cheapest eBay row leads the list with the big BEST PRICE tag", () => {
