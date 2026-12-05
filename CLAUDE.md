@@ -77,7 +77,7 @@ Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*
   height reserved in CSS (CLS 0); Amazon tiles are tagged links with NO price; every link rel sponsored under the tags
   `inline-ebay` / `inline-amazon`. On phones (below 768px) the eBay tiles also go to the phone dock (`AdDock.tsx`: after a
   scroll, never on a product page, ✕ for the visit; never Amazon, an overlay). Never re-add rails or a second block.
-  Otherwise paid links live only in a product's price table, pinned above the stores, drawn like a store row (owner, 2026-11-01) and labelled:
+  Otherwise paid links live only in a product's price table, at the top of the table as ordinary price rows, drawn exactly like a store row (owner, 2026-11-01; 2026-12-05: no coloured or larger pinned rows, only the Best price tag and a small Ad tag) and labelled:
   retailers in `PARTNERS` (YesStyle, Stylevana, Olive Young Global, iHerb, LOOKFANTASTIC, Cult Beauty), each shown
   only once its `AFF_*` tracking template is set in Vercel. Stylevana is the exception (Awin, 2026-11-06): its Awin
   template is hard-coded (`awinTemplate`), and with the `AWIN_FEED_STYLEVANA` secret its row shows Stylevana's own price
