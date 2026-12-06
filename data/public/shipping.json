@@ -16,15 +16,15 @@
   "maxTested": 21840
  },
  "atelierdeglow": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 600,
-  "freeFrom": 4700,
-  "paidAt": 4700,
-  "maxTested": 4700
+  "freeFrom": 4900,
+  "paidAt": 4300,
+  "maxTested": 4900
  },
  "aubeautybazaar": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 995,
   "freeFrom": 5950,
@@ -40,15 +40,15 @@
   "maxTested": 5790
  },
  "axisy": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 2400,
-  "freeFrom": 7182,
-  "paidAt": 9183,
+  "freeFrom": 8379,
+  "paidAt": 7980,
   "maxTested": 12768
  },
  "baqueen": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Rome",
   "fee": 590,
   "freeFrom": 5510,
@@ -56,7 +56,7 @@
   "maxTested": 5510
  },
  "beautyaffairs": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 1300,
   "freeFrom": 22500,
@@ -64,7 +64,7 @@
   "maxTested": 24300
  },
  "beautyandseoul": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 499,
   "freeFrom": 2700,
@@ -80,12 +80,12 @@
   "maxTested": 10875
  },
  "beautyofjoseon": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
   "freeFrom": 7200,
-  "paidAt": 6480,
-  "maxTested": 11520
+  "paidAt": 6300,
+  "maxTested": 7200
  },
  "beautywithin": {
   "at": "2026-11-29",
@@ -96,7 +96,7 @@
   "maxTested": 15000
  },
  "bellubeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 299,
   "freeFrom": 2792,
@@ -104,63 +104,55 @@
   "maxTested": 2792
  },
  "belvera": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 0,
-  "freeFrom": 1355,
+  "freeFrom": 1361,
   "paidAt": 0,
-  "maxTested": 1355
+  "maxTested": 1361
  },
  "bemusedkorea": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 1495,
-  "freeFrom": 8580,
-  "paidAt": 9745,
-  "maxTested": 10560
+  "freeFrom": 8788,
+  "paidAt": 9945,
+  "maxTested": 10816
  },
  "bloomandshine": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 595,
-  "freeFrom": 4188,
-  "paidAt": 4434,
-  "maxTested": 5584
+  "freeFrom": 4277,
+  "paidAt": 4543,
+  "maxTested": 5264
  },
  "boniik": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 990,
   "freeFrom": 8990,
-  "paidAt": 8490,
-  "maxTested": 10990
- },
- "boozyshop": {
-  "at": "2026-11-01",
-  "to": "Berlin",
-  "fee": 395,
-  "freeFrom": 5166,
-  "paidAt": 5292,
-  "maxTested": 5904
+  "paidAt": 8590,
+  "maxTested": 8990
  },
  "celimax": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
-  "freeFrom": 4771,
-  "paidAt": 3188,
-  "maxTested": 4771
+  "freeFrom": 5489,
+  "paidAt": 3750,
+  "maxTested": 5489
  },
  "cloud10beauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 702,
-  "freeFrom": 8176,
-  "paidAt": 7710,
-  "maxTested": 9344
+  "freeFrom": 7182,
+  "paidAt": 7371,
+  "maxTested": 8208
  },
  "cosmadic": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 390,
   "freeFrom": 2793,
@@ -168,7 +160,7 @@
   "maxTested": 3192
  },
  "cosmehut": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 800,
   "freeFrom": 9900,
@@ -176,12 +168,12 @@
   "maxTested": 19200
  },
  "cosmeticsonline": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 0,
-  "freeFrom": 1916,
+  "freeFrom": 3990,
   "paidAt": 0,
-  "maxTested": 1916
+  "maxTested": 3990
  },
  "cosmeticstore-nz": {
   "at": "2026-11-29",
@@ -200,20 +192,20 @@
   "maxTested": 6720
  },
  "cupidrop": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 695,
   "freeFrom": 4900,
-  "paidAt": 5195,
-  "maxTested": 5300
+  "paidAt": 5245,
+  "maxTested": 5600
  },
  "deiji": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Auckland",
   "fee": 600,
   "freeFrom": 3600,
   "paidAt": 3900,
-  "maxTested": 4800
+  "maxTested": 4500
  },
  "dodoskin": {
   "at": "2026-11-22",
@@ -224,7 +216,7 @@
   "maxTested": 25043
  },
  "dramabeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 500,
   "freeFrom": 4260,
@@ -232,7 +224,7 @@
   "maxTested": 4260
  },
  "elikoglow": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1000,
   "freeFrom": 7500,
@@ -240,15 +232,15 @@
   "maxTested": 9600
  },
  "eyurs": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 599,
-  "freeFrom": 5625,
-  "paidAt": 4199,
-  "maxTested": 5625
+  "freeFrom": 4200,
+  "paidAt": 4499,
+  "maxTested": 4800
  },
  "fwee": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
   "freeFrom": 5000,
@@ -256,15 +248,15 @@
   "maxTested": 8000
  },
  "glamtouch": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 399,
-  "freeFrom": 3000,
-  "paidAt": 3099,
-  "maxTested": 4800
+  "freeFrom": 3150,
+  "paidAt": 3199,
+  "maxTested": 5600
  },
  "glassskinrituals": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 1500,
   "freeFrom": 17500,
@@ -272,7 +264,7 @@
   "maxTested": 25500
  },
  "glowiss": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 500,
   "freeFrom": 3600,
@@ -280,15 +272,15 @@
   "maxTested": 3600
  },
  "glowstation": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 500,
-  "freeFrom": 3260,
-  "paidAt": 2080,
-  "maxTested": 3260
+  "freeFrom": 3160,
+  "paidAt": 2870,
+  "maxTested": 3160
  },
  "happyandpretty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 399,
   "freeFrom": 4020,
@@ -296,7 +288,7 @@
   "maxTested": 4720
  },
  "haruharuusa": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
   "freeFrom": 3000,
@@ -312,7 +304,7 @@
   "maxTested": 25688
  },
  "heartdrops": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 695,
   "freeFrom": 6500,
@@ -320,15 +312,15 @@
   "maxTested": 6500
  },
  "heimish": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 695,
-  "freeFrom": 5400,
-  "paidAt": 5495,
-  "maxTested": 9600
+  "freeFrom": 5100,
+  "paidAt": 4945,
+  "maxTested": 5950
  },
  "helloseoul": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 670,
   "freeFrom": 6997,
@@ -344,7 +336,7 @@
   "maxTested": 7440
  },
  "irelkglow": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 399,
   "freeFrom": 3000,
@@ -352,7 +344,7 @@
   "maxTested": 4800
  },
  "itsglowy": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 395,
   "freeFrom": 5975,
@@ -360,7 +352,7 @@
   "maxTested": 9560
  },
  "jejuskin": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Paris",
   "fee": 490,
   "freeFrom": 8190,
@@ -368,39 +360,39 @@
   "maxTested": 12480
  },
  "jessicanailsupply": {
-  "at": "2026-11-22",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 750,
-  "freeFrom": 8520,
-  "paidAt": 8165,
-  "maxTested": 11360
+  "freeFrom": 7160,
+  "paidAt": 6802,
+  "maxTested": 11456
  },
  "joobeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Paris",
   "fee": 450,
-  "freeFrom": 6690,
-  "paidAt": 5850,
-  "maxTested": 6690
+  "freeFrom": 6240,
+  "paidAt": 6300,
+  "maxTested": 7410
  },
  "jumiso": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 795,
-  "freeFrom": 5600,
-  "paidAt": 5695,
-  "maxTested": 5695
+  "freeFrom": 5100,
+  "paidAt": 5045,
+  "maxTested": 6800
  },
  "justmylook": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 299,
-  "freeFrom": 2520,
-  "paidAt": 2504,
-  "maxTested": 2520
+  "freeFrom": 2702,
+  "paidAt": 2606,
+  "maxTested": 2702
  },
  "k-beauty4you": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 490,
   "freeFrom": 5035,
@@ -408,7 +400,7 @@
   "maxTested": 5035
  },
  "kanvas": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 895,
   "freeFrom": 7795,
@@ -416,47 +408,39 @@
   "maxTested": 7795
  },
  "kbeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
-  "fee": 675,
-  "freeFrom": 4225,
-  "paidAt": 4575,
-  "maxTested": 5200
- },
- "kbeauty-cosmetics": {
-  "at": "2026-11-01",
-  "to": "Berlin",
-  "fee": 940,
-  "freeFrom": 18240,
-  "paidAt": 19140,
-  "maxTested": 19140
+  "fee": 700,
+  "freeFrom": 4200,
+  "paidAt": 4600,
+  "maxTested": 4800
  },
  "kbeautyoutlet": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1399,
-  "freeFrom": 8257,
-  "paidAt": 9297,
-  "maxTested": 11488
+  "freeFrom": 7975,
+  "paidAt": 9055,
+  "maxTested": 10208
  },
  "kbeautyshop": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Auckland",
   "fee": 796,
-  "freeFrom": 7939,
-  "paidAt": 6038,
-  "maxTested": 7939
+  "freeFrom": 7988,
+  "paidAt": 6087,
+  "maxTested": 7988
  },
  "kbeautystore": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 699,
-  "freeFrom": 5670,
-  "paidAt": 5355,
-  "maxTested": 5985
+  "freeFrom": 6300,
+  "paidAt": 5950,
+  "maxTested": 8050
  },
  "kbeautyworld": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 390,
   "freeFrom": 4165,
@@ -464,31 +448,31 @@
   "maxTested": 5215
  },
  "keeobeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Paris",
   "fee": 399,
-  "freeFrom": 8120,
-  "paidAt": 8239,
-  "maxTested": 8960
+  "freeFrom": 7980,
+  "paidAt": 7980,
+  "maxTested": 7980
  },
  "kiokii": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 995,
-  "freeFrom": 7633,
-  "paidAt": 8179,
-  "maxTested": 9429
+  "freeFrom": 8267,
+  "paidAt": 8423,
+  "maxTested": 8423
  },
  "kiyoko": {
-  "at": "2026-11-15",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 600,
   "freeFrom": 4800,
-  "paidAt": 5100,
-  "maxTested": 5100
+  "paidAt": 5000,
+  "maxTested": 6400
  },
  "klairs": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 895,
   "freeFrom": 3000,
@@ -496,23 +480,23 @@
   "maxTested": 4800
  },
  "korean-skincare-nl": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Amsterdam",
   "fee": 295,
-  "freeFrom": 4329,
-  "paidAt": 3996,
-  "maxTested": 5328
+  "freeFrom": 4200,
+  "paidAt": 3900,
+  "maxTested": 4800
  },
  "koreanbeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
-  "fee": 1449,
+  "fee": 1431,
   "freeFrom": 8100,
   "paidAt": 7800,
-  "maxTested": 9300
+  "maxTested": 9000
  },
  "koreanskincare-ca": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1500,
   "freeFrom": 8150,
@@ -520,20 +504,20 @@
   "maxTested": 8150
  },
  "koreanskincareuk": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 395,
-  "freeFrom": 3600,
-  "paidAt": 3695,
-  "maxTested": 4800
+  "freeFrom": 3720,
+  "paidAt": 3805,
+  "maxTested": 4960
  },
  "kosbeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 500,
-  "freeFrom": 3596,
+  "freeFrom": 3992,
   "paidAt": 3494,
-  "maxTested": 3596
+  "maxTested": 3992
  },
  "kosmobox": {
   "at": "2026-11-29",
@@ -544,15 +528,15 @@
   "maxTested": 4800
  },
  "kskinaura": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 299,
-  "freeFrom": 2730,
-  "paidAt": 2749,
-  "maxTested": 2749
+  "freeFrom": 2849,
+  "paidAt": 2499,
+  "maxTested": 3199
  },
  "lacosmetique": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 799,
   "freeFrom": 9900,
@@ -560,7 +544,7 @@
   "maxTested": 14400
  },
  "ladybonita": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Auckland",
   "fee": 400,
   "freeFrom": 2700,
@@ -568,15 +552,15 @@
   "maxTested": 4800
  },
  "lakinza": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 999,
-  "freeFrom": 7981,
-  "paidAt": 8633,
-  "maxTested": 11104
+  "freeFrom": 8056,
+  "paidAt": 8631,
+  "maxTested": 12212
  },
  "laneige": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 895,
   "freeFrom": 5200,
@@ -584,55 +568,47 @@
   "maxTested": 6400
  },
  "likeskincare": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 600,
   "freeFrom": 4600,
-  "paidAt": 4100,
+  "paidAt": 3600,
   "maxTested": 4600
  },
  "lila": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 695,
-  "freeFrom": 4940,
-  "paidAt": 5140,
-  "maxTested": 5140
+  "freeFrom": 5240,
+  "paidAt": 5440,
+  "maxTested": 6725
  },
  "lovemycosmetic": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 595,
   "freeFrom": 5270,
   "paidAt": 5555,
   "maxTested": 9920
  },
- "makeup2beauty": {
-  "at": "2026-11-01",
-  "to": "Sydney",
-  "fee": 1502,
-  "freeFrom": null,
-  "paidAt": 25126,
-  "maxTested": 25126
- },
  "manyo": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
-  "freeFrom": 5814,
-  "paidAt": 5544,
-  "maxTested": 7752
+  "freeFrom": 6200,
+  "paidAt": 5659,
+  "maxTested": 9920
  },
  "mcgorisks": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Dublin",
   "fee": 500,
-  "freeFrom": 6060,
-  "paidAt": 5365,
-  "maxTested": 6060
+  "freeFrom": 6500,
+  "paidAt": 5900,
+  "maxTested": 10100
  },
  "mikaelabeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1500,
   "freeFrom": 8150,
@@ -640,15 +616,15 @@
   "maxTested": 8150
  },
  "mimomimo": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
-  "fee": 495,
-  "freeFrom": 6087,
-  "paidAt": 6210,
-  "maxTested": 6829
+  "fee": 395,
+  "freeFrom": 3965,
+  "paidAt": 4055,
+  "maxTested": 4880
  },
  "minkibeauty": {
-  "at": "2026-11-22",
+  "at": "2026-12-06",
   "to": "Madrid",
   "fee": 495,
   "freeFrom": 4940,
@@ -656,15 +632,15 @@
   "maxTested": 4990
  },
  "misshaus": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 799,
-  "freeFrom": 4188,
-  "paidAt": 4638,
-  "maxTested": 5584
+  "freeFrom": 4200,
+  "paidAt": 4399,
+  "maxTested": 4800
  },
  "mixsoon": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 500,
   "freeFrom": 6000,
@@ -672,15 +648,15 @@
   "maxTested": 6400
  },
  "moida": {
-  "at": "2026-11-22",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 499,
   "freeFrom": 3600,
   "paidAt": 3799,
-  "maxTested": 5100
+  "maxTested": 4800
  },
  "moidauk": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 390,
   "freeFrom": 3050,
@@ -688,7 +664,7 @@
   "maxTested": 3400
  },
  "momokocosmetic": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 700,
   "freeFrom": 6600,
@@ -696,12 +672,12 @@
   "maxTested": 7000
  },
  "moona": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Auckland",
   "fee": 500,
-  "freeFrom": 5260,
-  "paidAt": 5440,
-  "maxTested": 9740
+  "freeFrom": 5100,
+  "paidAt": 5250,
+  "maxTested": 5250
  },
  "moonmoon": {
   "at": "2026-11-22",
@@ -712,7 +688,7 @@
   "maxTested": 21080
  },
  "mykare": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 899,
   "freeFrom": 9440,
@@ -720,7 +696,7 @@
   "maxTested": 9749
  },
  "myqt": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 995,
   "freeFrom": 11695,
@@ -728,15 +704,15 @@
   "maxTested": 13195
  },
  "neogenlab": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
-  "freeFrom": 5040,
-  "paidAt": 5379,
-  "maxTested": 5760
+  "freeFrom": 5187,
+  "paidAt": 5487,
+  "maxTested": 6384
  },
  "nudieglow": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 750,
   "freeFrom": 5100,
@@ -744,28 +720,20 @@
   "maxTested": 9600
  },
  "ohlolly": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 695,
-  "freeFrom": 5200,
-  "paidAt": 4800,
-  "maxTested": 6400
- },
- "onesplus": {
-  "at": "2026-11-01",
-  "to": "Toronto",
-  "fee": 1079,
-  "freeFrom": 10052,
-  "paidAt": 9693,
-  "maxTested": 10770
+  "freeFrom": 5000,
+  "paidAt": 4500,
+  "maxTested": 6500
  },
  "oomomo": {
-  "at": "2026-11-01",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 999,
   "freeFrom": 15000,
   "paidAt": 15699,
-  "maxTested": 16500
+  "maxTested": 16800
  },
  "pasteurpharmacy": {
   "at": "2026-11-08",
@@ -776,23 +744,23 @@
   "maxTested": 5584
  },
  "pboo": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Auckland",
   "fee": 600,
-  "freeFrom": 5100,
-  "paidAt": 5100,
-  "maxTested": 5100
+  "freeFrom": 5040,
+  "paidAt": 5280,
+  "maxTested": 5760
  },
  "planetskin": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 1290,
-  "freeFrom": 6048,
-  "paidAt": 7002,
-  "maxTested": 10752
+  "freeFrom": 6300,
+  "paidAt": 7240,
+  "maxTested": 11200
  },
  "pureseoul": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 399,
   "freeFrom": 3000,
@@ -800,7 +768,7 @@
   "maxTested": 3099
  },
  "purida": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 500,
   "freeFrom": 3200,
@@ -816,31 +784,31 @@
   "maxTested": 4340
  },
  "reiwatakiya": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 499,
-  "freeFrom": 5389,
-  "paidAt": 3293,
-  "maxTested": 4391
+  "freeFrom": 3592,
+  "paidAt": 3592,
+  "maxTested": 3592
  },
  "rossi": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Riga",
   "fee": 259,
-  "freeFrom": 4277,
-  "paidAt": 3948,
-  "maxTested": 5264
+  "freeFrom": 4188,
+  "paidAt": 3839,
+  "maxTested": 5584
  },
  "rovectin": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
   "freeFrom": 3699,
-  "paidAt": 3099,
-  "maxTested": 5499
+  "paidAt": 2699,
+  "maxTested": 4699
  },
  "saranghae": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Madrid",
   "fee": 590,
   "freeFrom": 8091,
@@ -848,15 +816,15 @@
   "maxTested": 8352
  },
  "sentisenti": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
-  "fee": 729,
-  "freeFrom": 6600,
-  "paidAt": 6300,
-  "maxTested": 9600
+  "fee": 899,
+  "freeFrom": 9699,
+  "paidAt": 4800,
+  "maxTested": 9699
  },
  "shoppalacebeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 500,
   "freeFrom": 7000,
@@ -864,15 +832,15 @@
   "maxTested": 6600
  },
  "sk1ntro": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1200,
-  "freeFrom": 3060,
-  "paidAt": 3954,
-  "maxTested": 4896
+  "freeFrom": 4284,
+  "paidAt": 5178,
+  "maxTested": 5178
  },
  "skin2seoul": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 600,
   "freeFrom": 5400,
@@ -880,23 +848,23 @@
   "maxTested": 5400
  },
  "skincation": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Berlin",
   "fee": 395,
-  "freeFrom": 5055,
-  "paidAt": 4950,
-  "maxTested": 5555
+  "freeFrom": 5370,
+  "paidAt": 5265,
+  "maxTested": 6370
  },
  "skincupid": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 395,
-  "freeFrom": 3100,
-  "paidAt": 3145,
-  "maxTested": 3450
+  "freeFrom": 3150,
+  "paidAt": 3195,
+  "maxTested": 5600
  },
  "skindays": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 199,
   "freeFrom": 3000,
@@ -912,23 +880,23 @@
   "maxTested": 25680
  },
  "skinshop": {
-  "at": "2026-11-15",
+  "at": "2026-12-06",
   "to": "Dublin",
   "fee": 595,
-  "freeFrom": 7600,
-  "paidAt": 7795,
-  "maxTested": 8400
+  "freeFrom": 7700,
+  "paidAt": 7945,
+  "maxTested": 11200
  },
  "sokoglam": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 795,
-  "freeFrom": 5040,
-  "paidAt": 5625,
-  "maxTested": 6720
+  "freeFrom": 5100,
+  "paidAt": 5595,
+  "maxTested": 9600
  },
  "songofskin": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 600,
   "freeFrom": 4800,
@@ -936,31 +904,31 @@
   "maxTested": 4800
  },
  "stylekorean": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 499,
-  "freeFrom": 3550,
-  "paidAt": 3200,
-  "maxTested": 3550
+  "freeFrom": 3600,
+  "paidAt": 3799,
+  "maxTested": 3799
  },
  "sukoshi": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 800,
-  "freeFrom": 5700,
-  "paidAt": 3840,
-  "maxTested": 5700
+  "freeFrom": 6000,
+  "paidAt": 4000,
+  "maxTested": 6000
  },
  "sulwhasoo": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 495,
-  "freeFrom": 3840,
-  "paidAt": 3375,
-  "maxTested": 3840
+  "freeFrom": 3600,
+  "paidAt": 2895,
+  "maxTested": 4800
  },
  "thekbeautyedit": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 355,
   "freeFrom": 2277,
@@ -968,7 +936,7 @@
   "maxTested": 2676
  },
  "thekshop": {
-  "at": "2026-11-22",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1000,
   "freeFrom": 5400,
@@ -976,7 +944,7 @@
   "maxTested": 5400
  },
  "tirtir": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
   "freeFrom": 6300,
@@ -984,12 +952,12 @@
   "maxTested": 11200
  },
  "tocobo": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 695,
-  "freeFrom": 5400,
+  "freeFrom": 5760,
   "paidAt": 5495,
-  "maxTested": 9600
+  "maxTested": 7680
  },
  "toktokbeauty": {
   "at": "2026-11-29",
@@ -1000,7 +968,7 @@
   "maxTested": 7145
  },
  "tonymoly": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 750,
   "freeFrom": 12600,
@@ -1008,7 +976,7 @@
   "maxTested": 18000
  },
  "torriden": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 699,
   "freeFrom": 6000,
@@ -1016,15 +984,15 @@
   "maxTested": 9600
  },
  "uniquebunny": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1100,
-  "freeFrom": 6200,
+  "freeFrom": 6500,
   "paidAt": 5900,
-  "maxTested": 6800
+  "maxTested": 6500
  },
  "usinnisfree": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 895,
   "freeFrom": 4000,
@@ -1040,7 +1008,7 @@
   "maxTested": 9138
  },
  "vglebeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 800,
   "freeFrom": 5300,
@@ -1048,15 +1016,15 @@
   "maxTested": 5300
  },
  "wcosmetics": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 799,
   "freeFrom": 6000,
   "paidAt": 6499,
-  "maxTested": 9600
+  "maxTested": 9000
  },
  "yeppo": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Helsinki",
   "fee": 390,
   "freeFrom": 4537,
@@ -1064,19 +1032,19 @@
   "maxTested": 5584
  },
  "yok-beauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 395,
-  "freeFrom": 3339,
-  "paidAt": 3363,
-  "maxTested": 5936
+  "freeFrom": 3120,
+  "paidAt": 3125,
+  "maxTested": 3125
  },
  "yukiobeauty": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 600,
-  "freeFrom": 5934,
-  "paidAt": 5528,
-  "maxTested": 6746
+  "freeFrom": 5820,
+  "paidAt": 5240,
+  "maxTested": 6980
  }
 }
