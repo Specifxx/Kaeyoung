@@ -50,7 +50,7 @@ function Rect({ tile, brand }: { tile: RailTile; brand: string }) {
       className="block rounded-lg border border-line/60 bg-card/70 p-2 text-ink/80 transition hover:border-line hover:text-ink"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={tile.img} alt="" aria-hidden="true" width={144} height={144} loading="lazy" decoding="async" className="mx-auto aspect-square w-full rounded object-contain" />
+      <img src={tile.img} alt={tile.name} width={144} height={144} loading="lazy" decoding="async" className="mx-auto aspect-square w-full rounded object-contain" />
       <span className="mt-1.5 line-clamp-2 block text-[11px] leading-snug">{tile.name}</span>
       {tile.price && <span className="mt-0.5 block text-[11px] font-semibold tabular-nums">{tile.price}</span>}
       <span className="mt-1 block text-[9px] uppercase tracking-wide text-soft">Ad · {brand}</span>
