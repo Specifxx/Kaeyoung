@@ -17,6 +17,7 @@ import { Footer } from "@/components/Footer";
 import { IconSprite } from "@/components/IconSprite";
 import { QuickView } from "@/components/QuickView";
 import { RailDock } from "@/components/InlineAds";
+import { SideRails } from "@/components/SideRails";
 import { DealsPopup } from "@/components/DealsPopup";
 import { RateCard } from "@/components/site-reviews/RateCard";
 import { headerMenus, navGroups, quickLinks } from "@/lib/nav";
@@ -94,6 +95,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
         </div>
         <Footer updated={meta ? niceDate(meta.updatedAt) : null} />
+        {/* The side rails in the gutters from 1600px (owner, 2026-12-06): fixed, so they never move the page. */}
+        <SideRails />
         <QuickView />
         {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; the ratings are kept by the shared review service. */}
         <RateCard />
