@@ -2156,3 +2156,12 @@ order-by date is still ahead. Any other day there is no bar. `offerBarPaid` allo
 order-by date. The TCGplayer sale card (pop-up) is unchanged. This replaces the 28 Nov rule that the bar runs all year.
 
 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The quick view's larger pinned rows (2026-12-02) and the "Sponsored" labels are gone; the in-content block's label is "Ad".
+
+## 2026-12-06: side rails back, fixed in the gutters from 1600px (owner)
+
+Bill (6 Dec): "some cards on the left and right side of the pages as ad listings … a couple of cards in rectangles that kinda
+blend into the background", disclosures in very small print. This supersedes the 13 Nov "no side rails" rule for KaeYoung.
+`src/components/SideRails.tsx` reads the existing `/rails/<region>` file: eBay tiles on the right, Amazon tiles on the left,
+two each, no Amazon price, every link rel sponsored, a tiny "Ad" line. They are `position: fixed`, shown only from 1600px
+(no gutter below), so the page never moves (CLS 0) and the phone dock stays the only phone surface. The in-content block
+(InlineAds) is unchanged. Test: tests/side-rails.test.ts.

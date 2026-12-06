@@ -43,7 +43,13 @@ test("block: browser only, one per page, native tokens, no rail left behind", ()
   assert.doesNotMatch(read("src/app/layout.tsx"), /RailSlot|side-rail/);
   assert.doesNotMatch(read("src/app/globals.css"), /\.side-rail|\.rail-scroll/);
   assert.match(read("src/app/globals.css"), /\.inline-ad-empty \{\s*min-height/, "height reserved: CLS 0");
-  assert.equal(fs.existsSync("src/components/SideRails.tsx"), false);
+  // Side rails are back (owner, 2026-12-06): SideRails.tsx, fixed in the gutters, shown only from 1600px, never in the phone dock.
+  const rails = read("src/components/SideRails.tsx");
+  assert.match(rails, /^"use client";/);
+  assert.match(rails, /min-\[1600px\]:block/, "hidden below 1600px, where there is no gutter");
+  assert.match(rails, /rel="sponsored nofollow noopener"/);
+  assert.match(rails, /Ad · /, "labelled Ad");
+  assert.match(read("src/app/layout.tsx"), /<SideRails \/>/);
   // exactly one block per page, placed after the main content
   const pages: Record<string, string> = {
     "src/app/page.tsx": "home",
