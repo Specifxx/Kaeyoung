@@ -348,12 +348,14 @@ export const ADVICE_POSTS: Post[] = [
     short: "Sheet masks: singles or a box?",
     description: "What a sheet mask actually does, how often to use one, and why the same mask's price swings so much between stores and pack sizes.",
     date: "2026-11-27",
+    updated: "2026-12-07",
     art: "masks",
     sections: [
       {
         p: [
           "A sheet mask is a serum-soaked sheet you leave on for 15 to 20 minutes. It gives an immediate plumped, hydrated look, which is why people use them before an event. It is a treat for a few days of glow, not a long-term treatment.",
           "Our view: buy a box of a mask you already know you like, and singles to try new ones. One warning from our own data: stores sometimes list a single sheet and a box of ten under the same barcode. KaeYoung leaves those listings out rather than show you a misleading price, so every row below is the same pack.",
+          "For the masks you wear overnight, see [overnight and collagen masks, priced](/blog/overnight-collagen-masks-priced); what is selling most right now is on [the viral Korean skincare list](/blog/viral-korean-skincare-priced).",
         ],
       },
       {
@@ -497,6 +499,82 @@ export const ADVICE_POSTS: Post[] = [
         p: [
           "\"Pure\" or \"ascorbic acid\" vitamin C is the strongest kind and the most likely to tingle. Derivatives (ascorbyl glucoside and similar) are gentler and more stable. A dark bottle or an airless pump helps it keep, and a serum that has turned dark orange has gone off.",
           "Vitamin C turns up in toners, pads and sheet masks too. Our [toner pad comparison](/blog/korean-toner-pads-compared) has the brightening jars, and [sunscreen](/blog/korean-sunscreen-where-cheapest) is the step to pair it with.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "viral-korean-skincare-priced",
+    title: "The viral Korean skincare of 2026: where each one is cheapest today",
+    short: "Viral K-beauty, priced",
+    description: "Biodance collagen mask, COSRX snail essence, Beauty of Joseon sunscreen, Anua cleansing oil, medicube PDRN, Torriden serum: the products everyone is buying, at the cheapest store in your country today.",
+    date: "2026-12-07",
+    art: "serums",
+    sections: [
+      {
+        p: [
+          "When a Korean skincare product goes viral it sells out at the shops everybody knows, and the price gap between stores is at its widest. This post takes the products that best-seller and viral lists keep naming, and that our own visitors open and click to buy most, and shows each one at every store that has it in stock in your country, cheapest first. The tables refresh every day.",
+          "This is a price guide, not skin advice: whether a product suits your skin is for you and, if you have a skin condition, a dermatologist. Before you click, check the size on the row. A 30 ml and a 100 ml are different products here, and a single mask and a box of four are too.",
+        ],
+      },
+      {
+        h: "The long-running bestsellers",
+        p: ["COSRX Advanced Snail 96 Mucin Power Essence, Beauty of Joseon Relief Sun, Anua Heartleaf Pore Control Cleansing Oil, Laneige Lip Sleeping Mask and the Biodance Bio-Collagen Real Deep Mask have been on best-seller lists for a long time, so nearly every store stocks them and undercuts the next. More on three of these brands: [COSRX, Beauty of Joseon and Anua prices](/blog/cosrx-beauty-of-joseon-anua-prices)."],
+        picks: { title: "The bestsellers {region}", match: "bio.?collagen real deep mask|snail 96 mucin power essence|relief sun.*rice|heartleaf pore control cleansing oil|lip sleeping mask", limit: 12 },
+      },
+      {
+        h: "What visitors are clicking this month",
+        p: ["Torriden's Dive-in hyaluronic acid serum, Anua's Azelaic Acid 10 serum, Centellian24's Madeca Cream, Dr. Althea's 345 Relief Cream, Aestura's Atobarrier 365 Cream and Arencia's Vitamin C Booster Shot lead our own buy clicks. Several come in more than one size or version, so match the name on the row to the one you want."],
+        picks: { title: "Most clicked this month {region}", match: "dive.?in low molecular hyaluronic acid serum|azelaic acid 10|madeca cream|345 relief cream|atobarrier 365 cream|vitamin c booster shot|birch juice moisturizing sun", limit: 12 },
+      },
+      {
+        h: "The medicube range",
+        p: ["medicube's PDRN Pink line, its Collagen Night Wrapping Mask and its Zero Pore Pads are the brand's most searched products. The range is large and the names are close, so read the row carefully. What PDRN is, with sources: [the PDRN skincare guide](/blog/pdrn-skincare-guide)."],
+        picks: { title: "medicube favourites {region}", match: "pdrn pink|collagen night wrapping|zero pore pad", limit: 12 },
+      },
+      {
+        h: "How to buy a viral product without overpaying",
+        p: [
+          "Pick the exact product and size first, then compare stores for that one only. Every row on this site is matched by the barcode on the box, so the prices side by side are for the same product.",
+          "Buy from a real store. Viral products are the ones most often faked on marketplaces: [how to avoid fake K-beauty](/blog/avoid-fake-kbeauty). And if the cheapest store is out of stock, compare the delivered total at the next one before you pay more: postage often decides it.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "overnight-collagen-masks-priced",
+    title: "Overnight and collagen masks: single or box, and where they are cheapest",
+    short: "Overnight masks, priced",
+    description: "Biodance, medicube and Abib collagen and wrapping masks and Laneige sleeping masks: the price of one against a box, at the cheapest store in your country today.",
+    date: "2026-12-07",
+    art: "masks",
+    sections: [
+      {
+        p: [
+          "Overnight masks are one of the K-beauty trends of the year: the hydrogel collagen masks you wear for hours, the wrapping masks you peel off in the morning, and the sleeping masks that go on last at night. They are sold as a single, a box of four and sometimes a tube, and the price per use differs a lot between those. This post prices them, cheapest store first, and refreshes daily.",
+          "This is a price guide, not skin advice. Follow the directions on the pack, and stop if a product irritates your skin.",
+        ],
+      },
+      {
+        h: "Hydrogel collagen masks",
+        p: ["The Biodance Bio-Collagen Real Deep Mask started the trend, and medicube and Abib sell their own. Check whether the row is one sheet or a box of four before you compare prices: the box is usually cheaper per mask, but only if you will use all four."],
+        picks: { title: "Collagen gel masks {region}", match: "bio.?collagen real deep mask|collagen gel mask|glass glow hydrogel", limit: 12 },
+      },
+      {
+        h: "Wrapping masks",
+        p: ["A wrapping mask comes in a tube: you spread it on, let it set and peel it off later. medicube's Collagen Night Wrapping Mask is the best known, and one tube lasts many uses, so its price per use is low next to a sheet."],
+        picks: { title: "Wrapping masks {region}", match: "wrapping mask", limit: 10 },
+      },
+      {
+        h: "Sleeping masks and overnight packs",
+        p: ["Laneige's Lip Sleeping Mask and Water Sleeping Mask are the names most people know. The lip mask comes in many flavours at the same size, and stores often price the flavours differently, so if you are not fussy, take the cheapest."],
+        picks: { title: "Sleeping masks {region}", match: "sleeping mask|sleeping pack|overnight mask", limit: 12 },
+      },
+      {
+        h: "Single or box?",
+        p: [
+          "Buy a single the first time, to see whether you like it. Once you know, the box is nearly always the better price per mask, and it makes a good gift: more sets are in [K-beauty gift sets](/blog/kbeauty-gift-sets). For ordinary sheet masks, the same question is answered in [sheet masks: singles or a box?](/blog/sheet-masks-worth-it)",
+          "Every row above is matched by the barcode on the box, so a single and a box never share a row. What else is popular now is on [the viral Korean skincare list](/blog/viral-korean-skincare-priced).",
         ],
       },
     ],
