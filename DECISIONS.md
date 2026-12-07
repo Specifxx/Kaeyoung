@@ -2188,3 +2188,10 @@ traffic is too small to say (113 products with a buy click in 28 days).
 - **What it never does:** match a listing, order a price table, pick the cheapest, feed the alert feed. No URL changes and
   none is removed: a product that is not hot keeps its page, as before.
 - The seed is by hand; the trend run refreshes it. The ops monitor's "Hype lists" check warns when neither signal is live.
+
+## 2026-12-07: Two blog posts on what is hot (owner: more guides on every site)
+
+`/blog/viral-korean-skincare-priced` and `/blog/overnight-collagen-masks-priced`, written as data in `blog-advice.ts`. The names come
+from the hype seed (best-seller and viral lists, and our own buy clicks). Price guides only: no skin claims, so no sources; tables are
+live picks. The sheet-mask post links both and carries `updated`; the blog test lets a revised post link a post that was out by its
+`updated` day. Same change as ScentCompare's.

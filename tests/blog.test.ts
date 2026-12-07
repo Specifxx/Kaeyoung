@@ -37,7 +37,7 @@ test("a scheduled post is not live before its date, and a live post never links 
       for (const t of s.p)
         for (const m of t.matchAll(/\]\(\/blog\/([^)#?]+)\)/g)) {
           assert.ok(date[m[1]], `${p.slug} links to unknown post ${m[1]}`);
-          assert.ok(date[m[1]] <= p.date, `${p.slug} (${p.date}) links to ${m[1]}, out ${date[m[1]]}`);
+          assert.ok(date[m[1]] <= (p.updated ?? p.date), `${p.slug} (${p.updated ?? p.date}) links to ${m[1]}, out ${date[m[1]]}`);
         }
 });
 
