@@ -9,6 +9,7 @@
 //     and linked from their category and brand pages; only the sitemap leaves them
 //     out. Widen it (inSitemap -> isIndexable) once Search Console shows it indexed.
 import { SITE } from "@/site";
+import { hypeOf, isHot } from "./hype";
 import type { Product } from "./types";
 
 export function isIndexable(f: Product): boolean {
@@ -42,9 +43,11 @@ export const PREBUILT_PRODUCTS = 500;
 /** The products prerendered at build: the most widely stocked in the sitemap tier. */
 export function prebuiltProducts(all: Product[]): Product[] {
   const stores = (f: Product) => Object.values(f.offers).reduce((n, o) => n + (o?.length ?? 0), 0);
+  // What is hot now first (owner, 2026-12-07; lib/hype-score.ts): a hot product that two stores sell is built, listed in the
+  // sitemap and asks to be indexed ahead of a widely stocked one nobody is looking for.
   return all
-    .filter(inSitemap)
-    .sort((a, b) => stores(b) - stores(a) || a.slug.localeCompare(b.slug))
+    .filter((f) => inSitemap(f) || (isHot(f) && isIndexable(f)))
+    .sort((a, b) => hypeOf(b) - hypeOf(a) || stores(b) - stores(a) || a.slug.localeCompare(b.slug))
     .slice(0, PREBUILT_PRODUCTS);
 }
 
