@@ -7,6 +7,7 @@ import type { RegionCode } from "@/site";
 import { getProducts, orderableIn } from "./data";
 import type { Product } from "./types";
 import type { ProductReviews, ReviewsFile } from "./reviews";
+import { hypeOf } from "./hype";
 
 const DIR = path.resolve(process.cwd(), process.env.KY_DATA_DIR || "data/public");
 let file: ReviewsFile | null = null;
@@ -29,19 +30,23 @@ export const reviewsOf = (f: Pick<Product, "ean">): ProductReviews | undefined =
 export const reviewsOpen = () => Boolean((process.env.REVIEWS_GITHUB_TOKEN || "").trim());
 
 /**
- * Popularity, until click data exists: how many stores stock it in stock (the
- * K-beauty staples are the ones every shop carries), plus what shoppers say.
+ * Popularity: what is hot now (the shops' own best-seller lists and the dated seed, lib/hype-score.ts), how many stores
+ * stock it in stock (the staples are the ones every shop carries), plus what shoppers say.
  * A rating counts by how many there are (diminishing) and how good they are,
  * so ten 5★ ratings lift a product about as much as three more stores do.
  * Never used to order prices: only lists of products.
  */
+/** How many stores' worth of popularity one hype point is. */
+export const HYPE_WEIGHT = 3;
+
 export function popularity(f: Product, region?: RegionCode): number {
   const offers = region ? f.offers[region] ?? [] : Object.values(f.offers).flatMap((o) => o ?? []);
   const inStock = new Set(offers.filter((o) => o.st !== "out").map((o) => o.s)).size;
   const all = new Set(offers.map((o) => o.s)).size;
   const r = reviewsOf(f);
   const said = r && r.n ? Math.log2(1 + r.n) * ((r.avg - 2.5) / 2.5) * 1.5 : 0;
-  return inStock + 0.25 * (all - inStock) + said;
+  // What is hot now leads (owner, 2026-12-07; lib/hype-score.ts): one shop's number one best-seller counts like three more stores.
+  return inStock + 0.25 * (all - inStock) + said + HYPE_WEIGHT * hypeOf(f);
 }
 
 /** Most popular products someone can order in this region today. */

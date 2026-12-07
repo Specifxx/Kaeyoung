@@ -6,6 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { STORES } from "@/content/stores";
 import type { Meta } from "@/lib/types";
+import { HYPE_SEEDS } from "@/content/hype-seed";
+import { seedLive, HYPE_LIST_DAYS, type HypeFile } from "@/lib/hype-score";
 import { readAsinStatus, type AsinStatus } from "@/lib/amazon-asins";
 import type { RegionCode } from "@/site";
 import type { ReviewsFile } from "@/lib/reviews";
@@ -198,6 +200,18 @@ async function main() {
       if (!f?.updatedAt) return { status: "warn", detail: "no data/public/codes.json yet: the next import writes it" };
       const live = Object.values(f.stores ?? {}).reduce((a, s) => a + s.live.length, 0);
       return judgeCodes(f.updatedAt, live);
+    }),
+    // What is hot now (lib/hype-score.ts): the shops' best-seller lists the import reads, and the dated seed. A warning only:
+    // without either the site falls back to its stocking order.
+    check("Hype lists", () => {
+      const file = path.join(DATA, "hype.json");
+      const f = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")) as HypeFile) : null;
+      const day = new Date().toISOString().slice(0, 10);
+      const fresh = Object.values(f?.lists ?? {}).filter((l) => (Date.parse(day) - Date.parse(l.at)) / 86_400_000 <= HYPE_LIST_DAYS).length;
+      const seeds = HYPE_SEEDS.filter((s) => seedLive(s, day)).length;
+      if (fresh >= 3) return { status: "ok", detail: `${fresh} stores' best-seller lists in use, ${seeds} live seeds` };
+      if (fresh || seeds) return { status: fresh ? "ok" : "warn", detail: `${fresh} stores' best-seller lists in use, ${seeds} live seeds${fresh ? "" : ": the import read no best-seller list; the seed alone decides what is hot"}` };
+      return { status: "warn", detail: "no best-seller list and no live seed: nothing is marked hot. Refresh src/content/hype-seed.ts and check the import's hype lines" };
     }),
     check("Store deals", () => {
       const f = path.join(DATA, "promos.json");

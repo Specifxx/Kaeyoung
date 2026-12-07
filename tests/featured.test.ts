@@ -33,7 +33,8 @@ test("eBay calls go only to featured products", () => {
 test("the homepage rows read the featured list", () => {
   const src = fs.readFileSync("src/lib/home-shelves.ts", "utf8");
   assert.match(src, /homeFeaturedIn\(region/);
-  assert.match(src, /rankProducts\(popularNow\(region, 24, feat\), region\)\.slice\(0, 8\)/);
+  // Popular still reads the featured list; the hot shelf above it (2026-12-07) is taken out so no product shows twice.
+  assert.match(src, /rankProducts\(popularNow\(region, 32, feat\)\.filter\(\(f\) => !shown\.has\(f\.ean\)\)\.slice\(0, 24\), region\)\.slice\(0, 8\)/);
   // The page, the eBay plan and the Amazon search and fetch all read the same shelves (owner, 2026-11-19).
   assert.match(fs.readFileSync("src/app/page.tsx", "utf8"), /homeShelves\(r\.code, all\)/);
   for (const f of ["scripts/ebay-import.ts", "scripts/amazon-asins.ts", "scripts/fetch-amazon-prices.ts"]) assert.match(fs.readFileSync(f, "utf8"), /homeEans\(/, f);

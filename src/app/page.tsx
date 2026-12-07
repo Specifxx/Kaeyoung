@@ -121,8 +121,15 @@ export default function Home() {
 
       <div className="mx-auto max-w-6xl px-4 home-flow">
         {/* Popular first (owner, 2026-12-01: "put this higher up, so it attracts people"): right under the hero, above the step tiles. */}
-        {shelves.map(({ r, pop }) => (
+        {/* Hot right now leads (owner, 2026-12-07: "we only really want to care about the ones that are the hottest right now"):
+            the shops' own best-sellers and what is going round, lib/hype-score.ts. Popular follows it. */}
+        {shelves.map(({ r, hot, pop }) => (
           <div key={r.code} className={`rp rp-${r.code}`}>
+            {hot.length >= 4 && (
+              <Section title={`Hot right now ${r.phrase}`} sub="What the shops are selling most this week and what is going round, with every store's price." href="/popular" more="All popular">
+                <TileGrid products={hot} region={r.code} rail />
+              </Section>
+            )}
             {pop.length > 0 && (
               <Section title={`Popular ${r.phrase}`} sub="Best-sellers in skincare and beauty: stocked by the most stores and rated by shoppers." href="/popular" more="All popular">
                 <TileGrid products={pop} region={r.code} rail />
