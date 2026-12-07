@@ -4,7 +4,8 @@
 // only: a seed never matches a listing to a product and never touches a price.
 import type { HypeSeed } from "@/lib/hype-score";
 
-const MINI = /\b(mini|miniature|trial|sample|travel|deluxe|refill|\d{1,2}\s?ml)\b/i;
+/** Not the product people mean: minis, samples, refills and sizes of 20 ml or less. */
+const MINI = /\b(mini|miniature|trial|sample|travel|deluxe|refill|(1?\d|20)\s?ml)\b/i;
 
 export const HYPE_SEEDS: HypeSeed[] = [
   // "Best-selling Korean skincare products right now" (biodance.com/pages/best-selling-korean-skincare, read 2026-12-07).

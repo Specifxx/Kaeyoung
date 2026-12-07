@@ -55,6 +55,8 @@ test("a seed names the product, not its mini, and lapses after 60 days", () => {
   const mini = { ean: "2", brand: "COSRX", name: "COSRX Advanced Snail 96 Mucin Power Essence Mini 30ml" };
   assert.equal(seeded(f, HYPE_SEEDS, today), true);
   assert.equal(seeded(mini, HYPE_SEEDS, today), false);
+  assert.equal(seeded({ brand: "Beauty of Joseon", name: "Beauty of Joseon Relief Sun: Rice + Probiotics 50ml" }, HYPE_SEEDS, today), true, "a 50 ml full size is not a mini");
+  assert.equal(seeded({ brand: "Anua", name: "Anua Heartleaf Pore Control Cleansing Oil (20ml)" }, HYPE_SEEDS, today), false);
   assert.equal(seeded(f, HYPE_SEEDS, "2027-03-01"), false);
   const scores = hypeScores([f, mini], null, HYPE_SEEDS, today);
   assert.equal(isHotScore(scores.get("1")), true);
