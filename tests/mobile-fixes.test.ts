@@ -23,7 +23,7 @@ const html = (pinned: RowData[], stores: RowData[]) =>
   renderToStaticMarkup(createElement(PriceRows, { pinned, stores }));
 const fiveHoursAgo = new Date(Date.now() - 5 * 3_600_000).toISOString();
 
-test("BUG-02: the cheapest row leads, paid rows blend in at the top as ordinary rows, stores come next, no Sponsored box", () => {
+test("BUG-02: the cheapest row leads, eBay and Amazon sit at the top as ordinary rows, stores come next, no Sponsored box", () => {
   const ebay = row({ name: "eBay", brand: "ebay", paid: true, sponsored: true, price: "$9.00", cart: { title: "x", image: null, priceCents: 900, currency: "USD" }, event: { source: "ebay", region: "us", placement: "table_pinned" } });
   const dear = row({ name: "Dear", price: "$12.00", total: "$14.00", totalCents: 1400, cart: { title: "x", image: null, priceCents: 1200, currency: "USD" }, event: { source: "dear", region: "us", placement: "table" } });
   const cheap = row({ name: "Cheap", price: "$10.00", total: "$11.00", totalCents: 1100, cart: { title: "x", image: null, priceCents: 1000, currency: "USD" }, event: { source: "cheap", region: "us", placement: "table" } });
@@ -31,6 +31,24 @@ test("BUG-02: the cheapest row leads, paid rows blend in at the top as ordinary 
   assert.doesNotMatch(out, /Sponsored/);
   assert.ok(out.indexOf("Cheap") < out.indexOf("Dear"), "stores cheapest first");
   assert.ok(out.indexOf("eBay") < out.indexOf("Cheap"), "paid rows sit at the top, above the stores");
+});
+
+test("only eBay and Amazon sit above the stores; a priced partner row ranks by price under the cheapest store; search-only partners are one line below (owner, 2026-12-08)", () => {
+  const cart = (c: number) => ({ title: "x", image: null, priceCents: c, currency: "USD" });
+  const ebay = row({ name: "eBay", brand: "ebay", paid: true, sponsored: true, price: "$9.00", cart: cart(900), event: { source: "ebay", region: "us", placement: "table_pinned" } });
+  const amazon = row({ name: "Amazon", brand: "amazon", paid: true, sponsored: true, check: true, price: null, status: null, event: { source: "amazon", region: "us", placement: "check_amazon" } });
+  const partner = row({ name: "PartnerFeed", paid: true, sponsored: true, price: "$9.50", cart: cart(950), event: { source: "stylevana", region: "us", placement: "table_pinned" } });
+  const cheap = row({ name: "CheapStore", price: "$10.00", cart: cart(1000), event: { source: "cheap", region: "us", placement: "table" } });
+  const dear = row({ name: "DearStore", price: "$12.00", cart: cart(1200), event: { source: "dear", region: "us", placement: "table" } });
+  const search = (name: string, paid: boolean) => row({ name, paid, price: null, status: null, href: `https://example.com/${name}`, event: { source: name.toLowerCase(), region: "us", placement: "table_overseas" } });
+  const out = renderToStaticMarkup(createElement(PriceRows, { pinned: [ebay, amazon, partner], stores: [dear, cheap], overseas: [search("SearchOne", false), search("SearchTwo", true)], overseasTo: "the US" }));
+  const at = (t: string) => out.indexOf(t);
+  assert.ok(at("eBay") < at("Amazon") && at("Amazon") < at("CheapStore"), "eBay and Amazon lead");
+  assert.ok(at("CheapStore") < at("PartnerFeed") && at("PartnerFeed") < at("DearStore"), "the partner's price ranks with the stores, never above the cheapest store");
+  assert.ok(at("DearStore") < at("data-also-search") && at("data-also-search") < at("SearchOne"), "search-only partners sit under every price");
+  assert.equal((out.split("data-also-search")[0].match(/mo-row/g) ?? []).length, 5, "five rows: two marketplaces, two stores, one priced partner");
+  assert.match(out, /href="https:\/\/example\.com\/SearchTwo"[^>]*rel="sponsored noopener"/, "a paid search link is still rel sponsored");
+  assert.match(out, /SearchTwo<span[^>]*>· Paid link/, "and still labelled");
 });
 
 test("BUG-02: a cheapest eBay row leads the list with the big BEST PRICE tag", () => {
