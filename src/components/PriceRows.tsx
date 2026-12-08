@@ -2,9 +2,12 @@
 // A client component (2026-11-10, "Heavy pages"): the product page sends each region's rows once as data, not as
 // a server tree whose cart, vote and link islands each carried their own copy of the row in the RSC payload.
 // The rows of a price table, shared by the product page and the quick view.
-// Order (owner, 2026-12-05): the paid marketplace rows (eBay, Amazon, partner feeds) sit at the TOP as ordinary price rows,
-// then the stores in delivered-total order. Paid rows look exactly like store rows; the only extras are the BEST PRICE tag on
-// the cheapest row of all and a small "Ad · Paid link" tag. Paid rows are never counted as a store. No coloured or larger rows.
+// Order (owner, 2026-12-08, replacing 2026-12-05's "every paid row at the top"): ONLY eBay and Amazon sit at the top, as ordinary
+// price rows; then the stores in delivered-total order, with a partner retailer's own priced row (a feed price for this exact
+// barcode) blended in by price, never above the cheapest store; then the partner retailers that are only a search link, as one
+// compact "Also search" line under the prices. The top used to open with up to seven paid rows, five without a price. Paid rows
+// look exactly like store rows; the only extras are the BEST PRICE tag on the cheapest row of all and a small "Ad · Paid link"
+// tag. Paid rows are never counted as a store. No coloured or larger rows. Every link keeps its tag and its click event.
 import type { Offer } from "@/lib/types";
 import { OutLink } from "./OutLink";
 import { AMAZON_PRICE_DISCLAIMER, AmazonPrice } from "./AmazonPrice";
@@ -88,32 +91,56 @@ function byTotal(a: RowData, b: RowData): number {
   return rank(a) - rank(b) || (a.totalCents ?? a.cart?.priceCents ?? Infinity) - (b.totalCents ?? b.cart?.priceCents ?? Infinity);
 }
 
+const isMarket = (r: RowData) => r.brand === "ebay" || r.brand === "amazon";
+
 export function PriceRows({ pinned, overseas = [], overseasTo, stores }: RowsData) {
-  // orderRows (lib/row-order.ts) groups the affiliated in-stock stores with the pinned rows; here they rank with the stores again.
-  const storeRows = [...stores, ...pinned.filter((r) => !r.sponsored)].sort(byTotal);
-  const sponsored = pinned.filter((r) => r.sponsored);
-  // The cheapest row of all leads the list with the BEST PRICE tag; the rest of the paid rows sit below the stores.
-  const first = sponsored.find((r) => r.bestTag) ?? null;
-  const sponsoredRest = sponsored.filter((r) => r !== first);
+  // orderRows (lib/row-order.ts) groups the affiliated in-stock stores with the pinned rows; here they rank with the stores again,
+  // and so does a partner retailer's priced row (owner, 2026-12-08). The cheapest in-stock store keeps the lead of that list.
+  const ranked = [...stores, ...pinned.filter((r) => !r.sponsored || !isMarket(r))].sort(byTotal);
+  const lead = ranked.findIndex((r) => !r.sponsored && r.status === "in");
+  const storeRows = lead > 0 ? [ranked[lead], ...ranked.slice(0, lead), ...ranked.slice(lead + 1)] : ranked;
+  // Only eBay and Amazon stay on top; the cheaper of them leads when it carries the BEST PRICE tag.
+  const market = pinned.filter((r) => r.sponsored && isMarket(r));
+  const first = market.find((r) => r.bestTag) ?? null;
+  const top = [...(first ? [first] : []), ...market.filter((r) => r !== first)];
   const anyTotal = storeRows.some((r) => r.total != null);
   return (
     <div className="space-y-2">
       {anyTotal && <p className="px-1 text-xs text-soft">Sorted by total incl. shipping. The big price is what one item costs delivered.</p>}
-      {/* Owner, 2026-12-05: eBay, Amazon and every partner link blend in as ordinary price rows at the TOP, with no "Sponsored"
-          box and no block below the stores. Only the small "Ad · Paid link" tag says what they are. The cheapest row leads. */}
       <ol data-reveal="stagger" className="space-y-2">
-        {[...(first ? [first] : []), ...sponsoredRest, ...overseas.map((r) => ({ ...r, cart: undefined }))].map((r, i) => (
+        {top.map((r, i) => (
           <li key={`top-${i}-${r.event.source}`}>
             <Row {...r} />
           </li>
         ))}
-        {storeRows.map((r) => (
-          <li key={r.event.source}>
+        {storeRows.map((r, i) => (
+          <li key={`${r.sponsored ? "partner" : "store"}-${i}-${r.event.source}`}>
             <Row {...r} />
           </li>
         ))}
       </ol>
-      {[first, ...sponsoredRest].some((r) => r?.live) && <p className="px-1 text-xs text-soft">* Amazon price: {AMAZON_PRICE_DISCLAIMER}</p>}
+      {/* Partner retailers with no price for this product: one quiet line of search links under the prices, never rows above them. */}
+      {overseas.length > 0 && (
+        <div data-also-search className="rounded-2xl border border-line bg-card px-3 py-2.5">
+          <p className="text-xs text-soft">Also search{overseasTo ? ` · big retailers that deliver to ${overseasTo}` : ""}</p>
+          <p className="mt-1.5 flex flex-wrap gap-2">
+            {overseas.map((r) => (
+              <OutLink key={r.event.source} href={r.href} paid={r.paid} event={r.event} title={r.sub ?? undefined} className="inline-flex min-h-[40px] items-center rounded-lg border border-line bg-card px-3 py-2 text-sm font-medium text-ink hover:border-soft">
+                {r.name}
+                {r.paid && <span className="ml-1 font-normal text-soft">· Paid link</span>}
+                <span aria-hidden className="ml-1">→</span>
+              </OutLink>
+            ))}
+          </p>
+          {overseas.filter((r) => r.offer).map((r) => (
+            <p key={`offer-${r.event.source}`} className="mt-1.5 text-xs font-medium text-accent-deep">
+              <span className="chip mr-1.5 bg-accent/10 text-accent-deep">Offer</span>
+              {r.name}: {r.offer}
+            </p>
+          ))}
+        </div>
+      )}
+      {top.some((r) => r.live) && <p className="px-1 text-xs text-soft">* Amazon price: {AMAZON_PRICE_DISCLAIMER}</p>}
     </div>
   );
 }

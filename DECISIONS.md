@@ -2195,3 +2195,18 @@ traffic is too small to say (113 products with a buy click in 28 days).
 from the hype seed (best-seller and viral lists, and our own buy clicks). Price guides only: no skin claims, so no sources; tables are
 live picks. The sheet-mask post links both and carries `updated`; the blog test lets a revised post link a post that was out by its
 `updated` day. Same change as ScentCompare's.
+
+## 2026-12-08: only eBay and Amazon stay above the stores
+
+Owner: "all the affiliate price rows are kinda flooding the price rows where you have to scroll a bit to find the actual prices …
+leave just eBay and Amazon". The table opened with eBay, Amazon, then every partner retailer (a priced Stylevana row, and YesStyle,
+iHerb and the rest as search links with no price) before the first store. Thirty days of buy clicks to 8 Dec (Vercel `buy_click`,
+310 in all): partners 19 (Stylevana 14, YesStyle 4, iHerb 1), eBay 30, Amazon 46. On ScentCompare the same rows took 62 of 3,056.
+
+So `PriceRows.tsx` now draws: eBay and Amazon at the top (the cheaper first when it carries the Best price tag); the stores by
+delivered total, with a partner's own feed-priced row ranked among them like a store whose delivery is unknown (by item price, after
+the stores with a known delivered total) and never above the cheapest in-stock store; then the search-only partners as one "Also
+search" line of links under the prices. `priceRows()` and `lib/row-order.ts` (shared with the family) are unchanged, and every link
+keeps its href, rel, `Paid link` label and `buy_click` event (`table_overseas`, `quickview_overseas`), so the before and after
+click share is readable. No A/B test: the rows are too few clicks to measure one. Read `source` and `placement` again on 22 Dec.
+This overrides the 2026-12-05 "every paid row at the top" rule for KaeYoung and ScentCompare only. Same change in ScentCompare.
