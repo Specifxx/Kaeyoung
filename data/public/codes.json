@@ -1,8 +1,18 @@
 {
- "updatedAt": "2026-12-07T20:35:02.022Z",
+ "updatedAt": "2026-12-08T19:25:58.427Z",
  "stores": {
   "stylevana": {
    "live": [
+    {
+     "id": "aw-4200282",
+     "code": "AFFDEC26",
+     "title": "December Beauty Treats: Up to 18% off + FREE Full-Size Gift",
+     "terms": "Enjoy 18% off orders over $79 + a FREE full-sized gift, or get 15% off with no minimum spend!",
+     "start": "2026-12-07T06:10:00.000Z",
+     "end": "2026-12-31T15:59:00.000Z",
+     "regions": "all",
+     "seen": "2026-12-08"
+    },
     {
      "id": "aw-4187494",
      "code": "AFFFOO21",
