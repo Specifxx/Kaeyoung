@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-08T18:50:28.732Z",
- "products": 5335,
- "merged": 14229,
+ "updatedAt": "2026-12-09T21:32:35.660Z",
+ "products": 5328,
+ "merged": 14287,
  "stores": {
   "bemusedkorea": {
    "ok": true,
-   "listings": 139,
+   "listings": 140,
    "matched": 121,
    "refused": {
     "not-beauty": 4
    },
-   "noEan": 20,
-   "ms": 437,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 21,
+   "ms": 1548,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "beautywithin": {
    "ok": true,
@@ -23,8 +23,8 @@
     "not-beauty": 7
    },
    "noEan": 153,
-   "ms": 490,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 537,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "althea": {
    "ok": true,
@@ -37,25 +37,25 @@
     "bundle": 6
    },
    "noEan": 114,
-   "ms": 2200,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2255,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "cupidrop": {
    "ok": true,
-   "listings": 331,
-   "matched": 356,
+   "listings": 329,
+   "matched": 355,
    "refused": {
     "bundle": 4,
     "no-price": 4
    },
-   "noEan": 76,
-   "ms": 1570,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 75,
+   "ms": 1557,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "stylekorean": {
    "ok": true,
-   "listings": 2564,
-   "matched": 3542,
+   "listings": 2563,
+   "matched": 3541,
    "refused": {
     "damaged": 18,
     "bundle": 24,
@@ -63,33 +63,33 @@
     "no-price": 26
    },
    "noEan": 179,
-   "ms": 21111,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 18901,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "dodoskin": {
    "ok": true,
    "listings": 4249,
-   "matched": 1875,
+   "matched": 1896,
    "refused": {
     "bundle": 77,
-    "short-dated": 58,
+    "short-dated": 59,
     "damaged": 13
    },
-   "noEan": 3076,
-   "ms": 23837,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 3053,
+   "ms": 22347,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "ohlolly": {
    "ok": true,
-   "listings": 475,
+   "listings": 476,
    "matched": 502,
    "refused": {
     "bundle": 8,
     "not-beauty": 3
    },
    "noEan": 9,
-   "ms": 2080,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 6195,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "havencobeauty": {
    "ok": true,
@@ -100,13 +100,13 @@
     "bundle": 7
    },
    "noEan": 101,
-   "ms": 743,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 777,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "sentisenti": {
    "ok": true,
-   "listings": 1888,
-   "matched": 2607,
+   "listings": 1887,
+   "matched": 2606,
    "refused": {
     "bundle": 22,
     "mystery": 4,
@@ -117,8 +117,8 @@
     "tester": 2
    },
    "noEan": 284,
-   "ms": 9487,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 9497,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "sokoglam": {
    "ok": true,
@@ -129,23 +129,23 @@
     "not-beauty": 10
    },
    "noEan": 29,
-   "ms": 1654,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2867,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
-  "songofskin": {
+  "moida": {
    "ok": true,
-   "listings": 1002,
-   "matched": 816,
+   "listings": 2404,
+   "matched": 3550,
    "refused": {
-    "bundle": 18,
-    "tester": 6,
+    "bundle": 29,
+    "no-price": 7,
+    "damaged": 18,
     "mystery": 2,
-    "not-beauty": 8,
-    "damaged": 1
+    "tester": 7
    },
-   "noEan": 286,
-   "ms": 5468,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 144,
+   "ms": 24695,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "wishtrend": {
    "ok": true,
@@ -156,42 +156,42 @@
     "bundle": 2
    },
    "noEan": 15,
-   "ms": 222,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 272,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "songofskin": {
+   "ok": true,
+   "listings": 1000,
+   "matched": 815,
+   "refused": {
+    "bundle": 18,
+    "tester": 6,
+    "mystery": 2,
+    "not-beauty": 8,
+    "damaged": 1
+   },
+   "noEan": 284,
+   "ms": 5866,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "glamtouch": {
    "ok": true,
-   "listings": 837,
-   "matched": 1224,
+   "listings": 833,
+   "matched": 1220,
    "refused": {
-    "bundle": 11,
+    "bundle": 10,
     "not-beauty": 13,
     "short-dated": 7,
     "damaged": 2
    },
    "noEan": 273,
-   "ms": 5772,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "moida": {
-   "ok": true,
-   "listings": 2395,
-   "matched": 3541,
-   "refused": {
-    "bundle": 29,
-    "no-price": 7,
-    "damaged": 18,
-    "mystery": 2,
-    "tester": 7
-   },
-   "noEan": 144,
-   "ms": 34080,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4768,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "pureseoul": {
    "ok": true,
-   "listings": 1294,
-   "matched": 1740,
+   "listings": 1295,
+   "matched": 1741,
    "refused": {
     "bundle": 42,
     "damaged": 2,
@@ -200,8 +200,8 @@
     "not-beauty": 31
    },
    "noEan": 428,
-   "ms": 18389,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 7504,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "skincupid": {
    "ok": true,
@@ -214,13 +214,13 @@
     "no-price": 2
    },
    "noEan": 10,
-   "ms": 443,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4804,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "skin2seoul": {
    "ok": true,
-   "listings": 809,
-   "matched": 799,
+   "listings": 813,
+   "matched": 803,
    "refused": {
     "mystery": 1,
     "bundle": 7,
@@ -228,19 +228,19 @@
     "not-beauty": 5
    },
    "noEan": 20,
-   "ms": 4511,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 9212,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "innerbeauty": {
    "ok": true,
-   "listings": 295,
-   "matched": 276,
+   "listings": 292,
+   "matched": 273,
    "refused": {
     "bundle": 5
    },
    "noEan": 14,
-   "ms": 2197,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 1972,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeautyoutlet": {
    "ok": true,
@@ -252,13 +252,13 @@
     "not-beauty": 5
    },
    "noEan": 62,
-   "ms": 9226,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 9363,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kiokii": {
    "ok": true,
-   "listings": 2602,
-   "matched": 3756,
+   "listings": 2609,
+   "matched": 3795,
    "refused": {
     "bundle": 18,
     "damaged": 12,
@@ -266,19 +266,19 @@
     "not-beauty": 21
    },
    "noEan": 615,
-   "ms": 28576,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 23704,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kiyoko": {
    "ok": true,
    "listings": 245,
-   "matched": 413,
+   "matched": 412,
    "refused": {
     "bundle": 21
    },
    "noEan": 2,
-   "ms": 458,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 455,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "koreanskincare-ca": {
    "ok": true,
@@ -290,39 +290,8 @@
     "mystery": 2
    },
    "noEan": 192,
-   "ms": 12960,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "justmylook": {
-   "ok": true,
-   "listings": 17890,
-   "matched": 4101,
-   "refused": {
-    "no-price": 131,
-    "bundle": 122,
-    "not-beauty": 10,
-    "mystery": 9,
-    "damaged": 65,
-    "tester": 105
-   },
-   "noEan": 15850,
-   "ms": 85237,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "lamour": {
-   "ok": true,
-   "listings": 1751,
-   "matched": 2597,
-   "refused": {
-    "not-beauty": 88,
-    "damaged": 13,
-    "mystery": 4,
-    "bundle": 9,
-    "no-price": 1
-   },
-   "noEan": 267,
-   "ms": 9946,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 12090,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "lakinza": {
    "ok": true,
@@ -334,13 +303,44 @@
     "not-beauty": 4
    },
    "noEan": 131,
-   "ms": 25822,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 11708,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "justmylook": {
+   "ok": true,
+   "listings": 17934,
+   "matched": 4102,
+   "refused": {
+    "no-price": 132,
+    "bundle": 122,
+    "not-beauty": 10,
+    "mystery": 9,
+    "damaged": 65,
+    "tester": 105
+   },
+   "noEan": 15892,
+   "ms": 89144,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "lamour": {
+   "ok": true,
+   "listings": 1751,
+   "matched": 2597,
+   "refused": {
+    "damaged": 13,
+    "mystery": 4,
+    "bundle": 9,
+    "not-beauty": 88,
+    "no-price": 1
+   },
+   "noEan": 267,
+   "ms": 10321,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "moonmoon": {
    "ok": true,
    "listings": 1424,
-   "matched": 2081,
+   "matched": 2084,
    "refused": {
     "damaged": 9,
     "bundle": 23,
@@ -350,13 +350,13 @@
     "short-dated": 3
    },
    "noEan": 176,
-   "ms": 14557,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 8054,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "onesplus": {
    "ok": true,
-   "listings": 1469,
-   "matched": 1120,
+   "listings": 1468,
+   "matched": 1119,
    "refused": {
     "no-price": 1,
     "tester": 8,
@@ -365,13 +365,29 @@
     "damaged": 9
    },
    "noEan": 587,
-   "ms": 8088,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 6216,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "sukoshi": {
+   "ok": true,
+   "listings": 2499,
+   "matched": 1563,
+   "refused": {
+    "bundle": 8,
+    "no-price": 22,
+    "damaged": 9,
+    "tester": 19,
+    "not-beauty": 13,
+    "mystery": 11
+   },
+   "noEan": 2373,
+   "ms": 19719,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "oomomo": {
    "ok": true,
-   "listings": 4939,
-   "matched": 5935,
+   "listings": 5001,
+   "matched": 6006,
    "refused": {
     "not-beauty": 37,
     "bundle": 38,
@@ -381,38 +397,9 @@
     "tester": 8,
     "pre-owned": 2
    },
-   "noEan": 514,
-   "ms": 24158,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "sukoshi": {
-   "ok": true,
-   "listings": 2499,
-   "matched": 1559,
-   "refused": {
-    "bundle": 8,
-    "no-price": 24,
-    "damaged": 9,
-    "tester": 19,
-    "not-beauty": 13,
-    "mystery": 11
-   },
-   "noEan": 2374,
-   "ms": 20012,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "uniquebunny": {
-   "ok": true,
-   "listings": 1118,
-   "matched": 653,
-   "refused": {
-    "bundle": 6,
-    "not-beauty": 5,
-    "damaged": 1
-   },
-   "noEan": 1795,
-   "ms": 6344,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 524,
+   "ms": 25311,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "thekshop": {
    "ok": true,
@@ -426,22 +413,8 @@
     "tester": 3
    },
    "noEan": 1878,
-   "ms": 14840,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "heartdrops": {
-   "ok": true,
-   "listings": 541,
-   "matched": 153,
-   "refused": {
-    "no-price": 1,
-    "damaged": 3,
-    "not-beauty": 2,
-    "bundle": 2
-   },
-   "noEan": 422,
-   "ms": 2535,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 14598,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "boniik": {
    "ok": true,
@@ -454,8 +427,35 @@
     "not-beauty": 12
    },
    "noEan": 7,
-   "ms": 8112,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 9393,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "uniquebunny": {
+   "ok": true,
+   "listings": 1134,
+   "matched": 663,
+   "refused": {
+    "bundle": 6,
+    "not-beauty": 5,
+    "damaged": 1
+   },
+   "noEan": 1801,
+   "ms": 23444,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "heartdrops": {
+   "ok": true,
+   "listings": 541,
+   "matched": 153,
+   "refused": {
+    "no-price": 1,
+    "damaged": 3,
+    "not-beauty": 2,
+    "bundle": 2
+   },
+   "noEan": 422,
+   "ms": 2863,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kanvas": {
    "ok": true,
@@ -468,8 +468,8 @@
     "not-beauty": 3
    },
    "noEan": 174,
-   "ms": 4440,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4592,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "makeup2beauty": {
    "ok": true,
@@ -479,13 +479,13 @@
     "bundle": 26
    },
    "noEan": 22,
-   "ms": 4738,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4754,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "nudieglow": {
    "ok": true,
-   "listings": 4015,
-   "matched": 5966,
+   "listings": 4020,
+   "matched": 5971,
    "refused": {
     "bundle": 21,
     "damaged": 16,
@@ -494,42 +494,58 @@
     "short-dated": 69
    },
    "noEan": 63,
-   "ms": 21432,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 27478,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "wcosmetics": {
    "ok": true,
    "listings": 999,
-   "matched": 1469,
+   "matched": 1461,
    "refused": {
     "bundle": 14,
     "damaged": 5,
     "tester": 4
    },
    "noEan": 10,
-   "ms": 5186,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 5036,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "lila": {
    "ok": true,
-   "listings": 8541,
+   "listings": 8475,
    "matched": 11482,
    "refused": {
-    "short-dated": 72,
-    "damaged": 171,
+    "short-dated": 66,
+    "damaged": 120,
     "no-price": 254,
     "bundle": 86,
     "not-beauty": 25,
     "mystery": 18,
     "tester": 5
    },
-   "noEan": 1057,
-   "ms": 43772,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 1048,
+   "ms": 41765,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "cosmeticstore-nz": {
+   "ok": true,
+   "listings": 1316,
+   "matched": 2648,
+   "refused": {
+    "bundle": 26,
+    "damaged": 5,
+    "not-beauty": 19,
+    "tester": 30,
+    "mystery": 3,
+    "no-price": 1
+   },
+   "noEan": 66,
+   "ms": 10135,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "hikoco": {
    "ok": true,
-   "listings": 2534,
+   "listings": 2533,
    "matched": 2692,
    "refused": {
     "mystery": 1,
@@ -537,38 +553,22 @@
     "damaged": 6,
     "not-beauty": 12
    },
-   "noEan": 915,
-   "ms": 14841,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "cosmeticstore-nz": {
-   "ok": true,
-   "listings": 1370,
-   "matched": 2701,
-   "refused": {
-    "bundle": 26,
-    "damaged": 5,
-    "not-beauty": 20,
-    "tester": 30,
-    "mystery": 3,
-    "no-price": 1
-   },
-   "noEan": 66,
-   "ms": 10417,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 914,
+   "ms": 15113,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "glowstation": {
    "ok": true,
-   "listings": 2356,
-   "matched": 2742,
+   "listings": 2355,
+   "matched": 2741,
    "refused": {
     "bundle": 16,
     "not-beauty": 6,
     "damaged": 9
    },
    "noEan": 361,
-   "ms": 11412,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 14485,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "korean-skincare-nl": {
    "ok": true,
@@ -582,22 +582,22 @@
     "short-dated": 27,
     "mystery": 3
    },
-   "noEan": 180,
-   "ms": 20780,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 181,
+   "ms": 21110,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "lovemycosmetic": {
    "ok": true,
-   "listings": 1141,
-   "matched": 1291,
+   "listings": 1146,
+   "matched": 1296,
    "refused": {
     "damaged": 3,
     "no-price": 1,
     "bundle": 9
    },
    "noEan": 8,
-   "ms": 6580,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 13594,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "mimomimo": {
    "ok": true,
@@ -609,13 +609,13 @@
     "not-beauty": 30
    },
    "noEan": 27,
-   "ms": 10248,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 10569,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "yeppo": {
    "ok": true,
-   "listings": 2744,
-   "matched": 4630,
+   "listings": 2760,
+   "matched": 4646,
    "refused": {
     "short-dated": 201,
     "damaged": 15,
@@ -623,8 +623,8 @@
     "not-beauty": 27
    },
    "noEan": 11,
-   "ms": 15974,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 16107,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "anua": {
    "ok": true,
@@ -635,8 +635,8 @@
     "bundle": 9
    },
    "noEan": 88,
-   "ms": 32746,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 32379,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "axisy": {
    "ok": true,
@@ -646,35 +646,35 @@
     "bundle": 2
    },
    "noEan": 6,
-   "ms": 439,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 459,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "boozyshop": {
    "ok": true,
-   "listings": 15656,
-   "matched": 2803,
+   "listings": 15670,
+   "matched": 2797,
    "refused": {
-    "mystery": 270,
+    "mystery": 272,
     "damaged": 27,
     "bundle": 111,
     "not-beauty": 45,
     "tester": 4
    },
-   "noEan": 12541,
-   "ms": 121400,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 12540,
+   "ms": 119637,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "celimax": {
    "ok": true,
    "listings": 43,
    "matched": 26,
    "refused": {
-    "bundle": 5,
+    "bundle": 3,
     "no-price": 2
    },
-   "noEan": 23,
-   "ms": 239,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 25,
+   "ms": 1308,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "cosrx": {
    "ok": true,
@@ -686,8 +686,8 @@
     "short-dated": 1
    },
    "noEan": 122,
-   "ms": 23047,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 23964,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "fwee": {
    "ok": true,
@@ -697,8 +697,8 @@
     "bundle": 24
    },
    "noEan": 51,
-   "ms": 411,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 403,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "heimish": {
    "ok": true,
@@ -709,8 +709,8 @@
     "bundle": 1
    },
    "noEan": 24,
-   "ms": 305,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 315,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "jumiso": {
    "ok": true,
@@ -721,8 +721,8 @@
     "bundle": 7
    },
    "noEan": 20,
-   "ms": 272,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 412,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "klairs": {
    "ok": true,
@@ -734,8 +734,8 @@
     "short-dated": 1
    },
    "noEan": 166,
-   "ms": 2946,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 689,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "koreanbeauty": {
    "ok": true,
@@ -745,8 +745,8 @@
     "bundle": 3
    },
    "noEan": 49,
-   "ms": 4202,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4153,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "koreanskincareuk": {
    "ok": true,
@@ -760,9 +760,9 @@
     "short-dated": 27,
     "mystery": 3
    },
-   "noEan": 1228,
-   "ms": 19800,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 1229,
+   "ms": 20416,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "manyo": {
    "ok": true,
@@ -772,8 +772,8 @@
     "bundle": 3
    },
    "noEan": 39,
-   "ms": 484,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 475,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "mixsoon": {
    "ok": true,
@@ -787,21 +787,21 @@
     "short-dated": 2
    },
    "noEan": 118,
-   "ms": 1586,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 1610,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "neogenlab": {
    "ok": true,
-   "listings": 226,
+   "listings": 227,
    "matched": 54,
    "refused": {
     "no-price": 27,
     "bundle": 1,
     "not-beauty": 4
    },
-   "noEan": 148,
-   "ms": 512,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 149,
+   "ms": 1677,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "rovectin": {
    "ok": true,
@@ -812,30 +812,30 @@
     "not-beauty": 7
    },
    "noEan": 9,
-   "ms": 519,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 432,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "skin1004": {
    "ok": true,
-   "listings": 98,
-   "matched": 103,
+   "listings": 103,
+   "matched": 110,
    "refused": {
     "bundle": 3
    },
    "noEan": 31,
-   "ms": 425,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 6025,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "beautyofjoseon": {
    "ok": true,
-   "listings": 134,
+   "listings": 133,
    "matched": 26,
    "refused": {
     "bundle": 3
    },
-   "noEan": 175,
-   "ms": 76011,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 174,
+   "ms": 75311,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "tocobo": {
    "ok": true,
@@ -846,8 +846,8 @@
     "bundle": 33
    },
    "noEan": 11,
-   "ms": 391,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 409,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "tonymoly": {
    "ok": true,
@@ -861,31 +861,8 @@
     "not-beauty": 3
    },
    "noEan": 137,
-   "ms": 387,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "torriden": {
-   "ok": true,
-   "listings": 80,
-   "matched": 73,
-   "refused": {
-    "no-price": 11,
-    "bundle": 5
-   },
-   "noEan": 1,
-   "ms": 464,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "aurak": {
-   "ok": true,
-   "listings": 306,
-   "matched": 205,
-   "refused": {
-    "damaged": 3
-   },
-   "noEan": 200,
-   "ms": 3649,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 457,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "tirtir": {
    "ok": true,
@@ -899,20 +876,31 @@
     "not-beauty": 6
    },
    "noEan": 592,
-   "ms": 7991,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 8253,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
-  "cosmadic": {
+  "torriden": {
    "ok": true,
-   "listings": 999,
-   "matched": 974,
+   "listings": 80,
+   "matched": 73,
    "refused": {
-    "bundle": 3,
-    "damaged": 2
+    "no-price": 11,
+    "bundle": 5
    },
-   "noEan": 86,
-   "ms": 5706,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 1,
+   "ms": 502,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "aurak": {
+   "ok": true,
+   "listings": 308,
+   "matched": 205,
+   "refused": {
+    "damaged": 3
+   },
+   "noEan": 202,
+   "ms": 5109,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "beyondrx": {
    "ok": true,
@@ -923,8 +911,20 @@
     "not-beauty": 2
    },
    "noEan": 2258,
-   "ms": 14618,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 12119,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "cosmadic": {
+   "ok": true,
+   "listings": 1000,
+   "matched": 974,
+   "refused": {
+    "bundle": 3,
+    "damaged": 2
+   },
+   "noEan": 90,
+   "ms": 8212,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "dramabeauty": {
    "ok": true,
@@ -934,32 +934,8 @@
     "not-beauty": 5
    },
    "noEan": 14,
-   "ms": 342,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "deiji": {
-   "ok": true,
-   "listings": 1497,
-   "matched": 1289,
-   "refused": {
-    "bundle": 12,
-    "not-beauty": 12,
-    "damaged": 3
-   },
-   "noEan": 308,
-   "ms": 8935,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "helloseoul": {
-   "ok": true,
-   "listings": 247,
-   "matched": 83,
-   "refused": {
-    "bundle": 3
-   },
-   "noEan": 161,
-   "ms": 628,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 413,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "glowiss": {
    "ok": true,
@@ -971,8 +947,32 @@
     "no-price": 1
    },
    "noEan": 0,
-   "ms": 3161,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3293,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "helloseoul": {
+   "ok": true,
+   "listings": 247,
+   "matched": 83,
+   "refused": {
+    "bundle": 3
+   },
+   "noEan": 161,
+   "ms": 897,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "deiji": {
+   "ok": true,
+   "listings": 1497,
+   "matched": 1289,
+   "refused": {
+    "bundle": 12,
+    "not-beauty": 12,
+    "damaged": 3
+   },
+   "noEan": 308,
+   "ms": 8428,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "itsglowy": {
    "ok": true,
@@ -982,13 +982,13 @@
     "bundle": 1
    },
    "noEan": 2,
-   "ms": 350,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 519,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "holyskin": {
    "ok": true,
-   "listings": 639,
-   "matched": 782,
+   "listings": 640,
+   "matched": 783,
    "refused": {
     "damaged": 2,
     "no-price": 27,
@@ -996,8 +996,8 @@
     "bundle": 6
    },
    "noEan": 71,
-   "ms": 10502,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3804,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeautyave": {
    "ok": true,
@@ -1009,21 +1009,21 @@
     "tester": 1
    },
    "noEan": 15,
-   "ms": 9906,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 10309,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeautyshop": {
    "ok": true,
-   "listings": 485,
-   "matched": 448,
+   "listings": 478,
+   "matched": 438,
    "refused": {
-    "no-price": 5,
+    "no-price": 12,
     "not-beauty": 6,
     "bundle": 2
    },
-   "noEan": 30,
-   "ms": 2261,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 25,
+   "ms": 2195,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "korean": {
    "ok": true,
@@ -1034,8 +1034,8 @@
     "bundle": 1
    },
    "noEan": 264,
-   "ms": 2190,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2123,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "koreancare": {
    "ok": true,
@@ -1046,23 +1046,8 @@
     "bundle": 1
    },
    "noEan": 605,
-   "ms": 4424,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "jessicanailsupply": {
-   "ok": true,
-   "listings": 5246,
-   "matched": 569,
-   "refused": {
-    "not-beauty": 188,
-    "bundle": 261,
-    "tester": 13,
-    "damaged": 6,
-    "mystery": 1
-   },
-   "noEan": 8204,
-   "ms": 29853,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 5443,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kosbeauty": {
    "ok": true,
@@ -1075,20 +1060,8 @@
     "mystery": 14
    },
    "noEan": 85,
-   "ms": 3200,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "kskinaura": {
-   "ok": true,
-   "listings": 212,
-   "matched": 193,
-   "refused": {
-    "not-beauty": 6,
-    "bundle": 1
-   },
-   "noEan": 24,
-   "ms": 577,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3484,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kosmosbeauty": {
    "ok": true,
@@ -1101,12 +1074,39 @@
     "not-beauty": 11
    },
    "noEan": 13,
-   "ms": 5605,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 5269,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "kskinaura": {
+   "ok": true,
+   "listings": 212,
+   "matched": 193,
+   "refused": {
+    "not-beauty": 6,
+    "bundle": 1
+   },
+   "noEan": 24,
+   "ms": 432,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "jessicanailsupply": {
+   "ok": true,
+   "listings": 5246,
+   "matched": 569,
+   "refused": {
+    "not-beauty": 188,
+    "bundle": 261,
+    "tester": 13,
+    "damaged": 6,
+    "mystery": 1
+   },
+   "noEan": 8226,
+   "ms": 30656,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "mcgorisks": {
    "ok": true,
-   "listings": 5183,
+   "listings": 5169,
    "matched": 2159,
    "refused": {
     "bundle": 56,
@@ -1115,21 +1115,21 @@
     "damaged": 3,
     "tester": 21
    },
-   "noEan": 5675,
-   "ms": 27403,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 5661,
+   "ms": 28392,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "purida": {
    "ok": true,
-   "listings": 699,
-   "matched": 693,
+   "listings": 707,
+   "matched": 699,
    "refused": {
     "damaged": 1,
     "bundle": 4
    },
-   "noEan": 6,
-   "ms": 3784,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 8,
+   "ms": 12791,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "sk1ntro": {
    "ok": true,
@@ -1142,8 +1142,8 @@
     "not-beauty": 10
    },
    "noEan": 158,
-   "ms": 2032,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2029,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "skinorea": {
    "ok": true,
@@ -1155,33 +1155,33 @@
     "not-beauty": 1
    },
    "noEan": 124,
-   "ms": 5595,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4490,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "skinshop": {
    "ok": true,
-   "listings": 1452,
-   "matched": 431,
+   "listings": 1450,
+   "matched": 430,
    "refused": {
     "bundle": 77,
     "no-price": 17,
     "not-beauty": 9,
     "damaged": 2
    },
-   "noEan": 1012,
-   "ms": 12587,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 1010,
+   "ms": 10719,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "usinnisfree": {
    "ok": true,
    "listings": 94,
-   "matched": 78,
+   "matched": 76,
    "refused": {
     "no-price": 3
    },
    "noEan": 36,
-   "ms": 323,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 385,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "aiyabeauty": {
    "ok": true,
@@ -1194,8 +1194,8 @@
     "not-beauty": 7
    },
    "noEan": 1147,
-   "ms": 6661,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 6178,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "aurynskin": {
    "ok": true,
@@ -1206,8 +1206,8 @@
     "bundle": 3
    },
    "noEan": 291,
-   "ms": 4294,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4311,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "baqueen": {
    "ok": true,
@@ -1217,8 +1217,8 @@
     "not-beauty": 6
    },
    "noEan": 114,
-   "ms": 2484,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2256,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "beautyaffairs": {
    "ok": true,
@@ -1232,8 +1232,8 @@
     "damaged": 7
    },
    "noEan": 2549,
-   "ms": 10378,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 10861,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "beautyandseoul": {
    "ok": true,
@@ -1243,13 +1243,13 @@
     "bundle": 2
    },
    "noEan": 7,
-   "ms": 1584,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 1666,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "beautydiary": {
    "ok": true,
-   "listings": 2540,
-   "matched": 3231,
+   "listings": 2543,
+   "matched": 3235,
    "refused": {
     "no-price": 17,
     "tester": 6,
@@ -1259,9 +1259,9 @@
     "mystery": 2,
     "not-beauty": 4
    },
-   "noEan": 232,
-   "ms": 17190,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 233,
+   "ms": 17486,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "bellubeauty": {
    "ok": true,
@@ -1274,45 +1274,45 @@
     "bundle": 3
    },
    "noEan": 6,
-   "ms": 5885,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 6072,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "pasteurpharmacy": {
    "ok": true,
-   "listings": 20000,
-   "matched": 9352,
+   "listings": 19999,
+   "matched": 9339,
    "refused": {
+    "no-price": 29,
     "bundle": 2146,
     "tester": 29,
     "damaged": 19,
-    "no-price": 28,
     "not-beauty": 83,
     "short-dated": 3,
     "mystery": 16,
     "pre-owned": 1
    },
-   "noEan": 17977,
-   "ms": 132809,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 17963,
+   "ms": 131864,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "cloud10beauty": {
    "ok": true,
    "listings": 4220,
    "matched": 1333,
    "refused": {
-    "no-price": 278,
-    "bundle": 31,
+    "no-price": 279,
+    "bundle": 30,
     "damaged": 28,
     "not-beauty": 16
    },
    "noEan": 4559,
-   "ms": 46975,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 45782,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "cosmehut": {
    "ok": true,
-   "listings": 596,
-   "matched": 578,
+   "listings": 594,
+   "matched": 576,
    "refused": {
     "bundle": 6,
     "pre-owned": 1,
@@ -1321,13 +1321,13 @@
     "not-beauty": 20
    },
    "noEan": 478,
-   "ms": 3804,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3786,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "belvera": {
    "ok": true,
    "listings": 20000,
-   "matched": 1820,
+   "matched": 1821,
    "refused": {
     "not-beauty": 168,
     "damaged": 125,
@@ -1335,22 +1335,22 @@
     "tester": 38,
     "mystery": 5
    },
-   "noEan": 17392,
-   "ms": 108920,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 17391,
+   "ms": 111704,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "elikoglow": {
    "ok": true,
-   "listings": 1505,
-   "matched": 1493,
+   "listings": 1510,
+   "matched": 1498,
    "refused": {
     "no-price": 49,
     "bundle": 3,
     "not-beauty": 7
    },
    "noEan": 120,
-   "ms": 14477,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 14350,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "eyurs": {
    "ok": true,
@@ -1361,8 +1361,8 @@
     "bundle": 5
    },
    "noEan": 9,
-   "ms": 2300,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2124,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "glassskinrituals": {
    "ok": true,
@@ -1372,8 +1372,8 @@
     "bundle": 3
    },
    "noEan": 8,
-   "ms": 307,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 612,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "happyandpretty": {
    "ok": true,
@@ -1384,8 +1384,8 @@
     "damaged": 1
    },
    "noEan": 3,
-   "ms": 5334,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 5657,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "haruharuusa": {
    "ok": true,
@@ -1393,20 +1393,20 @@
    "matched": 41,
    "refused": {},
    "noEan": 16,
-   "ms": 375,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 324,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "inishpharmacy": {
    "ok": true,
    "listings": 499,
-   "matched": 81,
+   "matched": 82,
    "refused": {
     "bundle": 27,
     "damaged": 1
    },
-   "noEan": 455,
-   "ms": 3446,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 454,
+   "ms": 2510,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "irelkglow": {
    "ok": true,
@@ -1418,13 +1418,13 @@
     "damaged": 4
    },
    "noEan": 20,
-   "ms": 1580,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 1539,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "jejuskin": {
    "ok": true,
-   "listings": 498,
-   "matched": 527,
+   "listings": 507,
+   "matched": 536,
    "refused": {
     "damaged": 21,
     "no-price": 1,
@@ -1432,8 +1432,8 @@
     "not-beauty": 1
    },
    "noEan": 32,
-   "ms": 1680,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 13952,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "k-beauty4you": {
    "ok": true,
@@ -1443,8 +1443,8 @@
     "bundle": 1
    },
    "noEan": 53,
-   "ms": 428,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 644,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeauty-cosmetics": {
    "ok": true,
@@ -1455,8 +1455,8 @@
     "damaged": 1
    },
    "noEan": 263,
-   "ms": 1678,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2088,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeauty": {
    "ok": true,
@@ -1469,8 +1469,8 @@
     "not-beauty": 4
    },
    "noEan": 104,
-   "ms": 6164,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 6405,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeauty-us": {
    "ok": true,
@@ -1480,8 +1480,8 @@
     "bundle": 2
    },
    "noEan": 175,
-   "ms": 842,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 961,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "cosmeticsonline": {
    "ok": true,
@@ -1495,8 +1495,8 @@
     "damaged": 59
    },
    "noEan": 16163,
-   "ms": 96356,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 99052,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeautystore": {
    "ok": true,
@@ -1508,8 +1508,8 @@
     "bundle": 9
    },
    "noEan": 9,
-   "ms": 5671,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 5213,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeautyworld": {
    "ok": true,
@@ -1521,12 +1521,12 @@
     "not-beauty": 7
    },
    "noEan": 61,
-   "ms": 5936,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4805,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kiyobeauty": {
    "ok": true,
-   "listings": 10019,
+   "listings": 10025,
    "matched": 1079,
    "refused": {
     "bundle": 814,
@@ -1535,9 +1535,9 @@
     "tester": 47,
     "not-beauty": 72
    },
-   "noEan": 18444,
-   "ms": 56038,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 18452,
+   "ms": 56137,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kosmobox": {
    "ok": true,
@@ -1549,34 +1549,8 @@
     "not-beauty": 9
    },
    "noEan": 12,
-   "ms": 3226,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "kbeautyoutletusa": {
-   "ok": true,
-   "listings": 1113,
-   "matched": 681,
-   "refused": {
-    "not-beauty": 4,
-    "no-price": 1,
-    "damaged": 6,
-    "bundle": 9
-   },
-   "noEan": 412,
-   "ms": 124320,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "misshaus": {
-   "ok": true,
-   "listings": 128,
-   "matched": 154,
-   "refused": {
-    "no-price": 2,
-    "bundle": 15
-   },
-   "noEan": 33,
-   "ms": 347,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3363,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "lacosmetique": {
    "ok": true,
@@ -1590,8 +1564,19 @@
     "tester": 1
    },
    "noEan": 51,
-   "ms": 18438,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 18228,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "misshaus": {
+   "ok": true,
+   "listings": 128,
+   "matched": 154,
+   "refused": {
+    "bundle": 15
+   },
+   "noEan": 35,
+   "ms": 2527,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "momokocosmetic": {
    "ok": true,
@@ -1604,38 +1589,39 @@
     "not-beauty": 1
    },
    "noEan": 1153,
-   "ms": 6207,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 7708,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "moona": {
    "ok": true,
-   "listings": 822,
-   "matched": 1091,
+   "listings": 832,
+   "matched": 1105,
    "refused": {
     "bundle": 3,
     "damaged": 5,
     "not-beauty": 15
    },
-   "noEan": 2296,
-   "ms": 12586,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 2436,
+   "ms": 6380,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
-  "reiwatakiya": {
+  "kbeautyoutletusa": {
    "ok": true,
-   "listings": 714,
-   "matched": 686,
+   "listings": 1113,
+   "matched": 681,
    "refused": {
-    "damaged": 5,
-    "bundle": 6,
-    "not-beauty": 1
+    "not-beauty": 4,
+    "no-price": 1,
+    "damaged": 6,
+    "bundle": 9
    },
-   "noEan": 17,
-   "ms": 3939,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 412,
+   "ms": 127535,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "myqt": {
    "ok": true,
-   "listings": 2409,
+   "listings": 2410,
    "matched": 298,
    "refused": {
     "bundle": 20,
@@ -1643,22 +1629,35 @@
     "damaged": 3,
     "mystery": 1
    },
-   "noEan": 3050,
-   "ms": 12146,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 3051,
+   "ms": 12861,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "reiwatakiya": {
+   "ok": true,
+   "listings": 710,
+   "matched": 683,
+   "refused": {
+    "damaged": 5,
+    "not-beauty": 1,
+    "bundle": 5
+   },
+   "noEan": 17,
+   "ms": 3474,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "rossi": {
    "ok": true,
-   "listings": 1485,
-   "matched": 2037,
+   "listings": 1489,
+   "matched": 2042,
    "refused": {
     "bundle": 15,
     "damaged": 8,
     "not-beauty": 13
    },
    "noEan": 64,
-   "ms": 27867,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 30255,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "saranghae": {
    "ok": true,
@@ -1669,12 +1668,12 @@
     "not-beauty": 5
    },
    "noEan": 37,
-   "ms": 4747,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 4943,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "ry": {
    "ok": true,
-   "listings": 7783,
+   "listings": 7784,
    "matched": 1156,
    "refused": {
     "damaged": 26,
@@ -1683,9 +1682,34 @@
     "not-beauty": 15,
     "tester": 1
    },
-   "noEan": 7905,
-   "ms": 42631,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 7908,
+   "ms": 42459,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "shoppalacebeauty": {
+   "ok": true,
+   "listings": 2459,
+   "matched": 1037,
+   "refused": {
+    "bundle": 35,
+    "damaged": 16,
+    "mystery": 3,
+    "not-beauty": 23
+   },
+   "noEan": 3133,
+   "ms": 12915,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "thekbeautyedit": {
+   "ok": true,
+   "listings": 446,
+   "matched": 434,
+   "refused": {
+    "bundle": 14
+   },
+   "noEan": 5,
+   "ms": 2127,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "skindays": {
    "ok": true,
@@ -1699,33 +1723,8 @@
     "damaged": 1
    },
    "noEan": 1000,
-   "ms": 5809,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "shoppalacebeauty": {
-   "ok": true,
-   "listings": 2551,
-   "matched": 1080,
-   "refused": {
-    "bundle": 38,
-    "damaged": 16,
-    "mystery": 3,
-    "not-beauty": 23
-   },
-   "noEan": 3234,
-   "ms": 18401,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "thekbeautyedit": {
-   "ok": true,
-   "listings": 446,
-   "matched": 434,
-   "refused": {
-    "bundle": 14
-   },
-   "noEan": 5,
-   "ms": 6319,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 6045,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "toktokbeauty": {
    "ok": true,
@@ -1738,20 +1737,20 @@
     "not-beauty": 16
    },
    "noEan": 1897,
-   "ms": 10494,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 11038,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "laneige": {
    "ok": true,
    "listings": 95,
-   "matched": 99,
+   "matched": 98,
    "refused": {
     "bundle": 12,
     "no-price": 4
    },
-   "noEan": 41,
-   "ms": 267,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 44,
+   "ms": 303,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "sulwhasoo": {
    "ok": true,
@@ -1762,8 +1761,8 @@
     "bundle": 1
    },
    "noEan": 1,
-   "ms": 267,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 301,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "velvetvanity": {
    "ok": true,
@@ -1777,17 +1776,17 @@
     "not-beauty": 6
    },
    "noEan": 17,
-   "ms": 3493,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3328,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "yok-beauty": {
    "ok": true,
-   "listings": 138,
+   "listings": 140,
    "matched": 87,
    "refused": {},
-   "noEan": 136,
-   "ms": 2833,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 143,
+   "ms": 2927,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "yukiobeauty": {
    "ok": true,
@@ -1799,8 +1798,8 @@
     "bundle": 1
    },
    "noEan": 148,
-   "ms": 1659,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 1851,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "mikaelabeauty": {
    "ok": true,
@@ -1812,8 +1811,8 @@
     "mystery": 2
    },
    "noEan": 192,
-   "ms": 11606,
-   "lastOkAt": "2026-12-08T18:50:24.265Z",
+   "ms": 12746,
+   "lastOkAt": "2026-12-09T21:32:29.478Z",
    "mirrorOf": "koreanskincare-ca"
   },
   "vglebeauty": {
@@ -1825,8 +1824,8 @@
     "bundle": 26
    },
    "noEan": 185,
-   "ms": 10633,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 11184,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "esmea": {
    "ok": true,
@@ -1839,23 +1838,23 @@
     "not-beauty": 4
    },
    "noEan": 185,
-   "ms": 1937,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 2093,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "umall": {
    "ok": true,
    "listings": 20000,
-   "matched": 1981,
+   "matched": 1926,
    "refused": {
-    "bundle": 752,
+    "tester": 30,
+    "not-beauty": 26,
+    "bundle": 747,
     "damaged": 6,
-    "tester": 24,
-    "mystery": 41,
-    "not-beauty": 22
+    "mystery": 41
    },
-   "noEan": 17514,
-   "ms": 101451,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 17564,
+   "ms": 108400,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "7hada": {
    "ok": true,
@@ -1868,20 +1867,21 @@
     "not-beauty": 6
    },
    "noEan": 271,
-   "ms": 3739,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3485,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "pboo": {
    "ok": true,
-   "listings": 603,
+   "listings": 604,
    "matched": 229,
    "refused": {
+    "not-beauty": 9,
     "bundle": 4,
     "damaged": 1
    },
    "noEan": 369,
-   "ms": 86903,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 3695,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "aubeautybazaar": {
    "ok": true,
@@ -1893,9 +1893,9 @@
     "bundle": 25,
     "damaged": 7
    },
-   "noEan": 350,
-   "ms": 673901,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 352,
+   "ms": 12328,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "sulskin": {
    "ok": true,
@@ -1910,95 +1910,34 @@
     "not-beauty": 6
    },
    "noEan": 198,
-   "ms": 17392,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 7607,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "bloomandshine": {
    "ok": true,
    "listings": 1222,
-   "matched": 934,
+   "matched": 935,
    "refused": {
     "no-price": 14,
     "mystery": 6,
     "bundle": 6
    },
-   "noEan": 282,
-   "ms": 278417,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "ladybonita": {
-   "ok": true,
-   "listings": 2057,
-   "matched": 57,
-   "refused": {
-    "damaged": 1,
-    "not-beauty": 20,
-    "bundle": 8
-   },
-   "noEan": 2026,
-   "ms": 1123286,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 281,
+   "ms": 23654,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "joobeauty": {
    "ok": true,
-   "listings": 1257,
-   "matched": 1364,
+   "listings": 1231,
+   "matched": 1382,
    "refused": {
     "bundle": 10,
     "damaged": 11,
     "mystery": 1
    },
-   "noEan": 109,
-   "ms": 7949,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "mykare": {
-   "ok": true,
-   "listings": 415,
-   "matched": 471,
-   "refused": {
-    "no-price": 5,
-    "bundle": 1,
-    "damaged": 1
-   },
-   "noEan": 13,
-   "ms": 2266,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "keeobeauty": {
-   "ok": true,
-   "listings": 138,
-   "matched": 99,
-   "refused": {
-    "bundle": 1
-   },
-   "noEan": 39,
-   "ms": 767,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "minkibeauty": {
-   "ok": true,
-   "listings": 178,
-   "matched": 145,
-   "refused": {
-    "bundle": 8,
-    "no-price": 1
-   },
-   "noEan": 24,
-   "ms": 939,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
-  },
-  "skincation": {
-   "ok": true,
-   "listings": 244,
-   "matched": 193,
-   "refused": {
-    "damaged": 2,
-    "bundle": 1
-   },
-   "noEan": 48,
-   "ms": 617,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 62,
+   "ms": 72210,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "planetskin": {
    "ok": true,
@@ -2010,8 +1949,56 @@
     "not-beauty": 3
    },
    "noEan": 20,
-   "ms": 12511,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 21373,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "mykare": {
+   "ok": true,
+   "listings": 415,
+   "matched": 476,
+   "refused": {
+    "no-price": 5,
+    "bundle": 1,
+    "damaged": 1
+   },
+   "noEan": 8,
+   "ms": 11057,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "keeobeauty": {
+   "ok": true,
+   "listings": 138,
+   "matched": 99,
+   "refused": {
+    "bundle": 1
+   },
+   "noEan": 39,
+   "ms": 44359,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "minkibeauty": {
+   "ok": true,
+   "listings": 178,
+   "matched": 145,
+   "refused": {
+    "bundle": 8,
+    "no-price": 1
+   },
+   "noEan": 24,
+   "ms": 27986,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "skincation": {
+   "ok": true,
+   "listings": 244,
+   "matched": 214,
+   "refused": {
+    "damaged": 2,
+    "bundle": 1
+   },
+   "noEan": 27,
+   "ms": 53702,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "kbeautystudio": {
    "ok": true,
@@ -2023,8 +2010,8 @@
     "not-beauty": 4
    },
    "noEan": 17,
-   "ms": 894,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 19776,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "ciamane": {
    "ok": true,
@@ -2032,50 +2019,63 @@
    "matched": 278,
    "refused": {},
    "noEan": 32,
-   "ms": 2037,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "ms": 34081,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "moidauk": {
    "ok": true,
    "listings": 566,
-   "matched": 657,
+   "matched": 661,
    "refused": {
     "bundle": 4,
     "damaged": 5
    },
-   "noEan": 8,
-   "ms": 3735,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 4,
+   "ms": 12417,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
+  },
+  "ladybonita": {
+   "ok": true,
+   "listings": 2057,
+   "matched": 57,
+   "refused": {
+    "damaged": 1,
+    "not-beauty": 20,
+    "bundle": 8
+   },
+   "noEan": 2026,
+   "ms": 526889,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "refreshskincare": {
    "ok": true,
    "listings": 507,
-   "matched": 394,
+   "matched": 419,
    "refused": {
     "bundle": 4,
     "not-beauty": 3
    },
-   "noEan": 122,
-   "ms": 3787,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 97,
+   "ms": 123167,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "atelierdeglow": {
    "ok": true,
    "listings": 594,
-   "matched": 629,
+   "matched": 631,
    "refused": {
     "not-beauty": 8,
     "bundle": 7,
     "damaged": 4
    },
-   "noEan": 17,
-   "ms": 3490,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 15,
+   "ms": 8047,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "likeskincare": {
    "ok": true,
    "listings": 422,
-   "matched": 193,
+   "matched": 194,
    "refused": {
     "no-price": 1,
     "damaged": 3,
@@ -2083,29 +2083,29 @@
     "not-beauty": 14,
     "mystery": 1
    },
-   "noEan": 316,
-   "ms": 2309,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 315,
+   "ms": 263341,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "bargainchemist": {
    "ok": true,
-   "listings": 16218,
-   "matched": 1844,
+   "listings": 16208,
+   "matched": 2017,
    "refused": {
-    "bundle": 107,
+    "bundle": 106,
     "not-beauty": 132,
     "mystery": 1,
     "damaged": 19,
     "tester": 13
    },
-   "noEan": 14202,
-   "ms": 89845,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 14020,
+   "ms": 292594,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   },
   "lifepharmacy": {
    "ok": true,
    "listings": 20000,
-   "matched": 3892,
+   "matched": 4619,
    "refused": {
     "no-price": 725,
     "bundle": 113,
@@ -2114,25 +2114,25 @@
     "tester": 16,
     "mystery": 3
    },
-   "noEan": 15216,
-   "ms": 104937,
-   "lastOkAt": "2026-12-08T18:50:24.265Z"
+   "noEan": 14489,
+   "ms": 926594,
+   "lastOkAt": "2026-12-09T21:32:29.478Z"
   }
  },
  "ebay": {
-  "at": "2026-12-08T19:19:08.616Z",
-  "day": "2026-12-08",
+  "at": "2026-12-09T21:50:24.402Z",
+  "day": "2026-12-09",
   "calls": 2500,
   "budget": 2500,
-  "listings": 1255,
-  "qday": "2026-12-08",
+  "listings": 1257,
+  "qday": "2026-12-09",
   "qcalls": 2500,
   "qregions": {
-   "US": 898,
-   "AU": 600,
+   "US": 895,
+   "EU": 201,
    "UK": 480,
-   "EU": 202,
-   "CA": 320
+   "CA": 320,
+   "AU": 604
   }
  }
 }
