@@ -38,9 +38,17 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # Hub pages that vanish when the catalogue moves keep a redirect (lib/retired-hubs.ts). Never fatal: prices come first.
+      - name: Hub pages as released (only the first time)
+        continue-on-error: true
+        run: npx tsx scripts/hub-pages.ts before
       - name: Stores
         if: github.event_name != 'workflow_dispatch' || inputs.stores
         run: npx tsx scripts/import.ts
+      - name: Hub pages that left keep a redirect
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npx tsx scripts/hub-pages.ts after
       - name: Partner feeds (Stylevana through Awin; a no-op until its secret exists)
         if: github.event_name != 'workflow_dispatch' || inputs.stores
         env:

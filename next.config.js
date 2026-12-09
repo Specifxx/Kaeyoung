@@ -2,6 +2,8 @@
 // Cost notes (DECISIONS.md "A fully static site"): every page is prerendered at
 // the day's one [deploy] build from the committed data/, so a visit is a CDN
 // file, never a function. The only function is eBay's account-deletion hook.
+const { readCulledRedirects, readHubRedirects } = require("./retired-hub-redirects");
+
 module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -29,7 +31,14 @@ module.exports = {
       sunscreen: "sunscreen", sunscreens: "sunscreen", moisturiser: "moisturisers", moisturisers: "moisturisers",
       moisturizer: "moisturisers", moisturizers: "moisturisers",
     };
-    return Object.entries(to).map(([slug, cat]) => ({ source: `/brands/${slug}`, destination: `/${cat}`, permanent: true }));
+    return [
+      ...Object.entries(to).map(([slug, cat]) => ({ source: `/brands/${slug}`, destination: `/${cat}`, permanent: true })),
+      // Brand, ingredient, skin-concern and category /page/<n> URLs that were pages once and are not now
+      // (retired-hub-redirects.js, data/public/retired-hubs.json): a real 308 to their index at the edge, a handful of rules.
+      ...readHubRedirects({ brands: Object.keys(to) }),
+      // Culled products (data/public/culled.json) to their category, at the edge with a real Location (retired-hub-redirects.js).
+      ...readCulledRedirects(),
+    ];
   },
   // The shared account and alert service, on THIS site's own address (owner, 2026-11-19: sign-in never sends a visitor to another
   // site). Vercel proxies these three paths to the service; the browser's address bar never leaves this site. Only these paths.

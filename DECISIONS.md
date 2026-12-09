@@ -2217,3 +2217,26 @@ Found in the review of ScentCompare's demand cull (its DECISIONS.md, same day), 
 called `notFound()` for any slug the release does not know, and the layout decides the status before the page's own
 `permanentRedirect(culledTarget(...))` can run. So every culled product URL (9,571 in culled.json today) answered 404 instead of
 redirecting to its category. The layout now redirects a culled slug itself, then 404s the rest (`tests/cost-rules.test.ts`).
+
+## 2026-12-09: culled products and vanished hub pages redirect at the edge
+
+Follow-up to the layout fix above (#212), ported from ScentCompare's cull review. Two more holes, both checked on a local
+production build (`next build` + `next start` on today's data):
+
+- **A repeat visit to a culled product lost its Location.** The layout's `permanentRedirect` works on the first request, but the
+  on-demand render is cached and every later request answered `308` with no `Location` header (Next 14.2), which a crawler cannot
+  follow. Culled products are now `next.config.js` redirects built from `culled.json` at the release build
+  (`retired-hub-redirects.js` `culledRedirects`: 9,571 slugs in 166 rules of at most 3,000 characters, grouped by category). A
+  culled URL is answered at the edge with its Location every time and never runs a function. The layout stays as the fallback.
+- **120 brand pages and 125 category `/page/<n>` URLs had already become 404s.** Brand pages need `BRAND_PAGE_MIN` listed products
+  and a category has as many pages as its products fill (`dynamicParams = false`), so the 7 Nov cull and daily churn removed them
+  (measured by running today's loaders on 20 daily releases, 31 Oct to 8 Dec; e.g. /makeup had 66 pages, now 24).
+  `scripts/hub-pages.ts` keeps `data/public/retired-hubs.json` (`before` and `after` the import in `import.yml`, never fatal), seeded
+  once from that history (`src/content/hub-pages-seed.json`), and `next.config.js` 308s each retired one to its index. A hub that
+  comes back is a page again. Ingredient and skin-concern hubs are covered too (none has vanished yet).
+- Ops monitor check "Old URLs redirect" asks four culled products, one retired brand and one retired category page without
+  following redirects: a 404 or a redirect without a Location fails the run.
+
+The demand filter itself (`lib/focus.ts`: Search Console demand, or 3+ stores selling in one region, or 2+ in two) is unchanged. It
+does not count our own visitors' clicks or the hype lists the way ScentCompare's does; in the 28 days to 8 Dec only 3 culled
+products had any buy click (7 clicks), so there is no evidence yet that it hides products people want.

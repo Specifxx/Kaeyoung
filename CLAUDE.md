@@ -57,6 +57,11 @@ Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*
   prices under 40% or over 250% of the median are dropped. Mirrors (one stock, two domains) count once.
 - The brand is the Shopify vendor, folded by `src/lib/brand.ts` (a vendor that is the store's own name falls back
   to a known brand in the title).
+- **Old URLs redirect, never 404 (2026-12-09):** a culled product (`lib/focus.ts`, sticky `data/public/culled.json`) goes to its
+  category through `next.config.js` (`retired-hub-redirects.js`, at the edge with a real Location), with
+  `product/[slug]/layout.tsx` as the fallback (the layout sets the status, not the page); a brand, ingredient, skin-concern or
+  category `/page/<n>` that is no longer a page goes to its index (`data/public/retired-hubs.json`, `scripts/hub-pages.ts`).
+  Never redirect by throwing from a prerendered page: its Location header is lost. `tests/focus.test.ts`, ops check "Old URLs redirect".
 - Real stores only, never marketplaces (counterfeits). Stores live in `src/content/stores.ts`; read two at a time;
   a 403, 429 or captcha stops that store (never worked around). Prices are never converted between currencies; a
   store whose own currency is not its region's is skipped. Slugs are kept forever (`data/state/slugs.json`).
