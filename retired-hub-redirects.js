@@ -59,6 +59,13 @@ function hubRedirects(file, skip = {}) {
  * and never runs a function: on a production build the layout's redirect answered a repeat visit with a 308 and NO Location
  * (Next 14.2 caches the on-demand redirect without its header; checked 2026-12-09). The layout stays as the fallback.
  */
+/**
+ * The most culled-product rules next.config.js may carry (review, 2026-12-09). Vercel refuses a deployment with more than
+ * 2,048 redirects, and a refused deployment means stale prices, so the map must never grow the build into that: today it is
+ * 166 rules. Past the cap the rules stop (categories in order) and the remaining culled URLs keep the layout's redirect.
+ */
+const MAX_CULLED_RULES = 600;
+
 function culledRedirects(culled) {
   const by = new Map();
   for (const [slug, cat] of Object.entries(culled || {})) {
@@ -66,7 +73,7 @@ function culledRedirects(culled) {
     if (!by.has(to)) by.set(to, []);
     by.get(to).push(slug);
   }
-  return [...by.keys()].sort().flatMap((to) => chunked("/product", by.get(to).sort(), to));
+  return [...by.keys()].sort().flatMap((to) => chunked("/product", by.get(to).sort(), to)).slice(0, MAX_CULLED_RULES);
 }
 
 function readJson(file) {
@@ -80,4 +87,4 @@ function readJson(file) {
 const readHubRedirects = (skip) => hubRedirects(readJson("retired-hubs.json"), skip);
 const readCulledRedirects = () => culledRedirects(readJson("culled.json"));
 
-module.exports = { hubRedirects, culledRedirects, readHubRedirects, readCulledRedirects, MAX_SOURCE };
+module.exports = { hubRedirects, culledRedirects, readHubRedirects, readCulledRedirects, MAX_SOURCE, MAX_CULLED_RULES };

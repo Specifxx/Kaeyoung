@@ -77,6 +77,12 @@ test("hub pages that vanish keep a redirect: retired = ever published and not li
     { source: "/product/:slug(a|b)", destination: "/serums", permanent: true },
   ]);
   assert.deepEqual(culledRedirects(null), []);
+  // Never past the cap, whatever the map grows to (Vercel refuses a deployment over 2,048 redirects), and today's real map fits.
+  const { MAX_CULLED_RULES, MAX_SOURCE: maxSource } = createRequire(import.meta.url)("../retired-hub-redirects.js");
+  assert.ok(MAX_CULLED_RULES <= 600);
+  const huge = Object.fromEntries(Array.from({ length: 60000 }, (_, i) => [`a-very-long-culled-product-slug-that-goes-on-and-on-number-${i}`, "serums"]));
+  assert.equal(culledRedirects(huge).length, MAX_CULLED_RULES);
+  assert.ok(culledRedirects(huge).every((r: { source: string }) => r.source.length < maxSource + 40 && r.source.length < 4096));
   assert.match(fs.readFileSync("next.config.js", "utf8"), /\.\.\.readCulledRedirects\(\),/);
   assert.match(fs.readFileSync("next.config.js", "utf8"), /\.\.\.readHubRedirects\(\{ brands: Object\.keys\(to\) \}\)/);
   const wf = fs.readFileSync(".github/workflows/import.yml", "utf8");
