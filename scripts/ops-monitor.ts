@@ -151,6 +151,39 @@ export function judgeAmazon(statuses: Partial<Record<RegionCode, AsinStatus | nu
   return { status: "ok", detail: parts.join("; ") };
 }
 
+/**
+ * Old URLs must redirect, never 404 (URL freeze). On 2026-12-09 every culled product URL was found answering 404 (the route's
+ * layout decided the status before the page's redirect ran), unnoticed since the cull of 7 Nov. `seen`: [path, HTTP status,
+ * Location header] of a few culled products and retired hub pages, asked without following redirects. A 200 is a page the next
+ * release has not removed yet. A 404, or a redirect with no Location (a cached redirect that lost its header), fails.
+ */
+export function judgeOldUrls(seen: [string, number, string | null][]): Omit<Result, "name"> {
+  if (!seen.length) return { status: "ok", detail: "nothing culled or retired yet" };
+  const bad = seen.filter(([, status, to]) => status !== 200 && !([301, 308].includes(status) && to));
+  if (bad.length) return { status: "fail", detail: bad.map(([p, s, to]) => `${p}: HTTP ${s}${[301, 308].includes(s) && !to ? " with no Location" : ""}`).join("; ") };
+  return { status: "ok", detail: `${seen.filter(([, s]) => s !== 200).length} of ${seen.length} old URLs redirect, none is a 404` };
+}
+
+/** A few old URLs to ask: culled products spread across culled.json, one retired brand page and one retired category page. */
+function oldUrlSample(): string[] {
+  const json = <T,>(f: string, fallback: T): T => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")) as T;
+    } catch {
+      return fallback;
+    }
+  };
+  const culled = Object.keys(json<Record<string, string>>("culled.json", {}));
+  const hubs = json<{ live?: { catPages?: Record<string, number> }; retired?: { brands?: string[]; catPages?: Record<string, number> } }>("retired-hubs.json", {});
+  const pick = (list: string[], n: number) => Array.from({ length: Math.min(n, list.length) }, (_, i) => list[Math.floor(((i + 0.5) * list.length) / n) % list.length]);
+  const catPage = Object.entries(hubs.retired?.catPages ?? {}).find(([c, n]) => n > (hubs.live?.catPages?.[c] ?? 1));
+  return [
+    ...pick(culled, 4).map((s) => `/product/${s}`),
+    ...pick(hubs.retired?.brands ?? [], 1).map((s) => `/brands/${s}`),
+    ...(catPage ? [`/${catPage[0]}/page/${catPage[1]}`] : []),
+  ];
+}
+
 async function main() {
   if (!fs.existsSync(path.join(DATA, "meta.json"))) {
     // Before the first import there is nothing to judge; a setup step, not an incident.
@@ -171,6 +204,15 @@ async function main() {
       if (!r.ok) return { status: "fail", detail: `HTTP ${r.status}` };
       const n = ((await r.json()) as unknown[]).length;
       return n >= meta.products * 0.5 ? { status: "ok", detail: `${n} products live` } : { status: "warn", detail: `live site has ${n} products, data has ${meta.products}: is the daily release deploying?` };
+    }),
+    check("Old URLs redirect", async () => {
+      if (!site) return { status: "warn", detail: "SITE_URL not set" };
+      const seen: [string, number, string | null][] = [];
+      for (const p of oldUrlSample()) {
+        const r = await fetch(`${site}${p}`, { redirect: "manual", signal: AbortSignal.timeout(20000), headers: { "User-Agent": "KaeYoung ops monitor" } });
+        seen.push([p, r.status, r.headers.get("location")]);
+      }
+      return judgeOldUrls(seen);
     }),
     check("Daily price import", () => judgeFreshness(meta.updatedAt)),
     check("Store imports", () => judgeStores(meta, STORES.length)),

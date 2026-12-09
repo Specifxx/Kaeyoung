@@ -34,7 +34,8 @@ test("a category-named brand page redirects to its category, never a 404 (2026-1
   const list: { source: string; destination: string; permanent: boolean }[] = await cfg.redirects();
   const face = list.find((r) => r.source === "/brands/face-mask");
   assert.equal(face?.destination, "/masks");
-  for (const r of list) {
+  // The category-word rules only; the retired hub and culled product rules (retired-hub-redirects.js) are tests/focus.test.ts's.
+  for (const r of list.filter((x) => /^\/brands\/[a-z-]+$/.test(x.source))) {
     assert.equal(r.permanent, true);
     const to = r.destination.slice(1);
     assert.ok(to === "" || cats.has(to as never), r.destination);
