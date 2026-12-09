@@ -2210,3 +2210,10 @@ search" line of links under the prices. `priceRows()` and `lib/row-order.ts` (sh
 keeps its href, rel, `Paid link` label and `buy_click` event (`table_overseas`, `quickview_overseas`), so the before and after
 click share is readable. No A/B test: the rows are too few clicks to measure one. Read `source` and `placement` again on 22 Dec.
 This overrides the 2026-12-05 "every paid row at the top" rule for KaeYoung and ScentCompare only. Same change in ScentCompare.
+
+## 2026-12-09: a culled product URL redirects (it was a 404)
+
+Found in the review of ScentCompare's demand cull (its DECISIONS.md, same day), on a local production build: `product/[slug]/layout.tsx`
+called `notFound()` for any slug the release does not know, and the layout decides the status before the page's own
+`permanentRedirect(culledTarget(...))` can run. So every culled product URL (9,571 in culled.json today) answered 404 instead of
+redirecting to its category. The layout now redirects a culled slug itself, then 404s the rest (`tests/cost-rules.test.ts`).
