@@ -49,3 +49,15 @@ test("the key is read only by the InRewards script and the ops monitor, never by
   assert.ok(src("scripts/inrewards-links.ts").includes("INREWARDS_API_KEY"));
   for (const p of ["src/lib/inrewards.ts", "src/lib/affiliate.ts", "src/components/PriceTable.tsx"]) assert.ok(!src(p).includes("INREWARDS_API_KEY"), p);
 });
+
+test("an InRewards short link is never a bare href in the HTML: crawlers read the retailer URL, a person's press gets the tracker", () => {
+  // InRewards, 10 Dec 2026: ~46,000 clicks in two weeks and no orders, while our own count was a few hundred buy clicks.
+  // Static pages carried thousands of inrwd.me hrefs that crawlers followed.
+  const table = fs.readFileSync("src/components/PriceTable.tsx", "utf8");
+  assert.match(table, /isShortLink\(href\) \? \{ plainHref: inrewardsUrl\(p, q\) \}/);
+  const rows = fs.readFileSync("src/components/PriceRows.tsx", "utf8");
+  assert.match(rows, /plainHref=\{r\.plainHref\}/);
+  const out = fs.readFileSync("src/components/OutLink.tsx", "utf8");
+  assert.match(out, /href=\{plainHref \?\? href\}/);
+  for (const h of ["onPointerDown", "onKeyDown", "onContextMenu", "onClick"]) assert.ok(out.includes(h), h);
+});

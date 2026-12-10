@@ -34,6 +34,8 @@ export interface RowData {
   checkedAt?: string | null;
   status: Offer["st"] | null;
   href: string;
+  /** Shown in the HTML instead of `href` when `href` is a tracking short link (OutLink plainHref). */
+  plainHref?: string;
   paid: boolean;
   highlight?: boolean;
   /** The cheapest row is a plain store that pays us nothing (owner, 2026-11-18): a small neutral "Best price" tag instead of the highlight. */
@@ -125,7 +127,7 @@ export function PriceRows({ pinned, overseas = [], overseasTo, stores }: RowsDat
           <p className="text-xs text-soft">Also search{overseasTo ? ` · big retailers that deliver to ${overseasTo}` : ""}</p>
           <p className="mt-1.5 flex flex-wrap gap-2">
             {overseas.map((r) => (
-              <OutLink key={r.event.source} href={r.href} paid={r.paid} event={r.event} title={r.sub ?? undefined} className="inline-flex min-h-[40px] items-center rounded-lg border border-line bg-card px-3 py-2 text-sm font-medium text-ink hover:border-soft">
+              <OutLink key={r.event.source} href={r.href} plainHref={r.plainHref} paid={r.paid} event={r.event} title={r.sub ?? undefined} className="inline-flex min-h-[40px] items-center rounded-lg border border-line bg-card px-3 py-2 text-sm font-medium text-ink hover:border-soft">
                 {r.name}
                 {r.paid && <span className="ml-1 font-normal text-soft">· Paid link</span>}
                 <span aria-hidden className="ml-1">→</span>

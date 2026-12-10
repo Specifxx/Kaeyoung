@@ -13,8 +13,13 @@ export function OutLink({
   paid = false,
   title,
   event,
+  plainHref,
 }: {
   href: string;
+  /** The untracked URL to show in the HTML when `href` is a tracking short link (InRewards, 2026-12-11): crawlers that follow
+   * every link in the static HTML read this, and a real visitor's press, middle-click or Enter swaps in `href` first, so only
+   * people reach the tracker. The visitor still lands on the same retailer page, through the paid link. */
+  plainHref?: string;
   children: ReactNode;
   className?: string;
   /** a link that can earn us a commission: rel sponsored */
@@ -24,12 +29,20 @@ export function OutLink({
 }) {
   return (
     <a
-      href={href}
+      href={plainHref ?? href}
       target="_blank"
       rel={paid ? "sponsored noopener" : "nofollow noopener"}
       className={className}
       title={title}
-      onClick={() => {
+      {...(plainHref
+        ? {
+            onPointerDown: (e: React.PointerEvent<HTMLAnchorElement>) => void (e.currentTarget.href = href),
+            onKeyDown: (e: React.KeyboardEvent<HTMLAnchorElement>) => void (e.currentTarget.href = href),
+            onContextMenu: (e: React.MouseEvent<HTMLAnchorElement>) => void (e.currentTarget.href = href),
+          }
+        : {})}
+      onClick={(e) => {
+        if (plainHref) e.currentTarget.href = href;
         try {
           track("buy_click", { dock_arm: dockArmNow(), ...event, cart_arm: cartArmNow() });
         } catch {}
