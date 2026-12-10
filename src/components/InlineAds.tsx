@@ -24,7 +24,7 @@ import type { RailTile, Rails } from "@/lib/side-rails";
 export const DOCK_MIN_WIDTH = 768;
 
 /** A row with fewer live tiles than this is not drawn (lib/side-rails.ts MIN_TILES; that file is server-only, so it is repeated). */
-const MIN_TILES = 2;
+export const MIN_TILES = 2;
 
 const loaded = new Map<string, Promise<Rails | null>>();
 function load(region: string): Promise<Rails | null> {
@@ -39,7 +39,7 @@ function load(region: string): Promise<Rails | null> {
   return p;
 }
 
-function useRails(enabled: boolean): Rails | null {
+export function useRails(enabled: boolean): Rails | null {
   const region = useRegion();
   const [rails, setRails] = useState<Rails | null>(null);
   useEffect(() => {
@@ -181,3 +181,4 @@ function DockItems() {
   if (items.length === 0) return null;
   return <AdDock label={`Ad: on ${rails.ebay.label}`} items={items} placement="dock_ebay" minWidth={DOCK_MIN_WIDTH} />;
 }
+
