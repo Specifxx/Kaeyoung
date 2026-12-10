@@ -4,7 +4,8 @@
 // store, which leads the list with the BEST PRICE tag. Paid rows are never counted as a store; a marketplace row is the best price
 // only when it beats the cheapest store's delivered total (and not by more than 25%).
 import { REGION_BY_CODE, type RegionCode } from "@/site";
-import { amazonItemUrl, amazonPricedUrl, buyLink, amazonSearchUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, partnerAwinId, partnerProductUrl, partnersFor, searchQuery, storePays, subId } from "@/lib/affiliate";
+import { amazonItemUrl, amazonPricedUrl, buyLink, amazonSearchUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, partnerAwinId, partnerProductUrl, inrewardsUrl, partnersFor, searchQuery, storePays, subId } from "@/lib/affiliate";
+import { isShortLink } from "@/lib/inrewards";
 import { bestTotalIn, deliveredTotalOf, getInrewards, getMeta, getPartnerPrices, getPromos, getShipping, storeName } from "@/lib/data";
 import { STORE_BY_ID } from "@/content/stores";
 import { awinProgrammeFor } from "@/lib/awin";
@@ -129,7 +130,7 @@ export function priceRows(f: Product, region: RegionCode, ebay?: EbayPick, place
       pinned.push({ name: p.name, sub: `${p.note}, this exact barcode`, price: money(fed.p, region), status: "in", href: productHref, paid: true, sponsored: true, checkedAt, offer, cart: { title: cartTitle, image: f.img, priceCents: fed.p, currency: r.currency }, event: { ...event, placement: `${placement}_pinned` } });
       continue;
     }
-    overseas.push({ name: p.name, sub: p.note, price: null, status: null, href, paid, offer, cart: { title: cartTitle, image: f.img, priceCents: 0, currency: r.currency }, event });
+    overseas.push({ name: p.name, sub: p.note, price: null, status: null, href, ...(isShortLink(href) ? { plainHref: inrewardsUrl(p, q) } : {}), paid, offer, cart: { title: cartTitle, image: f.img, priceCents: 0, currency: r.currency }, event });
   }
   // The cheapest row of the table carries the highlight, whichever row it is (owner, 2026-11-18, withdrawing "eBay and Amazon are never the
   // best price"): a priced eBay or Amazon row strictly under the cheapest in-stock store's delivered total, but never more than 25% under it
