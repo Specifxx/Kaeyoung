@@ -5,7 +5,7 @@
 // top of every page, under the header:
 //
 //   • eBay only, never Amazon (owner: no Amazon in strips; its tiles carry no price): the rails' eBay tiles (/rails/<region>, the same
-//     static file), Buy It Now listings with a photo and a delivered price, up to TOP_MAX, scrolling sideways. 116px tall, so the page's
+//     static file), Buy It Now listings with a photo and a delivered price first, then the rails' own eBay searches (photo, "See price"), up to TOP_MAX, scrolling sideways. 116px tall, so the page's
 //     own heading still starts in the first screen.
 //   • A small "Ad" label, every link rel sponsored, tagged `<site>-<region>-top-ebay-<ean>` and placement `top_ebay`, read on their own.
 //   • Not fixed, not floating, no pop-up, no prompt. Its height is reserved in the server HTML (an empty aria-hidden box, no content:
@@ -42,7 +42,7 @@ export function PhoneTopAd() {
     return () => window.clearTimeout(t);
   }, [phone]);
   if (!PHONE_TOP_ON || phone === false) return null;
-  const tiles = rails ? rails.ebay.tiles.filter((t) => t.price).slice(0, TOP_MAX) : [];
+  const tiles = rails ? rails.ebay.tiles.slice(0, TOP_MAX) : [];
   if ((rails && tiles.length < MIN_TILES) || (!rails && failed)) return null;
   const box = "mx-auto max-w-6xl px-4 pt-3 md:hidden";
   if (!rails) return <div className={box} aria-hidden="true"><div style={{ height: PHONE_TOP_H }} /></div>;
@@ -67,7 +67,11 @@ export function PhoneTopAd() {
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="line-clamp-2 text-[11px] font-medium leading-4 text-ink group-hover:text-accent-deep">{t.name}</span>
-                  <span className="mt-0.5 truncate text-sm font-semibold tabular-nums text-ink">{t.price}</span>
+                  {t.price ? (
+                    <span className="mt-0.5 truncate text-sm font-semibold tabular-nums text-ink">{t.price}</span>
+                  ) : (
+                    <span className="mt-0.5 truncate text-xs text-soft">See price ↗</span>
+                  )}
                 </span>
               </OutLink>
             </li>
