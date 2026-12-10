@@ -2240,3 +2240,12 @@ production build (`next build` + `next start` on today's data):
 The demand filter itself (`lib/focus.ts`: Search Console demand, or 3+ stores selling in one region, or 2+ in two) is unchanged. It
 does not count our own visitors' clicks or the hype lists the way ScentCompare's does; in the 28 days to 8 Dec only 3 culled
 products had any buy click (7 clicks), so there is no evidence yet that it hides products people want.
+
+## Phone ads at the top, in the first screen (2026-12-10)
+
+Owner: "Mobile phone ads for our websites must be near the top … not near the bottom … should appear without having to scroll."
+Phones had no ad block here since 2026-12-03 (the in-content block, dock and strips are off); the only ads were the eBay and Amazon
+rows of a price table, a scroll down. Below 768px ONE eBay-only line now sits at the top of every page, under the header, never
+Amazon (no Amazon in strips), small Ad label, rel sponsored, its own tag so it reads apart, never fixed, no prompt. It supersedes, on
+phones only, the 2026-11-13 rule that the one ad block sits below the main content. Placement only, no copy, URL or metadata change
+(Google's spam update runs to about 22 Dec). Switch: `PHONE_TOP_ON` / `DEAL_STRIP_PHONE_ON`. Read 22 Dec with the other sites' phone read.
