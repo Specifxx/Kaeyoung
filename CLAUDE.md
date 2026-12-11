@@ -8,7 +8,9 @@ built on FigureCompare's static engine, but carrying **no Compare branding** (ow
 ## A fully static site: data in GitHub, pages on Vercel's CDN
 
 - The daily import (`.github/workflows/import.yml`: `scripts/import.ts`, then `scripts/ebay-import.ts`) writes
-  `data/public/*.json` and commits it to `main` with `[deploy]` in the subject: the one production build a day.
+  `data/public/*.json` and commits it to `main` every day; **since 2026-12-11 (owner, traffic-first focus plan: this site is on
+  autopilot) only Monday's (UTC) data commit, or a manual run, carries `[deploy]`: one production build a week**
+  (`tests/weekly-release.test.ts`).
 - Every page is prerendered at that build (`generateStaticParams` + `dynamicParams = false`): a visit is a static
   file, never a function. Product pages and `/q/<slug>` are the one exception (2026-11-06): the build writes the top
   500 (`prebuiltProducts`), the rest render once on first visit and are kept until the next release, never on a timer. No database, no middleware, no ISR timer, no page reads cookies, headers or `searchParams`,
@@ -38,7 +40,7 @@ Never dispatch a manual release just to ship a merge. DECISIONS.md, 2026-11-02.
 out on 3 Dec. `[deploy]` in the subject still decides what builds.
 
 Production builds only a commit whose SUBJECT carries `[deploy]` (`scripts/vercel-ignore-build.sh`,
-`tests/vercel-ignore-build.test.ts`). The daily data commit carries it. "Push to prod" means land on `main` and ride
+`tests/vercel-ignore-build.test.ts`). Monday's data commit carries it (weekly releases since 2026-12-11). "Push to prod" means land on `main` and ride
 the next release; use *Production deploy* (or `[deploy]`) only when the owner says it is urgent, and say so.
 Previews build only with `[preview]`, when the owner asks. `claude/*` and `ccr-*` branches never deploy (`vercel.json`).
 
