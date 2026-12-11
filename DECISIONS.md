@@ -2249,3 +2249,12 @@ rows of a price table, a scroll down. Below 768px ONE eBay-only line now sits at
 Amazon (no Amazon in strips), small Ad label, rel sponsored, its own tag so it reads apart, never fixed, no prompt. It supersedes, on
 phones only, the 2026-11-13 rule that the one ad block sits below the main content. Placement only, no copy, URL or metadata change
 (Google's spam update runs to about 22 Dec). Switch: `PHONE_TOP_ON` / `DEAL_STRIP_PHONE_ON`. Read 22 Dec with the other sites' phone read.
+
+## 2026-12-11: "Lowest price in N days" on the product page (competitor review, owner: "do it all")
+
+Ported from ScentCompare (`Specifxx/Scentcompare`, same day): a small chip under the big price, read only from
+`history.json` by `lib/low-badge.ts` (`tests/low-badge.test.ts`). Today's lowest orderable price must equal the
+history's last point; N is 90, cut to the days tracked, never under 30; today's price is at or under every price in the
+window and at least 5% under its highest; the drop happened in the last 30 days. Hidden when the big number is an
+eBay or Amazon price, which the history does not record. On the 11 Dec data: 2,002 of 22,321 product-regions. No new URL, title, sitemap or
+link; never a sort, a deal, an alert or structured data.

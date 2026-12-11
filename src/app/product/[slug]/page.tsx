@@ -8,6 +8,7 @@ import { culledTarget } from "@/lib/culled";
 import { CAT_BY_KEY, REGIONS, SITE, type RegionCode } from "@/site";
 import { productIndexed, bestIn, bestTotalIn, brandKo, cheapestDelivered, familyKey, getMeta, brandPages, getEbay, getHistory, getProduct, getProducts, productTitle, productsOfBrand, productsOfCat, productsForNeed, regionsOf, spreadIn, storeCount, storeName, variantLabel, variantLabels, variantsOf } from "@/lib/data";
 import { dayNumber, lowestOrderable } from "@/lib/history";
+import { lowBadge, lowBadgeText } from "@/lib/low-badge";
 import { decimal, money, niceDate, pct } from "@/lib/format";
 import { prebuiltProducts } from "@/lib/index-tiers";
 import { buyLink } from "@/lib/affiliate";
@@ -259,6 +260,16 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   <div className="card p-5">
                     <p className="text-sm text-soft">{pinWin ? "Lowest price" : "Lowest store price"} {r.phrase}</p>
                     <p className="mt-0.5 text-4xl font-semibold tabular-nums tracking-tight text-ink">{pinWin ? pinWin.price : money(b!.offer.p, r.code)}</p>
+                    {(() => {
+                      // "Lowest price in N days" from our own recorded history (lib/low-badge.ts, 2026-12-11). Only when the
+                      // big number is the store price: a pinned eBay or Amazon winner is not what the history records.
+                      const low = pinWin ? null : lowBadge(history[r.code], today, lowestOrderable(f.offers[r.code])?.p);
+                      return low ? (
+                        <p className="mt-1.5">
+                          <span className="inline-flex items-center rounded-md bg-save-pale px-2 py-0.5 text-xs font-semibold text-save">{lowBadgeText(low)}</span>
+                        </p>
+                      ) : null;
+                    })()}
                     <p className="mt-1 text-sm text-soft">
                       at <span className="font-medium text-ink">{pinWin ? pinWin.name : storeName(b!.offer.s)}</span>
                       {b ? <> · {b.stores} store{b.stores === 1 ? "" : "s"} compared</> : null}
