@@ -2259,6 +2259,15 @@ window and at least 5% under its highest; the drop happened in the last 30 days.
 eBay or Amazon price, which the history does not record. On the 11 Dec data: 2,002 of 22,321 product-regions. No new URL, title, sitemap or
 link; never a sort, a deal, an alert or structured data.
 
+
+## 2026-12-11 — Weekly releases; the site is on autopilot (owner)
+
+The owner approved the traffic-first focus plan (strategy/traffic-first-plan-2026-12-11): DexCompare, MTG Compare and RiftCompare get
+the growth work, and this site runs on autopilot until 18 Jan 2027 (imports and fixes only, no new features). Vercel was at about
+A$12.75 a day against a A$6 cap. So the import still runs and commits every day, but only Monday's (UTC) data commit, or a manual run,
+carries `[deploy]`: one production build a week. Amazon rows older than 24 hours fall back to their search link, as designed.
+`tests/weekly-release.test.ts` pins it. The ops monitor reads the committed data, so its freshness check is unchanged.
+
 ## 2026-12-11: One-off Premium passes on the Premium page, and no trial copy left
 
 Owner (11 Dec): "once-off premium access, like one day premium access for like $1 … 1 day access, 1 week access … like gym

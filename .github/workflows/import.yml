@@ -111,7 +111,13 @@ jobs:
             echo "No data changes."
             exit 0
           fi
-          git commit -m "data: daily prices $(date -u +%F) [deploy]" -m "Written by import.yml. This is the one scheduled production build a day."
+          # Weekly releases (owner, 2026-12-11, traffic-first focus plan: this site is on autopilot, and Vercel was over its cap).
+          # The import still runs and commits every day; only MONDAY's (UTC) data commit carries [deploy]: one build a week.
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            git commit -m "data: daily prices $(date -u +%F) [deploy]" -m "Written by import.yml. Monday's commit (or a manual run) is the one production build a week."
+          else
+            git commit -m "data: daily prices $(date -u +%F)" -m "Written by import.yml. No build today: releases are weekly, on Monday's commit."
+          fi
           for i in 1 2 3 4; do
             git push origin HEAD:main && exit 0
             sleep $((2 ** i)); git pull --rebase origin main
