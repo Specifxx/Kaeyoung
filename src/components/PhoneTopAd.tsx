@@ -13,8 +13,10 @@
 import { useEffect, useState } from "react";
 import { OutLink } from "./OutLink";
 import { DOCK_MIN_WIDTH, MIN_TILES, useRails } from "./InlineAds";
+import { CORE_QUIET } from "@/lib/core-quiet";
 
-export const PHONE_TOP_ON = true;
+/** Off while the core update rolls out (lib/core-quiet.ts); nothing replaces it meanwhile. */
+export const PHONE_TOP_ON = !CORE_QUIET;
 export const TOP_MAX = 8;
 /** The strip's height: padding 16 + head 20 + gap 6 + row 74. */
 export const PHONE_TOP_H = 116;
