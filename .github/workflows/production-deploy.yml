@@ -1,7 +1,10 @@
 name: Production deploy
-# Fallback and manual release. The daily data commit (import.yml)
-# normally deploys; this lands an empty [deploy] commit only if nothing has
-# released in 20 hours, or when "Run workflow" is pressed (urgent fixes).
+# Fallback and manual release. Releases are WEEKLY since 2026-12-11 (owner, traffic-first
+# focus plan): Monday's data commit (import.yml) is the one production build a week. This
+# lands an empty [deploy] commit only if nothing has released in 7 days (it runs at 22:00
+# UTC, so it catches a Monday whose import failed that same evening), or when "Run workflow"
+# is pressed (urgent fixes). It must never release daily: until the review of 11 Dec it
+# looked back under a day and would have built production every evening from Tuesday to Sunday.
 
 
 on:
@@ -29,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 200
+          fetch-depth: 500
 
       - name: Decide whether anything has landed since the last release
         id: check
@@ -38,12 +41,12 @@ jobs:
         run: |
           set -euo pipefail
           head_subject="$(git log -1 --format=%s)"
-          recent_release="$(git log --since='20 hours ago' --format=%s | grep -ciF -- '[deploy]' || true)"
+          recent_release="$(git log --since='7 days ago' --format=%s | grep -ciF -- '[deploy]' || true)"
           if [ "$EVENT" = "schedule" ] && printf '%s' "$head_subject" | grep -qiF -- '[deploy]'; then
             echo "Newest commit on main is already a [deploy] release — nothing new since the last build. Skipping."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" = "schedule" ] && [ "${recent_release:-0}" -gt 0 ]; then
-            echo "A release landed in the last 20 hours (the snapshot-driven one). The fallback has nothing to do. Skipping."
+            echo "A release landed in the last 7 days (releases are weekly, on Monday's data commit). The fallback has nothing to do. Skipping."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"

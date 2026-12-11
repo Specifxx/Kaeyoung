@@ -2281,6 +2281,9 @@ member whose Premium is a pass (`source: "pass"`) sees "Your Premium pass", the 
 notes no longer say "after your 14 free days": checkout has charged at once since 3 Dec. The funnel event keeps its name
 `premium_trial_click` so the reads stay comparable.
 
+**Review fix, the same day.** `production-deploy.yml`'s 22:00 UTC fallback released whenever no `[deploy]` commit had landed in
+20 hours, so it would have built production every evening from Tuesday to Sunday and the weekly release would have stayed daily.
+It now looks back 7 days: it only fires when Monday's import did not release (that same Monday evening), or by hand.
 ## 2026-12-11: A pass holder can subscribe from the member card, and a repeat purchase shows its new end
 
 Review of the one-off passes (same day). The shared Premium service always let a pass holder subscribe, but the member card had
