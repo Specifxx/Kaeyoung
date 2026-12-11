@@ -2280,3 +2280,7 @@ member whose Premium is a pass (`source: "pass"`) sees "Your Premium pass", the 
 (there is nothing to bill), and can add time; a cached membership stops the minute its end passes (`stillActive`). The plan
 notes no longer say "after your 14 free days": checkout has charged at once since 3 Dec. The funnel event keeps its name
 `premium_trial_click` so the reads stay comparable.
+
+**Review fix, the same day.** `production-deploy.yml`'s 22:00 UTC fallback released whenever no `[deploy]` commit had landed in
+20 hours, so it would have built production every evening from Tuesday to Sunday and the weekly release would have stayed daily.
+It now looks back 7 days: it only fires when Monday's import did not release (that same Monday evening), or by hand.
