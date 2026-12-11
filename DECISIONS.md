@@ -2284,3 +2284,10 @@ notes no longer say "after your 14 free days": checkout has charged at once sinc
 **Review fix, the same day.** `production-deploy.yml`'s 22:00 UTC fallback released whenever no `[deploy]` commit had landed in
 20 hours, so it would have built production every evening from Tuesday to Sunday and the weekly release would have stayed daily.
 It now looks back 7 days: it only fires when Monday's import did not release (that same Monday evening), or by hand.
+
+## 2026-12-11: A pass holder can subscribe from the member card, and a repeat purchase shows its new end
+
+Review of the one-off passes (same day). The shared Premium service always let a pass holder subscribe, but the member card had
+no button for it: it now offers "Subscribe for US$4.99 a month or US$39.99 a year" under "Add more time". After paying while
+already Premium (more pass time, or a plan), the page reloaded at once on the cached end and could show the old one for up to an
+hour; it now waits for the new end or source. A cache written before the `source` field is asked again, as the comment said.
