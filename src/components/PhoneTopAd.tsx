@@ -11,6 +11,7 @@
 //   • Not fixed, not floating, no pop-up, no prompt. Its height is reserved in the server HTML (an empty aria-hidden box, no content:
 //     no SEO change), hidden from md up by CSS, so nothing moves when it draws (CLS 0). Nothing is fetched on a wider screen.
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { OutLink } from "./OutLink";
 import { DOCK_MIN_WIDTH, MIN_TILES, useRails } from "./InlineAds";
 import { CORE_QUIET } from "@/lib/core-quiet";
@@ -27,6 +28,7 @@ export function topHref(href: string): string {
 }
 
 export function PhoneTopAd() {
+  const path = usePathname() || "/";
   const [phone, setPhone] = useState<boolean | null>(null);
   useEffect(() => {
     const mq = window.matchMedia(`(max-width: ${DOCK_MIN_WIDTH - 1}px)`);
@@ -43,7 +45,9 @@ export function PhoneTopAd() {
     const t = window.setTimeout(() => setFailed(true), 8000);
     return () => window.clearTimeout(t);
   }, [phone]);
-  if (!PHONE_TOP_ON || phone === false) return null;
+  // Never on /premium (owner, 2026-12-11: the plan, its price and the price-rise note are "at the very top so people can see it
+  // without scrolling"): on a phone this strip pushed the plan card's price and button off the first screen.
+  if (!PHONE_TOP_ON || phone === false || /^\/premium(\/|$)/.test(path)) return null;
   const tiles = rails ? rails.ebay.tiles.slice(0, TOP_MAX) : [];
   if ((rails && tiles.length < MIN_TILES) || (!rails && failed)) return null;
   const box = "mx-auto max-w-6xl px-4 pt-3 md:hidden";
