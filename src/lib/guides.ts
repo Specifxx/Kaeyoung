@@ -11,7 +11,8 @@ export type Guide =
 const COUNTRY: Record<RegionCode, string> = { US: "the US", UK: "the UK", CA: "Canada", AU: "Australia", NZ: "New Zealand", EU: "Europe" };
 
 export const GUIDES: Guide[] = [
-  ...CATEGORIES.filter((c) => c.key !== "other").map(
+  // K-pop albums have the comeback calendar instead of a beauty price guide (2026-12-13).
+  ...CATEGORIES.filter((c) => c.key !== "other" && c.key !== "kpop").map(
     (c): Guide => ({
       slug: `cheapest-${c.key}`,
       kind: "cat",

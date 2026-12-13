@@ -64,6 +64,7 @@ function pageUrls(): SitemapUrl[] {
   return [
     u("/", 1),
     ...CATEGORIES.filter((c) => c.key !== "kpop" || KPOP_IN_GOOGLE).map((c) => u(`/${c.key}`, 0.9)),
+    ...(KPOP_IN_GOOGLE ? [u("/comebacks", 0.8)] : []),
     u("/popular", 0.8),
     u("/compare-korean-skincare-prices", 0.8),
     u("/deals", 0.8),

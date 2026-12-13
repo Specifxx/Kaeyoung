@@ -4,6 +4,7 @@
 import { REGIONS, SITE, type CatKey, type RegionCode } from "@/site";
 import { STORE_BY_ID } from "@/content/stores";
 import { listingAmounts, pickName, readTitle, sizesConflict, tidyName, type Amount } from "./title";
+import { preorderOf } from "./comebacks";
 import { albumBrand, brandName, brandSlug, canonicalKey, listingBrand } from "./brand";
 import { slugify } from "./slug";
 import type { Listing, Offer, Product } from "./types";
@@ -187,7 +188,7 @@ export function mergeListings(listings: Listing[], state: MergeState, today: str
     }
     if (!state.first[ean]) state.first[ean] = today;
     const img = kept.find((r) => r.l.img)?.l.img ?? null;
-    out.push({ ean, slug, name, brand, b: key ? brandSlug(key, brand) : "", cat, size, img, first: state.first[ean], offers });
+    out.push({ ean, slug, name, brand, b: key ? brandSlug(key, brand) : "", cat, size, img, first: state.first[ean], offers, ...(cat === "kpop" ? preorderOf(kept.map((r) => r.l.title)) : {}) });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }

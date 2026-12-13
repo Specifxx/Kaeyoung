@@ -31,6 +31,10 @@ export interface Product {
   /** date (YYYY-MM-DD) the importer first saw this barcode */
   first: string;
   offers: Partial<Record<RegionCode, Offer[]>>;
+  /** K-pop only (lib/comebacks.ts): a shop's title says pre-order */
+  pre?: true;
+  /** K-pop only: the release date (YYYY-MM-DD) the shops print in their titles; never guessed */
+  rel?: string;
 }
 
 export interface StoreRun {
