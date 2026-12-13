@@ -17,6 +17,7 @@ import { BF_PHASE_LABEL, bfModeOn, bfPhase } from "@/lib/bf-mode";
 import { OFFER_CLOSE_DAYS, OFFER_PHASE_SHORT, OFFER_WELCOME, offerPhase } from "@/lib/offer-calendar";
 import type { DealPicks } from "@/lib/deal-picks";
 import { livePicks } from "@/lib/deal-picks-live";
+import { NoPopupsForPremium } from "@/components/premium/NoPopupsForPremium";
 
 export const OPEN_AFTER_MS = 9000;
 export const QUIET_MS = 5000;
@@ -58,7 +59,7 @@ function claimSlot(): boolean {
 // Cyber Weekend sale. The sale bar and the in-page offers stay. Set true to bring the pop-up back.
 export const DEALS_POPUP_ON = false;
 
-export function DealsPopup({ dealsHref = "/deals" }: { dealsHref?: string }) {
+function DealsPopupShown({ dealsHref = "/deals" }: { dealsHref?: string }) {
   const region = useRegion();
   const premium = usePremium();
   const [data, setData] = useState<DealPicks | null>(null);
@@ -174,5 +175,14 @@ export function DealsPopup({ dealsHref = "/deals" }: { dealsHref?: string }) {
         <a href={dealsHref} style={{ color: "#166534", fontWeight: 700, textDecoration: "none" }}>Our store deals →</a>
       </p>
     </aside>
+  );
+}
+
+/** Never for Premium members (owner, 2026-12-13): see NoPopupsForPremium. */
+export function DealsPopup(props: Parameters<typeof DealsPopupShown>[0]) {
+  return (
+    <NoPopupsForPremium>
+      <DealsPopupShown {...props} />
+    </NoPopupsForPremium>
   );
 }
