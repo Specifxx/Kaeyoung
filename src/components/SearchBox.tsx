@@ -25,6 +25,7 @@ const STEP_WORDS: Record<string, string[]> = {
   "lip-care": ["lip"],
   makeup: ["makeup", "cushion", "tint", "bb", "foundation", "primer"],
   "body-hair": ["body", "hair", "shampoo", "hand cream"],
+  kpop: ["kpop", "k-pop", "album", "albums", "light stick", "lightstick", "repackage", "photobook"],
 };
 
 type Brand = { name: string; slug: string; count: number; key: string };

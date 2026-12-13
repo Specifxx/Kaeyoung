@@ -9,6 +9,7 @@ import { PageHead } from "@/components/Section";
 import { Browse } from "@/components/Browse";
 import { JsonLd, breadcrumbLd, fitTitle } from "@/lib/seo";
 import { brandSentences } from "@/lib/brand-facts";
+import { kpopHeld } from "@/lib/index-tiers";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -27,8 +28,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       `${b.name} prices compared`,
       `${b.name} prices`,
     ),
-    description: `Compare ${b.name} prices across ${stores} beauty stores in the US, UK, Canada, Australia, New Zealand and Europe. ${b.products.length} products, matched by barcode, updated daily.`,
+    description: b.products.length && b.products.every((f) => f.cat === "kpop")
+      ? `Compare ${b.name} album prices across ${stores} K-pop shops. ${b.products.length} albums and official merch, matched by the barcode on the album, updated daily.`
+      : `Compare ${b.name} prices across ${stores} beauty stores in the US, UK, Canada, Australia, New Zealand and Europe. ${b.products.length} products, matched by barcode, updated daily.`,
     alternates: { canonical: `/brands/${b.slug}` },
+    // An artist with only K-pop albums is held out of Google during the core update (lib/index-tiers.ts KPOP_IN_GOOGLE).
+    ...(b.products.length && b.products.every(kpopHeld) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

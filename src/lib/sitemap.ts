@@ -1,7 +1,7 @@
 import { codeStoreIndexable, codeStorePages } from "./codes-page";
 import { CATEGORIES, SITE } from "@/site";
 import { getBrands, getMeta, getProducts, needHubs } from "@/lib/data";
-import { sitemapProducts } from "@/lib/index-tiers";
+import { KPOP_IN_GOOGLE, sitemapProducts } from "@/lib/index-tiers";
 import { GUIDES } from "@/lib/guides";
 import { needPath, needIndexable } from "@/lib/needs";
 import { LIVE_POSTS } from "@/content/blog";
@@ -63,7 +63,7 @@ export function sitemapIndexXml(): string {
 function pageUrls(): SitemapUrl[] {
   return [
     u("/", 1),
-    ...CATEGORIES.map((c) => u(`/${c.key}`, 0.9)),
+    ...CATEGORIES.filter((c) => c.key !== "kpop" || KPOP_IN_GOOGLE).map((c) => u(`/${c.key}`, 0.9)),
     u("/popular", 0.8),
     u("/compare-korean-skincare-prices", 0.8),
     u("/deals", 0.8),

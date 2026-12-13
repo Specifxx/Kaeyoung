@@ -105,7 +105,8 @@ export function variantTitle(p: ShopifyProduct, v: ShopifyVariant): string {
 
 /** Does a product need its page read for barcodes? (No barcode in any SKU yet.) */
 export function needsLookup(store: Store, p: ShopifyProduct): boolean {
-  if ("refused" in readTitle(p.title)) return false;
+  const tags = Array.isArray(p.tags) ? p.tags : String(p.tags || "").split(",");
+  if ("refused" in readTitle(p.title, `${p.product_type ?? ""} ${tags.join(" ")}`, !!store.kpop)) return false;
   if (!p.variants.some((v) => Number(v.price) > 0)) return false;
   if (p.variants.some((v) => eanOf({ sku: v.sku, barcode: v.barcode }))) return false;
   const hay = `${p.vendor ?? ""} ${p.title}`;
@@ -129,7 +130,7 @@ export function listingsFromProduct(
   const text = variants.length === 1 ? `${p.body_html ?? ""}` : null;
   for (const v of variants) {
     const title = variantTitle(p, v);
-    const info = readTitle(title, kind);
+    const info = readTitle(title, kind, !!store.kpop);
     if ("refused" in info) {
       res.refused.push(info.refused);
       continue;

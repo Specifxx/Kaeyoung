@@ -27,6 +27,9 @@ export interface Store {
   /** Pays us a commission (shown as "Paid link"): the query parameter and the
    *  env var holding our code, set once the store's program accepts us. */
   affiliate?: { param: string; envVar: string };
+  /** A K-pop album shop (the 2026-12-13 pivot): every barcoded listing it sells is filed under K-pop albums
+   *  (`readTitle`'s album rules), and only K-pop products get a barcode lookup. */
+  kpop?: boolean;
 }
 
 export const STORES: Store[] = [
@@ -197,6 +200,23 @@ export const STORES: Store[] = [
   // Probe round 6 (2026-11-18): New Zealand chemists read in full (Life Pharmacy and Unichem are one stock, so one).
   { id: "bargainchemist", name: "Bargain Chemist", region: "NZ", base: "https://bargainchemist.co.nz", platform: "shopify", mixed: true },
   { id: "lifepharmacy", name: "Life Pharmacy", region: "NZ", base: "https://lifepharmacy.co.nz", platform: "shopify", mixed: true },
+  // K-pop album shops (owner, 2026-12-13: pivot KaeYoung to K-pop albums; DECISIONS.md 2026-12-13).
+  // Full barcode read: 3,105 US album barcodes at 2+ shops. broadcastfantasia.com is left out (it shares 1,044 SKU
+  // EANs with Amuse Ground: one stock). kpopamericaonline/kpopusaonline, sokollab, kyyo and lilakshop show no barcodes.
+  { id: "choicemusicla", name: "Choice Music LA", region: "US", base: "https://choicemusicla.com", platform: "shopify", kpop: true },
+  { id: "musicplaza", name: "Music Plaza", region: "US", base: "https://musicplaza.com", platform: "shopify", kpop: true },
+  { id: "kpopmerch", name: "Kpop Merch", region: "US", base: "https://kpopmerch.com", platform: "shopify", kpop: true },
+  { id: "kpopexchange", name: "Kpop Exchange", region: "US", base: "https://kpop.exchange", platform: "shopify", kpop: true },
+  { id: "kplaceshop", name: "K-Place", region: "US", base: "https://kplaceshop.com", platform: "shopify", kpop: true },
+  { id: "withmuu", name: "Withmuu", region: "US", base: "https://withmuu-us.com", platform: "shopify", kpop: true },
+  { id: "cokodive", name: "Cokodive", region: "US", base: "https://cokodive.com", platform: "shopify", kpop: true },
+  { id: "culturekorean", name: "Culture Korean", region: "US", base: "https://culture-korean.com", platform: "shopify", kpop: true },
+  { id: "lightupk", name: "Light Up K", region: "CA", base: "https://lightupk.com", platform: "shopify", kpop: true },
+  { id: "ktowns", name: "K-Towns", region: "CA", base: "https://ktowns.ca", platform: "shopify", kpop: true },
+  { id: "amuseground", name: "Amuse Ground", region: "CA", base: "https://amuseground.com", platform: "shopify", kpop: true },
+  { id: "kpoptime", name: "Kpop Time", region: "AU", base: "https://kpoptime.com.au", platform: "shopify", kpop: true },
+  { id: "nolae", name: "Nolae", region: "EU", base: "https://nolae.eu", platform: "shopify", kpop: true },
+  { id: "tokkipop", name: "Tokkipop", region: "UK", base: "https://tokkipop.com", platform: "shopify", kpop: true },
 ];
 
 export const STORE_BY_ID: Record<string, Store> = Object.fromEntries(STORES.map((s) => [s.id, s]));

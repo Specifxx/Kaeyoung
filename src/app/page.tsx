@@ -35,7 +35,7 @@ export const metadata: Metadata = {
  * The basics anyone uses lead; "More beauty" (sets, tools, gifts) takes the toner tile's place. The /toners hub,
  * nav entry and guides stay.
  */
-const HOME_STEPS: CatKey[] = ["cleansers", "moisturisers", "sunscreen", "serums", "body-hair", "masks", "eye-care", "lip-care", "makeup", "other"];
+const HOME_STEPS: CatKey[] = ["kpop", "cleansers", "moisturisers", "sunscreen", "serums", "body-hair", "masks", "eye-care", "lip-care", "makeup", "other"];
 
 const FAQ: [string, string][] = [
   [

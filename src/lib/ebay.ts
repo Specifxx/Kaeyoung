@@ -65,9 +65,9 @@ const BOOTLEG_ORIGINS = new Set(["CN", "HK"]);
  * title that is still one product (no tester, bundle, short-dated stock),
  * in the region's currency, and within 60%–300% of the stores' median; from a
  * seller in the region (localSeller) with postage eBay states, priced delivered. No
- * store reference, no eBay row (family rule).
+ * store reference, no eBay row (family rule). `album`: the product is a K-pop album (cat "kpop").
  */
-export function ebayPick(items: EbayItem[], storeOffers: Offer[], region: RegionCode): EbayPick | null {
+export function ebayPick(items: EbayItem[], storeOffers: Offer[], region: RegionCode, album = false): EbayPick | null {
   if (!storeOffers.length) return null;
   const ref = median(storeOffers.map((o) => o.p));
   const cur = REGION_BY_CODE[region].currency;
@@ -79,7 +79,8 @@ export function ebayPick(items: EbayItem[], storeOffers: Offer[], region: Region
     if (!localSeller(region, it.itemLocation?.country)) continue;
     const sh = statedPostage(it, cur, minor);
     if (sh == null) continue;
-    if ("refused" in readTitle(it.title)) continue;
+    // A K-pop album's eBay titles are read by the album rules (signed copies, sets of every version, opened albums out).
+    if ("refused" in readTitle(it.title, "", album)) continue;
     const p = Math.round(Number(it.price.value) * minor);
     if (!(p > 0) || p < ref * 0.6 || p > ref * 3) continue;
     // The row shows the DELIVERED price, and the cheapest delivered wins.
