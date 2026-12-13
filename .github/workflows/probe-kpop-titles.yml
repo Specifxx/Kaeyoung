@@ -1,0 +1,30 @@
+name: K-pop title sample
+
+# Research only (KaeYoung K-pop pivot, 2026-12-13): commits probe/kpop/titles.json to the claude/* branch it ran on.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["probe/kpop/titles.mjs"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node probe/kpop/titles.mjs
+      - run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe/kpop/titles.json
+          git commit -m "probe: k-pop title sample" || exit 0
+          for i in 1 2 3 4; do git push origin HEAD:${GITHUB_REF_NAME} && exit 0; sleep $((2 ** i)); git pull --rebase origin ${GITHUB_REF_NAME}; done
+          exit 1
