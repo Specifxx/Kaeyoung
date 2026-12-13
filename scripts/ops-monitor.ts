@@ -124,6 +124,9 @@ export function judgeCodes(updatedAt: string, live: number, now = Date.now()): O
   return live > 0 ? { status: "ok", detail: `${live} live codes and deals, ${h.toFixed(1)}h old` } : { status: "warn", detail: "no live codes at any store: is Compare Empire's Awin offers read running?" };
 }
 
+/** Off while promos.yml is disabled (2026-12-10); the check stays ready for when a source without cart probing exists. */
+export const STORE_DEALS_ON = false;
+
 export function judgePromos(file: Record<string, { at: string; deals: Record<string, unknown> }> | null, stores: number, now = Date.now()): Omit<Result, "name"> {
   if (!file || !Object.keys(file).length) return { status: "warn", detail: "no store deals checked yet (data/public/promos.json empty): run the Store deals workflow" };
   const ats = Object.values(file).map((s) => Date.parse(s.at));
@@ -256,6 +259,9 @@ async function main() {
       return { status: "warn", detail: "no best-seller list and no live seed: nothing is marked hot. Refresh src/content/hype-seed.ts and check the import's hype lines" };
     }),
     check("Store deals", () => {
+      // The Store deals workflow (promos.yml) is disabled on purpose (owner's card, 2026-12-10: 3 in 4 Shopify stores answer
+      // 429 to cart probing); deal notes stay hidden. Re-enable both together: set STORE_DEALS_ON to true.
+      if (!STORE_DEALS_ON) return { status: "ok", detail: "off on purpose since 2026-12-10 (promos.yml disabled): no deal notes shown" };
       const f = path.join(DATA, "promos.json");
       return judgePromos(fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null, STORES.length);
     }),
