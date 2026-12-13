@@ -16,11 +16,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,8 +29,9 @@ jobs:
       - run: node probe/kpop/probe.mjs
         env:
           SHARD: ${{ matrix.shard }}
-          SHARDS: 20
-          PROBE_PAGES: 20
+          SHARDS: 16
+          PROBE_PAGES: 40
+          PROBE_LOOKUPS: 4000
       - uses: actions/upload-artifact@v4
         if: always()
         with:
