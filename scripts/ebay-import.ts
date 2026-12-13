@@ -122,7 +122,7 @@ async function main() {
       continue;
     }
     const items = ((await r.json()) as { itemSummaries?: EbayItem[] }).itemSummaries ?? [];
-    const pick = ebayPick(items, f.offers[region] ?? [], region);
+    const pick = ebayPick(items, f.offers[region] ?? [], region, f.cat === "kpop");
     const entry = (data[f.ean] ??= {});
     // Owner, 2026-12-02: a search that finds nothing keeps the last price we have, with the date it was last verified, instead of
     // an empty row: the row shows "last checked <date>". A fresh pick is stamped with today; a kept one keeps its old date.

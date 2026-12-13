@@ -2321,3 +2321,31 @@ granted Premium) never get a pop-up ad. `NoPopupsForPremium` wraps every pop-up 
 pop-up card, the deals pop-up, the floating phone dock) and renders it only once the browser knows the visitor is signed out or
 free. Price rows (eBay, Amazon, partners) and the in-content ad block still show to everyone: the 2026-12-02 "Premium sees all
 ads" rule now excludes pop-ups. /premium lists "No pop-up ads". Ad test reads (takeovers, pop-up arms) now exclude members.
+
+## 2026-12-13: KaeYoung pivots to K-pop albums (category, shops, album rules, held out of Google)
+
+- **Owner, 13 Dec:** "Kaeyoung I think we need to pivot not pause - pivot into something that will actually get a lot of visitors
+  and buy clickers"; then picked "K-pop albums and merch" on the decision card (keep the top K-beauty pages, build albums and a
+  comeback calendar on kaeyoung.com, behind a free store probe). Why: KaeYoung earned A$1.43 against about A$10.60 of Vercel in four
+  weeks, its Google impressions fell from 4,571 a week (30 Oct) to 48 (4 Dec), and physical music pays Amazon's 5%; K-pop album
+  exports were US$257M in H1 2026, the US now the biggest buyer.
+- **The probe (13 Dec, research only, never on `main`):** 208 hosts read; a full barcode read of 16 shops found 3,105 album barcodes
+  sold by 2+ US shops (1,613 by 3+) and 1,822 by 2+ Canadian shops. Australia (Kpop Time), Europe (Nolae) and the UK (Tokkipop) have
+  one good shop each; about 80% of their barcodes are also sold in the US. broadcastfantasia.com is left out (it shares 1,044 SKU
+  EANs with Amuse Ground: one stock). Unreadable: ktown4u, kpoptown, yesasia and kpopmart (403), Weverse Shop, kpopnara.
+- **Same engine, a new category** `kpop` ("K-pop albums", `/kpop`), first in the menus and the home grid once it has products.
+  K-pop shops carry `kpop: true` in `src/content/stores.ts`. Matching is unchanged: the barcode on the box or nothing. Japanese
+  editions (49/45 barcodes) count; ISBN-range photobooks are still refused by `isProductEan`.
+- **Album rules** (`readAlbumTitle`, `tests/kpop.test.ts`, real shop titles): a K-pop shop's listing is K-pop only when its title or
+  its type and tags say album, CD, photobook, light stick, season's greetings or official merch, and no beauty word appears; the
+  K-fashion, stationery and K-beauty those shops also sell are refused (`not-kpop`). Refused: signed copies, a store's set of several
+  albums or every version ("(2 Set)", "Full Set"), a pre-order benefit sold alone, mystery and blind boxes. "Random ver." and a
+  "Photocard Set" are the label's own single products and stay. eBay titles of an album are read by the same rules.
+- **Names and artists:** `albumName` keeps the album's own bracketed name ("[BDAY RECORD : 1222]") and strips the shop's flags,
+  Korean name prefix, gift ("+ POB") and "(N VERSIONS)". The brand is the artist (`albumBrand`): the title's start (before " - " or
+  the album's ordinal or kind), else the vendor unless it is a label, a distributor or the shop. Artist pages are `/brands/<slug>`.
+- **Held out of Google during the December core update** (`KPOP_IN_GOOGLE = false`, `lib/index-tiers.ts`): every K-pop product
+  page, the `/kpop` hub and an artist page with only albums are `noindex, follow`, out of the sitemap and out of the prebuilt core.
+  Visitors from Reddit, Instagram and links still see them. Flip it once the rollout ends.
+- Still to do: fill barcodes for the new shops (`fill-barcodes.yml`), the comeback and pre-order calendar, and trimming the beauty
+  catalogue to its top pages (culled URLs 301 to their category, the 2026-12-09 rule).

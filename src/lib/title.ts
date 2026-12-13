@@ -5,7 +5,7 @@
 // gets a real store title in tests/title.test.ts.
 import { CATEGORIES, type CatKey } from "@/site";
 
-export type Refusal = "not-beauty" | "tester" | "pre-owned" | "damaged" | "short-dated" | "bundle" | "mystery";
+export type Refusal = "not-beauty" | "tester" | "pre-owned" | "damaged" | "short-dated" | "bundle" | "mystery" | "fan-extra" | "not-kpop";
 
 const NOT_BEAUTY = /\b(gift\s*card|e-?gift|gift\s*voucher|shipping|insurance|protection\s*plan|route\s*package|tote\s*bag|donation|tip\b|membership)\b/i;
 const TESTER = /\b(tester|testers|sample|samples|trial\s*size\s*sample|sachet|pouch\s*sample)\b/i;
@@ -22,8 +22,93 @@ export interface TitleInfo {
   size: string | null;
 }
 
-/** Read a store title. Returns a refusal reason or the category and size. */
-export function readTitle(title: string, kind = ""): TitleInfo | { refused: Refusal } {
+// K-pop albums (owner, 2026-12-13: the pivot). A K-pop shop's listing is K-pop when its title or its product type and tags
+// say album, CD, photobook, light stick, season's greetings or official merch; anything else such a shop sells (K-fashion,
+// stationery, its own K-beauty shelf) is left out. The barcode still decides which product it is. Refused: anything signed
+// (one copy, not the barcode's product), a store's own set of several albums or every version (one version's barcode on
+// a bundle), and a pre-order benefit sold on its own. "Random ver." is the label's own product (one barcode), and so is a
+// "Photocard Set" or "Lucky Draw" item, so `random` and `set` alone refuse nothing here. Real titles: tests/title.test.ts.
+const KPOP_KIND = /\b(albums?|cds?|music|lp|vinyl|cassette|photo\s*books?|light\s*sticks?|lightsticks?|season'?s\s*greetings|merch\w*|md|goods|photo\s*cards?|photocards?|calendar|dvd|blu-?ray|k-?pop)\b/i;
+const KPOP_TITLE = /(?<=\d)album\b|\b((?:mini|full|single|special|studio|debut|repackage|japan(?:ese)?)\s*album|album|ep|repackage|photo\s*book|digipa[ck]k|pocaalbum|poca|platform\s*(?:ver|album)|weverse\s*albums?|kit\s*ver|smart\s*album|light\s*stick|lightstick|season'?s\s*greetings|official\s*(?:md|merch\w*|goods)|lp|vinyl|cassette)\b/i;
+const BEAUTY_WORDS = /\b(serum|cream|toner|cleans\w*|sunscreen|spf|ampoule|essence|lotion|sheet\s*mask|cushion|lipstick|lip\s*tint|shampoo)\b/i;
+const SIGNED = /\b(signed|autograph(?:ed)?|fansign|hand[-\s]?signed)\b/i;
+const ALBUM_SET = /\(\s*\d+\s*sets?\s*\)|\b\d+\s*sets?\s*package\b|\b(?:full|all|complete|whole)\s*(?:ver(?:sion)?s?\.?\s*)?set\b|\bset\s*of\s*(?:all|\d+\s*(?:ver|albums?|cds?))|\b\d+\s*(?:ver(?:sion)?s?\.?|albums?|cds?)\s*set\b/i;
+const FAN_EXTRA = /^(?:\s*[[(][^\])]*[\])]\s*)*(?:pob\b|pre[-\s]?order\s*(?:benefit|gift)|benefit\b)/i;
+const KPOP_MYSTERY = /\b(mystery|lucky\s*(bag|box)|blind\s*box|surprise\s*box)\b/i;
+const KPOP_BUNDLE = /\b(bundle|combo|buy\s*\d+\s*get|bogo)\b|\b[2-9]\s*x\s+(?:albums?|cds?)\b|\(\s*x\s*[2-9]\s*\)/i;
+
+/** Is a K-pop shop's listing K-pop (an album, a light stick, official merch), from its title and its type and tags? */
+export function isKpopListing(title: string, kind = ""): boolean {
+  if (BEAUTY_WORDS.test(title)) return false;
+  return KPOP_TITLE.test(title) || KPOP_KIND.test(kind);
+}
+
+/** Read a K-pop shop's listing: refusals, or the K-pop albums category (no size). */
+export function readAlbumTitle(title: string, kind = ""): TitleInfo | { refused: Refusal } {
+  if (NOT_BEAUTY.test(title)) return { refused: "not-beauty" };
+  if (!isKpopListing(title, kind)) return { refused: "not-kpop" };
+  if (PRE_OWNED.test(title)) return { refused: "pre-owned" };
+  if (DAMAGED.test(title)) return { refused: "damaged" };
+  if (SIGNED.test(title) || FAN_EXTRA.test(title)) return { refused: "fan-extra" };
+  if (KPOP_MYSTERY.test(title)) return { refused: "mystery" };
+  if (KPOP_BUNDLE.test(title) || ALBUM_SET.test(title)) return { refused: "bundle" };
+  return { cat: "kpop", size: null };
+}
+
+// What a K-pop shop writes around an album's name: stock and pre-order flags ("[PRE-ORDER/EVENT]", "(PRE-ORDER
+// 2026-12-15)"), a shop exclusive, the Korean name before an English one ("문별 (마마무) | Moon Byul ..."), the gift
+// ("+ POB", "+ APPLEMUSIC Lucky Draw Photocard", "(🎁POB Included ...)"), "(2 VERSIONS)", "*ETA LATE DECEMBER*", "K-pop
+// Official Sealed". The album's own name in brackets ("[BDAY RECORD : 1222]") stays: unlike a beauty title, it IS the name.
+const ALBUM_NOISE: RegExp[] = [
+  /^(?:\s*[[(](?:pre-?\s*order|in\s*stock|restock|event|sale|hot|new|us\s*exclusive|hello82(?:\s*exclusive)?|withmuu|signed|official|ships?[^\])]*)[^\])]*[\])]\s*)+/gi,
+  /^[^a-z0-9[(]*[\u3131-\uD79D][^|]*\|\s*/i,
+  /^\s*dreamus\s+/i,
+  /\s*\+\s*(?:[a-z0-9]+\s+){0,4}(?:pob|benefit|gift|bonus|photo\s*cards?|photocards?|lucky\s*draw[^+]*)(?:\s*\([^)]*\))?\s*$/gi,
+  /\s*\([^)]*(?:🎁|pob|benefit|event)[^)]*\)?\s*$/gi,
+  /\s*\(\s*\d+\s*versions?\s*\)/gi,
+  /\s*\*[^*]*\*\s*$/g,
+  /\s*k-?pop\s*(?:official\s*)?sealed\b.*$/gi,
+  /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,
+];
+
+/** A clean display name from a K-pop shop's title. */
+export function albumName(title: string): string {
+  let t = title;
+  for (const re of ALBUM_NOISE) t = t.replace(re, " ");
+  return t
+    .replace(/\[\s+/g, "[")
+    .replace(/\s+\]/g, "]")
+    .replace(/\(\s*\)|\[\s*\]/g, " ")
+    .replace(/\s+([,:;)\]])/g, "$1")
+    .replace(/^[\s\-–:|,*.]+|[\s\-–:|,*+]+$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+// The words that end an artist's name at the start of an album title ("xikers 3rd Japan Single Album", "SEVENTEEN 2027
+// SEASON'S GREETINGS", "BTS MERRY GO ROUND ..." has none, so it needs the " - " or the vendor).
+const AFTER_ARTIST = /\s+(?:\d+(?:st|nd|rd|th)\b|20\d\d\b|(?:special|japan(?:ese)?|debut|mini|single|full|repackage|official|season'?s|album|photobook|[[('‘"“]))/i;
+
+/** The artist an album title starts with: the part before " - " ("ATEEZ - GOLDEN HOUR"), else before the album's
+ *  ordinal or kind ("Moon Byul Special Single Album"). Null when the title gives none. */
+export function albumArtist(title: string): string | null {
+  const t = albumName(title).replace(/^\s*[[(][^\])]*[\])]\s*(?=\S)/, "");
+  // The artist ends at whichever comes first: " - " or the album's ordinal or kind.
+  const ends = [t.match(/\s+[-–—]\s*/)?.index, t.match(AFTER_ARTIST)?.index].filter((i): i is number => i !== undefined && i > 0);
+  if (!ends.length) return null;
+  const a = t
+    .slice(0, Math.min(...ends))
+    .replace(/\s+(?:album|official\s*merch\w*)$/i, "")
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim();
+  if (!a || a.length > 40 || /^(various\s*artists?|v\.?\s*a\.?|ost|o\.s\.t\.?)$/i.test(a) || KPOP_TITLE.test(a)) return null;
+  return a;
+}
+
+/** Read a store title. Returns a refusal reason or the category and size. `album`: the listing is a K-pop shop's
+ *  (Store.kpop), read by the album rules. */
+export function readTitle(title: string, kind = "", album = false): TitleInfo | { refused: Refusal } {
+  if (album) return readAlbumTitle(title, kind);
   if (NOT_BEAUTY.test(title)) return { refused: "not-beauty" };
   if (TESTER.test(title)) return { refused: "tester" };
   if (PRE_OWNED.test(title)) return { refused: "pre-owned" };
@@ -175,8 +260,8 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  * Essence" and "Advanced Snail 96 Mucin Power Essence by COSRX" both become
  * "COSRX Advanced Snail 96 Mucin Power Essence").
  */
-export function tidyName(title: string, brand: string): string {
-  let t = cleanName(title);
+export function tidyName(title: string, brand: string, album = false): string {
+  let t = album ? albumName(title) : cleanName(title);
   if (brand) {
     const b = brand.replace(/[^a-z0-9]+/gi, "[^a-z0-9]*");
     t = t.replace(new RegExp(`^\\s*${b}\\s*[-–:|]?\\s*`, "i"), "").replace(new RegExp(`\\s*(?:[-–|]|\\bby)\\s*${b}\\s*$`, "i"), "");

@@ -4,7 +4,7 @@
 import { REGIONS, SITE, type CatKey, type RegionCode } from "@/site";
 import { STORE_BY_ID } from "@/content/stores";
 import { listingAmounts, pickName, readTitle, sizesConflict, tidyName, type Amount } from "./title";
-import { brandName, brandSlug, canonicalKey, listingBrand } from "./brand";
+import { albumBrand, brandName, brandSlug, canonicalKey, listingBrand } from "./brand";
 import { slugify } from "./slug";
 import type { Listing, Offer, Product } from "./types";
 
@@ -119,6 +119,12 @@ function mode<T extends string>(xs: T[]): T | null {
   return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? null;
 }
 
+// The brand of one listing: a K-pop shop's is the artist (lib/brand.ts albumBrand), every other store's the maker.
+const brandOf = (l: Listing): string | null => {
+  const store = STORE_BY_ID[l.store];
+  return (store?.kpop ? albumBrand : listingBrand)(l.vendor, l.title, store?.name ?? l.store);
+};
+
 export function mergeListings(listings: Listing[], state: MergeState, today: string): Product[] {
   const byEan = new Map<string, Listing[]>();
   for (const l of listings) {
@@ -130,7 +136,7 @@ export function mergeListings(listings: Listing[], state: MergeState, today: str
   // product, not "9wishes" on some): the brand list's, else most listings'.
   const spellings = new Map<string, string[]>();
   for (const l of listings) {
-    const b = listingBrand(l.vendor, l.title, STORE_BY_ID[l.store]?.name ?? l.store);
+    const b = brandOf(l);
     const k = b ? canonicalKey(b) : "";
     if (k) spellings.set(k, [...(spellings.get(k) ?? []), b!]);
   }
@@ -138,7 +144,7 @@ export function mergeListings(listings: Listing[], state: MergeState, today: str
   const usedSlugs = new Set(Object.values(state.slugs));
   const out: Product[] = [];
   for (const [ean, all] of byEan) {
-    const read = all.map((l) => ({ l, info: readTitle(l.title, l.kind) }));
+    const read = all.map((l) => ({ l, info: readTitle(l.title, l.kind, !!STORE_BY_ID[l.store]?.kpop) }));
     const kept = sameSize(read.filter((r) => !("refused" in r.info)));
     if (!kept.length) continue;
 
@@ -162,14 +168,14 @@ export function mergeListings(listings: Listing[], state: MergeState, today: str
 
     // The brand most stores name, spelled the way the brand list (or most stores) spell it.
     const brands = kept
-      .map((r) => listingBrand(r.l.vendor, r.l.title, STORE_BY_ID[r.l.store]?.name ?? r.l.store))
+      .map((r) => brandOf(r.l))
       .filter((b): b is string => !!b);
     const key = mode(brands.map(canonicalKey).filter(Boolean));
     const brand = key ? spelling.get(key) ?? brandName(key, brands.filter((b) => canonicalKey(b) === key)) : "";
     const cat = (mode(kept.map((r) => ("refused" in r.info ? "other" : r.info.cat)).filter((c) => c !== "other")) ?? "other") as CatKey;
     // "1 pcs" says nothing a shopper needs: not shown as a size.
     const size = mode(kept.flatMap((r) => ("refused" in r.info || !r.info.size || r.info.size === "1 pcs" ? [] : [r.info.size])));
-    let name = pickName(kept.map((r) => tidyName(r.l.title, brand)));
+    let name = pickName(kept.map((r) => tidyName(r.l.title, brand, !!STORE_BY_ID[r.l.store]?.kpop)));
     if (size && !name.toLowerCase().replace(/\s/g, "").includes(size.toLowerCase().replace(/\s/g, ""))) name = `${name} ${size}`;
 
     let slug = state.slugs[ean];

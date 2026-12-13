@@ -1,3 +1,4 @@
+import { albumArtist } from "./title";
 // Brands. A store's Shopify `vendor` field is the brand, written each store's
 // own way ("COSRX", "Cosrx", "COSRX Inc."); they are folded into one key and
 // shown with the spelling below, else the spelling most stores use. A vendor
@@ -77,6 +78,20 @@ export function listingBrand(vendor: string, title: string, storeName: string): 
   const store = brandKey(storeName);
   if (v && brandKey(v) && brandKey(v) !== store && !/^(default|vendor|unknown|k-?beauty|korean)/i.test(v) && !NOT_A_BRAND.test(v)) return v;
   return brandFromTitle(title);
+}
+
+// Who a K-pop shop's vendor field names when it is not the artist: the label or distributor, or the shop itself
+// ("MUSIC PLAZA", "WITHMUU", "IMPORT"). The artist then comes from the title alone.
+const LABEL = /^(hybe|big\s*hit|bighit(?:\s*music|\s*entertainment)?|pledis|ador|belift|source\s*music|koz|sm(?:\s*entertainment)?|jyp(?:\s*entertainment)?|yg(?:\s*entertainment)?|starship|kakao|dreamus|genie|stone\s*music|cube|wm|woollim|rbw|fantagio|fnc(?:\s*entertainment)?|kq(?:\s*entertainment)?|wakeone|uncore|avex(?:\s*trax)?|nippon\s*colombia|warner|sony|universal|republic|interscope|columbia|import|ost|korea|pre-?order|various\s*artists?|.*entertainment|.*records|.*music)$/i;
+
+/** The artist of a K-pop shop's listing (Store.kpop): named at the start of the title, else the vendor when it is not a
+ *  label, a distributor or the shop. */
+export function albumBrand(vendor: string, title: string, storeName: string): string | null {
+  const a = albumArtist(title);
+  if (a) return a;
+  const v = vendor.trim();
+  if (!v || LABEL.test(v) || brandKey(v) === brandKey(storeName)) return null;
+  return v;
 }
 
 export const brandSlug = (key: string, name: string) => slugify(name) || key;

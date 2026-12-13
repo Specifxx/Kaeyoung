@@ -16,6 +16,7 @@ export const CAT_TINT: Record<CatKey, string> = {
   "lip-care": "tint-rose",
   makeup: "tint-peach",
   "body-hair": "tint-mint",
+  kpop: "tint-lavender",
   other: "tint-sky",
 };
 
@@ -131,6 +132,16 @@ const ICONS: Record<CatKey, React.ReactNode> = {
       <rect x="19" y="10" width="10" height="5" rx="1.5" fill={MINT} />
       <path d="M13 21q0-6 6-6h10q6 0 6 6v17q0 5-5 5H18q-5 0-5-5z" fill={WHITE} />
       <path d="M18 28q3-3 6 0t6 0" stroke={MINT} strokeWidth="2.2" />
+    </g>
+  ),
+  // a generic album: a square sleeve with a disc sliding out (no group's own artwork)
+  kpop: (
+    <g {...S}>
+      <circle cx="30" cy="22" r="13" fill={WHITE} />
+      <circle cx="30" cy="22" r="3" fill={LAV} />
+      <rect x="7" y="11" width="22" height="26" rx="2" fill={LAV} />
+      <path d="M12 31h12M12 27h8" stroke={WHITE} strokeWidth="2" />
+      <path d="M38 36l2 4 4 1-4 1-2 4-2-4-4-1 4-1z" fill={ROSE} />
     </g>
   ),
   // sparkle

@@ -1,5 +1,10 @@
 # Working in this repo
 
+**Pivoting to K-pop albums (owner, 2026-12-13; DECISIONS.md).** The `kpop` category ("K-pop albums", `/kpop`) is read from the
+K-pop shops (`kpop: true` in `src/content/stores.ts`) by the album rules (`readAlbumTitle` in `src/lib/title.ts`,
+`tests/kpop.test.ts`); the brand of an album is its artist (`albumBrand`). Barcode matching is unchanged. Until the December core
+update has rolled out, `KPOP_IN_GOOGLE` (`src/lib/index-tiers.ts`) keeps every K-pop page `noindex, follow` and out of the sitemap.
+
 KaeYoung (kaeyoung.com, tagline "Stay young.") compares popular skincare and beauty prices (best-sellers like CeraVe, The Ordinary and La Roche-Posay, plus the K-beauty that sells) across real beauty stores in the
 US, UK, Canada, Australia, New Zealand and Europe. A sister site of RiftCompare (`Specifxx/TCGEmpire`) and FigureCompare,
 built on FigureCompare's static engine, but carrying **no Compare branding** (owner, 2026-10-30). Read `README.md`, then

@@ -74,6 +74,7 @@ export type CatKey =
   | "lip-care"
   | "makeup"
   | "body-hair"
+  | "kpop"
   | "other";
 
 export interface Category {
@@ -97,13 +98,15 @@ export const CATEGORIES: Category[] = [
   { key: "lip-care", name: "Lip care", plural: "Korean lip care", about: "Lip balms, lip masks and lip oils." },
   { key: "makeup", name: "Makeup", plural: "Korean makeup", about: "Cushion compacts, tints, BB creams, primers and other Korean makeup." },
   { key: "body-hair", name: "Body & hair", plural: "Korean body and hair care", about: "Body washes, lotions, shampoos, hair treatments and hand creams." },
+  { key: "kpop", name: "K-pop albums", plural: "K-pop albums", about: "K-pop albums, repackages, light sticks and official merch, matched by the barcode on the box across real K-pop shops." },
   { key: "other", name: "More K-beauty", plural: "more Korean beauty", about: "Sets, tools and everything else K-beauty stores sell under one barcode." },
 ];
 
 /**
  * Basics first, for menus that list steps (owner, 2026-11-01: KaeYoung should not put men off). The cleanse,
  * moisturise, sunscreen core leads; toners sit mid-list; makeup and lip care last. CATEGORIES keeps routine order.
+ * K-pop albums lead every menu once they have products (owner, 2026-12-13: KaeYoung pivots to K-pop albums).
  */
-export const STEP_MENU_ORDER: CatKey[] = ["cleansers", "moisturisers", "sunscreen", "serums", "toners", "body-hair", "masks", "eye-care", "lip-care", "makeup", "other"];
+export const STEP_MENU_ORDER: CatKey[] = ["kpop", "cleansers", "moisturisers", "sunscreen", "serums", "toners", "body-hair", "masks", "eye-care", "lip-care", "makeup", "other"];
 
 export const CAT_BY_KEY = Object.fromEntries(CATEGORIES.map((c) => [c.key, c])) as Record<CatKey, Category>;

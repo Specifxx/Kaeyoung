@@ -12,7 +12,19 @@ import { SITE } from "@/site";
 import { hypeOf, isHot } from "./hype";
 import type { Product } from "./types";
 
+/**
+ * K-pop albums (owner, 2026-12-13: KaeYoung pivots to K-pop albums) stay out of Google until the December 2026 core
+ * update has finished rolling out: no new section of pages asks to be indexed mid-rollout. While this is false every
+ * K-pop product page, the /kpop hub and an artist page with only albums are `noindex, follow`, out of the sitemap and
+ * out of the prebuilt core (they render on first visit). Flip it once the rollout ends. DECISIONS.md, 2026-12-13.
+ */
+export const KPOP_IN_GOOGLE = false;
+
+/** A K-pop page held out of Google (KPOP_IN_GOOGLE). */
+export const kpopHeld = (f: Pick<Product, "cat">): boolean => f.cat === "kpop" && !KPOP_IN_GOOGLE;
+
 export function isIndexable(f: Product): boolean {
+  if (kpopHeld(f)) return false;
   const orderable = Object.values(f.offers).some((o) => o?.some((x) => x.st !== "out"));
   const compared = Object.values(f.offers).some((o) => (o?.length ?? 0) >= SITE.minStoresPerRegion);
   return orderable && compared;
