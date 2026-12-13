@@ -45,6 +45,8 @@ export function navGroups(counts: Record<CatKey, number>, topBrands: { slug: str
       links: [
         // Black Friday, then Cyber Monday, while the strip shows (lib/black-friday.ts saleStrip).
         ...saleLinks(),
+        // The K-pop comeback calendar (lib/comebacks.ts), once K-pop albums have products.
+        ...(counts.kpop > 0 ? [{ href: "/comebacks", label: "K-pop comebacks" }] : []),
         { href: "/popular", label: "Popular" },
         { href: "/compare-korean-skincare-prices", label: "Compare skincare prices" },
         { href: "/deals", label: "Deals today" },

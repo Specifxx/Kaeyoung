@@ -2349,3 +2349,13 @@ ads" rule now excludes pop-ups. /premium lists "No pop-up ads". Ad test reads (t
   Visitors from Reddit, Instagram and links still see them. Flip it once the rollout ends.
 - Still to do: fill barcodes for the new shops (`fill-barcodes.yml`), the comeback and pre-order calendar, and trimming the beauty
   catalogue to its top pages (culled URLs 301 to their category, the 2026-12-09 rule).
+
+## 2026-12-13: The K-pop comeback calendar (`/comebacks`)
+
+- The second half of the owner's 13 Dec pick ("albums + a comeback calendar"). `lib/comebacks.ts`: a K-pop product is a pre-order
+  when a shop's title says so, and its release date is the one shops print in their titles ("(PRE-ORDER 2026-12-15)", "Release
+  date: 2027.01.09"); the date most shops print wins, the later on a tie (a release only slips). A date is never guessed: a
+  pre-order with no printed date is listed under "date not announced". Stored as `pre` / `rel` on K-pop products only.
+- `/comebacks` lists dated releases from a week ago on, by month and day, then the undated pre-orders; linked from the `/kpop` hub
+  and the Save menu once K-pop has products. Held out of Google with the rest of K-pop (`KPOP_IN_GOOGLE`).
+- K-pop gets no `/guides/cheapest-kpop` beauty price guide (its copy is about beauty stores); the hub links the calendar instead.
