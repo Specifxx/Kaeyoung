@@ -2365,7 +2365,7 @@ ads" rule now excludes pop-ups. /premium lists "No pop-up ads". Ad test reads (t
 - 7-9 Dec Amazon Associates AU counted 651 clicks on scentcompare-22 with 0 items while our own `buy_click` events showed ~0 Amazon
   clicks: something read the tagged Amazon links straight out of the static HTML and `/rails/<region>` JSON. KaeYoung runs the same
   block, so both sites change together (Revenue and Affiliates SteerCo, 14 Dec, action A11).
-- An Amazon tile now points at `/api/out/amazon?r=<region>&a=<ASIN>|q=<name>&s=<sub-ID>`; the route builds the same tagged
+- An Amazon tile now points at `/api/go/amazon?r=<region>&a=<ASIN>|q=<name>&s=<sub-ID>`; the route builds the same tagged
   `/dp/` or `/s?k=` link with `lib/affiliate.ts` and 302s to it. A self-declared crawler or script, no User-Agent, or a script's TLS
   (no ALPN AND no Sec-Fetch-Mode) gets the same Amazon page untagged (`lib/bot-click.ts`, Rift Compare's rules). Owner,
   2026-11-22: zero false negatives, so a real person always keeps the tag; an old iPhone, a pasted link or no Accept-Language is a person.

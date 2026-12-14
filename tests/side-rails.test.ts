@@ -22,7 +22,7 @@ test("block: eBay tiles are live listings, tagged inline-ebay; Amazon tiles are 
     for (const t of rails.amazon?.tiles ?? []) {
       assert.equal(t.price, null, "never an Amazon price in the block (no API price, and none may be stored)");
       // Our own redirect adds the tag on the way out (SteerCo A11, 2026-12-14): no tag in the block's JSON or HTML.
-      assert.match(t.href, /^\/api\/out\/amazon\?r=[a-z]{2}&(a=[A-Z0-9]{10}|q=[^&]+)&s=ky-[a-z]+-inline-amazon-/, "a specific product: its ASIN or its exact name");
+      assert.match(t.href, /^\/api\/go\/amazon\?r=[a-z]{2}&(a=[A-Z0-9]{10}|q=[^&]+)&s=ky-[a-z]+-inline-amazon-/, "a specific product: its ASIN or its exact name");
       assert.doesNotMatch(t.href, /[?&](tag|ascsubtag)=/);
     }
   }

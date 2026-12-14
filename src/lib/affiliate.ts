@@ -160,7 +160,7 @@ export function amazonPricedUrl(found: { asin: string; u?: string }, region: Reg
 }
 
 /**
- * The ad block's Amazon tile link (SteerCo action A11, 2026-12-14): our own /api/out/amazon redirect, which adds the tag on the
+ * The ad block's Amazon tile link (SteerCo action A11, 2026-12-14): our own /api/go/amazon redirect, which adds the tag on the
  * way out (for a real person always; lib/bot-click.ts). Null when the region has no Amazon programme, like the tagged builders.
  */
 export function amazonOutUrl(region: RegionCode, sub: string, target: { asin?: string | null; query: string }): string | null {
@@ -169,10 +169,10 @@ export function amazonOutUrl(region: RegionCode, sub: string, target: { asin?: s
   if (target.asin && /^[A-Z0-9]{10}$/.test(target.asin)) p.set("a", target.asin);
   else p.set("q", target.query);
   p.set("s", sub);
-  return `/api/out/amazon?${p.toString()}`;
+  return `/api/go/amazon?${p.toString()}`;
 }
 
-/** The same Amazon page with our tag and sub-ID taken off: what a bot gets from /api/out/amazon. */
+/** The same Amazon page with our tag and sub-ID taken off: what a bot gets from /api/go/amazon. */
 export function untaggedAmazon(url: string): string {
   try {
     const u = new URL(url);

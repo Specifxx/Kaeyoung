@@ -2,14 +2,14 @@
 // a script's TLS goes untagged; the destination is only ever the region's own Amazon.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { GET } from "../src/app/api/out/amazon/route";
+import { GET } from "../src/app/api/go/amazon/route";
 import { looksLikeBot } from "../src/lib/bot-click";
 import { SITE } from "../src/site";
 
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6 Mobile/15E148 Safari/604.1";
 const sub = `${SITE.key}-au-inline-amazon-8809000000000`;
-const go = (qs: string, h: Record<string, string>) => GET(new Request(`https://example.com/api/out/amazon?${qs}`, { headers: h }));
+const go = (qs: string, h: Record<string, string>) => GET(new Request(`https://example.com/api/go/amazon?${qs}`, { headers: h }));
 
 test("people keep the tag: browsers, old iPhones with no Sec-Fetch headers, pasted links, no Accept-Language", () => {
   for (const h of <Record<string, string>[]>[
