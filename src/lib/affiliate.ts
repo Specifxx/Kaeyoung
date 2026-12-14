@@ -159,6 +159,31 @@ export function amazonPricedUrl(found: { asin: string; u?: string }, region: Reg
   return amazonVendedUrl(found.u, found.asin, region) ?? amazonItemUrl(found.asin, region, sub);
 }
 
+/**
+ * The ad block's Amazon tile link (SteerCo action A11, 2026-12-14): our own /api/go/amazon redirect, which adds the tag on the
+ * way out (for a real person always; lib/bot-click.ts). Null when the region has no Amazon programme, like the tagged builders.
+ */
+export function amazonOutUrl(region: RegionCode, sub: string, target: { asin?: string | null; query: string }): string | null {
+  if (!amazonTag(region) || !REGION_BY_CODE[region].amazonHost) return null;
+  const p = new URLSearchParams({ r: region.toLowerCase() });
+  if (target.asin && /^[A-Z0-9]{10}$/.test(target.asin)) p.set("a", target.asin);
+  else p.set("q", target.query);
+  p.set("s", sub);
+  return `/api/go/amazon?${p.toString()}`;
+}
+
+/** The same Amazon page with our tag and sub-ID taken off: what a bot gets from /api/go/amazon. */
+export function untaggedAmazon(url: string): string {
+  try {
+    const u = new URL(url);
+    u.searchParams.delete("tag");
+    u.searchParams.delete("ascsubtag");
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 export function amazonSearchUrl(query: string, region: RegionCode, sub: string): string | null {
   const tag = amazonTag(region);
   const h = REGION_BY_CODE[region].amazonHost;
