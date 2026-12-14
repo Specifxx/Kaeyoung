@@ -12,7 +12,7 @@
 //   • Never in the phone dock (an overlay: Associates rule 5), never in an email, never counted as a store.
 // Server-only: reads data/ through lib/data.ts.
 import { REGIONS, REGION_BY_CODE, type RegionCode } from "@/site";
-import { amazonItemUrl, amazonSearchUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, subId } from "./affiliate";
+import { amazonOutUrl, ebayAffiliateUrl, ebaySearchUrl, ebayShopHost, subId } from "./affiliate";
 import { readAsins } from "./amazon-asins";
 import { getEbay, popularIn } from "./data";
 import { money } from "./format";
@@ -82,7 +82,8 @@ export function railsFor(region: RegionCode): Rails {
     for (const f of [...ranked.filter((f) => !seen.has(f.ean)), ...ranked.filter((f) => seen.has(f.ean))]) {
       const sub = subId(region, "inline-amazon", f.ean);
       const asin = asins[f.ean]?.[0];
-      const href = (asin && amazonItemUrl(asin, region, sub)) || amazonSearchUrl(searchQuery(f), region, sub);
+      // Through our own redirect, which adds the tag on the way out (SteerCo A11, 2026-12-14): no tag in the HTML or JSON.
+      const href = amazonOutUrl(region, sub, { asin, query: searchQuery(f) });
       if (!href) continue;
       tiles.push({ id: f.ean, name: f.name, img: f.img!, price: null, href });
       if (tiles.length >= MAX_TILES) break;
