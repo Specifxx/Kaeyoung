@@ -32,6 +32,11 @@ module.exports = {
       moisturizer: "moisturisers", moisturizers: "moisturisers",
     };
     return [
+      // The Vercel project alias kaeyoung.vercel.app 308s to https://kaeyoung.com (2026-12-14, AEO research: Google listed mtgcompare.vercel.app beside
+      // mtgcompare.app). Only the project's own alias: deployment URLs keep serving for the deploy probes, and /api/* is left
+      // alone so a webhook or eBay POST is never sent through a redirect.
+      { source: "/", has: [{ type: "host", value: "kaeyoung.vercel.app" }], destination: "https://kaeyoung.com/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "kaeyoung.vercel.app" }], destination: "https://kaeyoung.com/:path", permanent: true },
       ...Object.entries(to).map(([slug, cat]) => ({ source: `/brands/${slug}`, destination: `/${cat}`, permanent: true })),
       // Brand, ingredient, skin-concern and category /page/<n> URLs that were pages once and are not now
       // (retired-hub-redirects.js, data/public/retired-hubs.json): a real 308 to their index at the edge, a handful of rules.
