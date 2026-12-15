@@ -26,8 +26,8 @@ export function Header({ groups, menus }: { groups: NavGroup[]; menus: HeaderMen
           <span className="hidden sm:contents">
             <ThemeToggle />
           </span>
-          {/* Sign in and Premium (owner, 2026-11-19: accounts on every site, visible on phones too). Premium from xl; phones get it in the menu. */}
-          <PremiumHeaderLink className="hidden xl:inline-flex" />
+          {/* Sign in and Premium (owner, 2026-11-19: accounts on every site, visible on phones too). Premium at every width (owner, 2026-12-15), the gold star alone below sm and at lg. */}
+          <PremiumHeaderLink word="hidden sm:inline lg:hidden xl:inline" />
           <AccountHeaderLink />
           {/* The cart list (components/cart, owner 2026-11-06), with its count: here from md, beside the search on phones. */}
         <CartHeaderLink className="hidden md:inline-flex" />
