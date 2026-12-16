@@ -59,16 +59,17 @@ export function CatHub({ cat, page }: { cat: CatKey; page: number }) {
       {brands.length > 1 && (
         <nav aria-label={`${c.name} by brand`} className="mb-5">
           <p className="eyebrow mb-2">Shop {c.name.toLowerCase()} by brand</p>
-          <ul className="flex flex-wrap gap-2">
+          {/* One sideways row on phones (design pass 2026-12-16): twelve brands wrapped to five rows above the products. */}
+          <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0">
             {brands.map(([slug, name, n]) => (
-              <li key={slug}>
-                <Link prefetch={false} href={`/brands/${slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 text-sm hover:border-soft">
+              <li key={slug} className="shrink-0">
+                <Link prefetch={false} href={`/brands/${slug}`} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-card px-3 py-1 text-sm hover:border-soft">
                   {name} <span className="text-xs text-soft">{n}</span>
                 </Link>
               </li>
             ))}
-            <li>
-              <Link prefetch={false} href="/brands" className="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-accent-deep">
+            <li className="shrink-0">
+              <Link prefetch={false} href="/brands" className="inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold text-accent-deep">
                 All brands →
               </Link>
             </li>
