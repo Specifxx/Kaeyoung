@@ -33,6 +33,7 @@ interface Data {
   size: string | null;
   ean: string;
   rows: Record<RegionCode, RowsData | null>;
+  alternatives?: Partial<Record<RegionCode, { slug: string; name: string; cents: number }>>;
   tiles?: Partial<Record<RegionCode, EbayTile | null>>;
   /** the share message per region (lib/share-texts.ts) */
   share?: Partial<Record<string, string>>;
@@ -142,23 +143,25 @@ export function QuickView() {
       <button type="button" aria-label="Close" tabIndex={-1} className="qv-backdrop absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onClick={close} />
       <div className="qv-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-line bg-card shadow-2xl sm:rounded-3xl">
         {/* RiftCompare's open layout (copied 2026-12-06, owner): the big photo on the left, the name, the boxed eBay ad tile and the
-            price rows on the right. Phones stack it: photo on top, then everything else. */}
+            price rows on the right. Phones keep the photo beside the title to leave room for prices. */}
         <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full text-soft hover:bg-subtle hover:text-ink">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 md:grid md:grid-cols-[13rem_1fr] md:gap-5">
-          <div className="md:sticky md:top-0 md:self-start">
-            <div className="mx-auto grid aspect-[3/4] w-40 place-items-center overflow-hidden rounded-2xl plate md:w-full">
+          <div className="float-left mr-3 md:float-none md:sticky md:top-0 md:mr-0 md:self-start">
+            <div className="mx-auto grid aspect-[3/4] w-[72px] place-items-center overflow-hidden rounded-2xl plate md:w-full">
               <ProductImage src={head.img} alt={head.name} label={head.brand || "K-beauty"} eager className="h-full w-full object-contain p-2" />
             </div>
           </div>
           <div className="min-w-0">
-            {head.brand && <p className="eyebrow truncate">{head.brand}</p>}
-            <h2 className="h-display mt-0.5 text-xl leading-snug">{short}</h2>
-            {data && data !== "loading" && data.size && <p className="mt-1 text-xs text-soft">{data.size}</p>}
-            {data && data !== "loading" && <ShareButton title={short} path={`/product/${head.slug}`} texts={data.share} className="mt-2" />}
+            <div className="flow-root min-h-[96px] pr-9">
+              {head.brand && <p className="eyebrow truncate">{head.brand}</p>}
+              <h2 className="h-display mt-0.5 break-words text-lg leading-snug sm:text-xl">{short}</h2>
+              {data && data !== "loading" && data.size && <p className="mt-1 text-xs text-soft">{data.size}</p>}
+              {data && data !== "loading" && <ShareButton title={short} path={`/product/${head.slug}`} texts={data.share} className="mt-2" />}
+            </div>
             {data && data !== "loading" && REGIONS.map((r) => {
               const t = data.tiles?.[r.code];
               return t ? (
@@ -173,10 +176,21 @@ export function QuickView() {
             ) : data ? (
               REGIONS.map((r) => {
                 const rows = data.rows[r.code];
+                const alt = data.alternatives?.[r.code];
                 return (
                   <div key={r.code} className={`rp rp-${r.code}`}>
                     {/* Owner, 2026-12-05: the paid rows are ordinary price rows at the top, the same size as the store rows. */}
                     {rows ? <PriceRows {...rows} /> : <p className="rounded-xl border border-line p-4 text-sm text-soft">No store {r.phrase} lists this product yet. The full page shows where it is sold.</p>}
+                    {alt && (
+                      <Link prefetch={false} href={`/product/${alt.slug}`} onClick={hide}
+                        className="mt-3 block rounded-xl border border-line bg-subtle p-3 text-sm hover:border-soft">
+                        <span className="block text-xs text-soft">Another variant available {r.phrase}</span>
+                        <span className="block font-semibold">{alt.name}</span>
+                        <span className="mt-1 block font-semibold underline underline-offset-2">
+                          Compare from {money(alt.cents, r.code)} before shipping →
+                        </span>
+                      </Link>
+                    )}
                   </div>
                 );
               })

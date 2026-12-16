@@ -3,7 +3,8 @@
 // from the CDN, never a function. Rows come from priceRows(), the same rows the
 // product page draws: eBay first, Amazon second, then the stores by price.
 import { REGIONS } from "@/site";
-import { getEbay, getProduct, getProducts, regionsOf } from "@/lib/data";
+import { availableVariant } from "@/lib/shop-suggestions";
+import { variantsOf, bestIn, getEbay, getProduct, getProducts, regionsOf } from "@/lib/data";
 import { priceRows } from "@/components/PriceTable";
 import { ebayAffiliateUrl, subId } from "@/lib/affiliate";
 import { prebuiltProducts } from "@/lib/index-tiers";
@@ -30,5 +31,10 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
     return [r.code, sold.has(r.code) && pick?.img ? { u: ebayAffiliateUrl(pick.u, subId(r.code, "quickview_tile", f.ean)), p: pick.p, sh: pick.sh ?? 0, t: pick.t, img: pick.img } : null];
   }));
   // The share messages per region (lib/share-texts.ts), written here at build like the rest.
-  return Response.json({ slug: f.slug, size: f.size, ean: f.ean, rows, tiles, share: shareTexts(f) });
+  const variants = variantsOf(f);
+  const alternatives = Object.fromEntries(REGIONS.flatMap(({ code }) => {
+    const alt = availableVariant(f, variants, item => bestIn(item, code)?.offer.p);
+    return alt ? [[code, alt]] : [];
+  }));
+  return Response.json({ slug: f.slug, alternatives, size: f.size, ean: f.ean, rows, tiles, share: shareTexts(f) });
 }

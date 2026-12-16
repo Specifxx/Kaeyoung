@@ -1,3 +1,5 @@
+import { shopSuggestions } from "@/lib/shop-suggestions";
+import { HOME_DEMAND } from "@/lib/home-demand";
 import { InlineAds } from "@/components/InlineAds";
 import { WatchPrice } from "@/components/premium/WatchPrice";
 import type { Metadata } from "next";
@@ -85,9 +87,10 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const variants = variantsOf(f).sort((a, b) => variantLabel(a).localeCompare(variantLabel(b), undefined, { numeric: true }));
   const labels = variantLabels([f, ...variants]);
   const ko = brandKo(f.brand);
-  const siblings = (sameBrand.length >= 4 ? sameBrand : productsOfCat(f.cat).filter((x) => x.ean !== f.ean))
-    .sort((a, b) => storeCount(b) - storeCount(a))
-    .slice(0, 8);
+  const siblings = shopSuggestions(
+    sameBrand.length >= 4 ? sameBrand : productsOfCat(f.cat).filter((x) => x.ean !== f.ean),
+    regions, productIndexed, familyKey, HOME_DEMAND.clicks ?? {},
+  );
 
   // Similar products beside the price table (2026-11-10): the same step, other product
   // families (sizes and shades have their own chips), sharing a skin need when one is
