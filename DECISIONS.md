@@ -2372,3 +2372,13 @@ ads" rule now excludes pop-ups. /premium lists "No pop-up ads". Ad test reads (t
 - It is the site's one new function, on purpose: only an Amazon tile press reaches it (a handful a day), it reads no data file,
   sits under `/api/` (robots.txt already disallows it), is never cached (`private, no-store`), and only ever redirects to the
   region's own Amazon with one of our own sub-IDs. The price table's Amazon row and the phone dock are unchanged.
+
+## 2026-12-16: the takeover pop-up, eBay only
+
+Owner, 16 Dec: "apply the optimal recommendation to all our other sites too", "deploy these urgently. All sites should have popups",
+"Depending on what they have access to" (this site: eBay; never Amazon in a pop-up), "Turn them on - the core update is not
+important". An explicit override of the 2026-10-30 "no pop-ups, no interstitials" line. The shared kit (`lib/takeover-kit.ts`,
+`components/TakeoverKit.tsx`, the same files on every site; DexCompare's 11-16 Dec "h3" rules: every page, 5 s close lock, once
+more 45 s after a close, at most 12 a visit, never while typing, never Premium) through `components/SiteTakeover.tsx`, 16 Dec to
+16 Jan 2027: the rails' live eBay tiles for the region (static /rails/<region>), tagged `<site>-<region>-takeover-ebay-<ean>`.
+Event `takeover` {k, v: "ebay:<device>:k1…"}. Off: `SITE_TAKEOVER_ON = false`.

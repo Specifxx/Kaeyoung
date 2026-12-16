@@ -20,6 +20,7 @@ import { RailDock } from "@/components/InlineAds";
 import { PhoneTopAd } from "@/components/PhoneTopAd";
 import { SideRails } from "@/components/SideRails";
 import { DealsPopup } from "@/components/DealsPopup";
+import { SiteTakeover } from "@/components/SiteTakeover";
 import { RateCard } from "@/components/site-reviews/RateCard";
 import { headerMenus, navGroups, quickLinks } from "@/lib/nav";
 import { menuFacts } from "@/lib/menu-facts";
@@ -105,6 +106,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RateCard />
         {/* Black Friday and after: real Amazon and eBay products in a corner card, once a visit (owner, 2026-11-28). */}
         <DealsPopup />
+        {/* The takeover pop-up (owner, 2026-12-16): eBay only, browser only, never Premium (SiteTakeover.tsx, lib/takeover-kit.ts). */}
+        <SiteTakeover />
         {/* Phones: the eBay tiles in the phone dock, after a scroll, never on a product page. */}
         <RailDock />
         <Analytics />
