@@ -1,8 +1,18 @@
 {
- "updatedAt": "2026-12-16T18:21:08.226Z",
+ "updatedAt": "2026-12-17T14:13:16.135Z",
  "stores": {
   "stylevana": {
    "live": [
+    {
+     "id": "aw-4210501",
+     "code": "SVHSS",
+     "title": "K-Beauty First - Holiday Season Sale",
+     "terms": "Members: Use code for EXTRA 18% on $99+. 15% on $59+",
+     "start": "2026-12-16T10:31:00.000Z",
+     "end": "2026-12-25T15:59:00.000Z",
+     "regions": "all",
+     "seen": "2026-12-17"
+    },
     {
      "id": "aw-4200282",
      "code": "AFFDEC26",
