@@ -7,6 +7,7 @@
 import { useRegion } from "./RegionPicker";
 import { NoPopupsForPremium } from "./premium/NoPopupsForPremium";
 import { TakeoverKit, type KitConfig, type KitTile } from "./TakeoverKit";
+import { trackPremium } from "@/lib/premium-member";
 import { CORE_QUIET } from "@/lib/core-quiet";
 import { ebaySearchUrl, subId } from "@/lib/affiliate";
 import type { Rails } from "@/lib/side-rails";
@@ -42,6 +43,8 @@ function Takeover() {
     siteName: SITE.name,
     what: "skincare and beauty",
     allHref: () => ebaySearchUrl("Korean skincare", region, subId(region, "takeover-ebay", "all")) ?? "https://www.ebay.com/",
+    // One RiftCompare Premium covers every site of the network (owner, 2026-12-17; lib/popup-upsell.ts).
+    premium: { href: "/premium", onClick: () => trackPremium("premium_cta", { surface: "popup-upsell" }) },
   };
   return <TakeoverKit cfg={cfg} load={() => load(region).then(takeoverTiles)} />;
 }
