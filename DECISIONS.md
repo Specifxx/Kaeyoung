@@ -2392,3 +2392,10 @@ checkout would refuse never gets a checkout button: their plan reads "Your curre
 (an in-place Stripe update through the same route, never a second subscription), anything else opens billing. A pass holder,
 whom checkout accepts, keeps the ordinary buttons and the price-rise note; nobody already paying sees that note. Passes a member
 cannot buy show as prices only. `tests/premium-member-plans.test.ts`; RiftCompare DECISIONS.md, 2026-12-17.
+
+## 2026-12-18: Ad placement impressions (boxes and cases programme, W1)
+
+No placement here sent an impression, so no click rate per placement could be worked out. `lib/ad-seen.ts` (the same file in every
+repo of the programme) watches every element with `data-ad` or `data-place` and sends ONE `ad_seen` {k: placement, w: 5} per page
+view when it is half in view, from 1 page view in 5 (Vercel bills per event; a reader multiplies by w). `AdSeenTracker` in the
+layout starts it on each page view. Hidden placements never count. Rift Compare's placement table reads it beside buy_click.
