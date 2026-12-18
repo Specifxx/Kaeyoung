@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "site": "kaeyoung.com",
+ "at": "2026-12-18T13:26:47.925Z",
+ "overall": "warn",
+ "checks": [
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "HTTP 200"
+  },
+  {
+   "name": "Search index",
+   "status": "ok",
+   "detail": "6466 products live"
+  },
+  {
+   "name": "Old URLs redirect",
+   "status": "ok",
+   "detail": "6 of 6 old URLs redirect, none is a 404"
+  },
+  {
+   "name": "Daily price import",
+   "status": "ok",
+   "detail": "23.8h old"
+  },
+  {
+   "name": "Store imports",
+   "status": "warn",
+   "detail": "esmea: prices in USD, region needs CAD"
+  },
+  {
+   "name": "Catalogue",
+   "status": "ok",
+   "detail": "6472 products"
+  },
+  {
+   "name": "Data size",
+   "status": "ok",
+   "detail": "9.2 MB"
+  },
+  {
+   "name": "Ratings and reviews",
+   "status": "ok",
+   "detail": "0 products rated"
+  },
+  {
+   "name": "Delivery quotes",
+   "status": "ok",
+   "detail": "135 of 174 stores quoted"
+  },
+  {
+   "name": "Discount codes",
+   "status": "ok",
+   "detail": "10 live codes and deals, 23.2h old"
+  },
+  {
+   "name": "Hype lists",
+   "status": "ok",
+   "detail": "107 stores' best-seller lists in use, 16 live seeds"
+  },
+  {
+   "name": "Store deals",
+   "status": "ok",
+   "detail": "off on purpose since 2026-12-10 (promos.yml disabled): no deal notes shown"
+  },
+  {
+   "name": "Partner feeds",
+   "status": "ok",
+   "detail": "stylevana 1684/44184 prices kept"
+  },
+  {
+   "name": "InRewards links",
+   "status": "ok",
+   "detail": "10316 links, 203 made last run, 0 waiting"
+  },
+  {
+   "name": "Amazon ASINs",
+   "status": "ok",
+   "detail": "US 2820 ASINs (793 waiting); UK 2280 ASINs (0 waiting); CA 1941 ASINs (0 waiting); EU waiting for Amazon API access; AU 3104 ASINs (0 waiting)"
+  },
+  {
+   "name": "eBay listings",
+   "status": "ok",
+   "detail": "2500/2500 calls on 2026-12-17"
+  }
+ ]
+}
