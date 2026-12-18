@@ -29,6 +29,7 @@ import { catCounts, getBrands, getMeta } from "@/lib/data";
 import { niceDate } from "@/lib/format";
 import { BottomNav } from "@/components/BottomNav";
 import { BOTTOM_NAV } from "@/lib/bottom-nav";
+import { AdSeenTracker } from "@/components/AdSeenTracker";
 
 
 // Fonts (2026-11-18, "Speed up sites on mobile"): the latin files of the same variable fonts, bundled through next/font
@@ -111,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Phones: the eBay tiles in the phone dock, after a scroll, never on a product page. */}
         <RailDock />
         <Analytics />
+        <AdSeenTracker />
         <ShareArrival />
         {/* Scroll reveals: shows what is on screen, then lets the rest ease in as it scrolls into view. */}
         <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
