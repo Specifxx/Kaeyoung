@@ -1,3 +1,11 @@
+# PAUSED (owner, 2026-12-18)
+
+KaeYoung is paused to cut Vercel spend to US$5-6 a day (owner picked "Pause KaeYoung + riftboundstocks"): it earned A$1.43 in four
+weeks against ~US$0.46 a day of Vercel. Its Vercel project is paused (not deleted), the domain stays registered, and every scheduled
+workflow here is disabled except ci.yml (not deleted). Nothing in `data/` or this repo was removed. TCGEmpire's HQ, eBay quota and
+live health no longer read it. Do no work here unless the owner unpauses it; to unpause: resume the Vercel project, enable the
+workflows (`gh api -X PUT repos/Specifxx/kaeyoung/actions/workflows/<id>/enable`), and put the rows back in TCGEmpire.
+
 # Working in this repo
 
 **Pivoting to K-pop albums (owner, 2026-12-13; DECISIONS.md).** The `kpop` category ("K-pop albums", `/kpop`) is read from the
