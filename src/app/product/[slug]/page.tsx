@@ -238,6 +238,21 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </div>
           )}
 
+          {/* One quotable sentence per region for answer engines (AEO review, 2026-12-18): the cheapest STORE (never eBay or
+              Amazon), its item price, the day of our last check and how many stores we compared. Each region's is in the HTML; CSS shows one. */}
+          {REGIONS.map((r) => {
+            const priced = bestIn(f, r.code);
+            const totalBest = bestTotalIn(f, r.code);
+            const b = priced && totalBest ? { ...priced, offer: totalBest } : priced;
+            if (!b) return null;
+            return (
+              <p key={r.code} data-answer="" className={`rp rp-${r.code} mt-3 text-sm text-soft`}>
+                Cheapest in-stock store price for {f.name} {r.phrase}{meta ? ` (checked ${niceDate(meta.updatedAt)})` : ""}:{" "}
+                <strong className="text-ink">{money(b.offer.p, r.code)}</strong> at {storeName(b.offer.s)}, {b.stores} store{b.stores === 1 ? "" : "s"} compared.
+              </p>
+            );
+          })}
+
           {regions.length > 1 && (
             <div className="mt-5">
               <p className="eyebrow mb-1.5">Prices in</p>
