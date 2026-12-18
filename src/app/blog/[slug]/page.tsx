@@ -11,6 +11,7 @@ import { storeUrl } from "@/lib/affiliate";
 import { PageHead } from "@/components/Section";
 import { PriceList } from "@/components/PriceList";
 import { CatIcon } from "@/components/Art";
+import { postPhotos } from "@/lib/blog-photos";
 import type { Product } from "@/lib/types";
 import { Crumbs } from "@/lib/seo";
 
@@ -20,12 +21,13 @@ export const generateStaticParams = () => LIVE_POSTS.map((p) => ({ slug: p.slug 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = POST_BY_SLUG[params.slug];
   if (!p) return {};
+  const photo = postPhotos(p)[0];
   return {
     title: p.title,
     description: p.description,
     alternates: { canonical: `/blog/${p.slug}` },
-    openGraph: { type: "article", title: p.title, description: p.description, publishedTime: p.date, modifiedTime: p.updated, ...(p.image ? { images: [{ url: p.image.src, width: 1200, height: 630, alt: p.image.alt }] } : {}) },
-    ...(p.image ? { twitter: { card: "summary_large_image", images: [p.image.src] } } : {}),
+    openGraph: { type: "article", title: p.title, description: p.description, publishedTime: p.date, modifiedTime: p.updated, ...(photo ? { images: [{ url: photo.src, alt: photo.alt }] } : {}) },
+    ...(photo ? { twitter: { card: "summary_large_image", images: [photo.src] } } : {}),
   };
 }
 
@@ -45,11 +47,13 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         sub={<p>{p.description}</p>}
         art={<CatIcon cat={p.art} size={150} />}
       />
-      {p.image ? (
-        // The post's own thumbnail, a static file in public/blog: no optimiser, no function.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.image.src} alt={p.image.alt} width={1200} height={630} className="mb-8 aspect-[1200/630] w-full rounded-2xl border border-line object-cover" />
-      ) : null}
+      {/* Real product photos (owner, 2026-12-18; lib/blog-photos.ts): the post's picture, never a drawing. */}
+      <div className="mb-8 flex aspect-[1200/630] w-full items-center justify-center gap-3 rounded-2xl border border-line bg-white p-4">
+        {postPhotos(p).map((ph, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={ph.src} src={ph.src} alt={ph.alt} loading={i ? "lazy" : "eager"} decoding="async" className="h-full min-w-0 flex-1 object-contain" />
+        ))}
+      </div>
       <div className="article-body">{Body ? <Body asOf={asOf} /> : sections ? <Advice post={p} sections={sections} /> : null}</div>
       <aside className="mt-12 space-y-3 rounded-2xl bg-subtle p-5 text-sm text-soft">
         <h2 className="font-semibold text-ink">How this post was made</h2>

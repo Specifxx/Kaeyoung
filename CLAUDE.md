@@ -141,6 +141,14 @@ committing.
 the day's prices at build, so every number is a real store price. A post answers one question the data answers; it
 never repeats a step hub or a price guide.
 
+## Blog thumbnails: a real product photo, always (owner, 2026-12-18)
+
+"Make sure all the guides we output have an image thumbnail of an actual product or card or item ... a requirement for any guide
+or blog we write in the future." Every post's card on /blog, header picture and link preview are the stores' own photos of real
+products from today's data (`postPhotos`, `src/lib/blog-photos.ts`: its picks, then brands its title names, then its category's
+most-stocked). Never a drawn text-only cover, the category drawing, a generic illustration or AI art as a post's picture.
+`tests/blog-photos.test.ts`.
+
 ## The site watches itself
 
 `ops-monitor.yml` runs `scripts/ops-monitor.ts` every three hours; a failing check fails the run and GitHub emails
