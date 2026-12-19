@@ -13,7 +13,8 @@ import { ebaySearchUrl, subId } from "@/lib/affiliate";
 import type { Rails } from "@/lib/side-rails";
 import { SITE } from "@/site";
 
-export const SITE_TAKEOVER_ON = true;
+// Off since 19 Dec 2026 (owner: "Tone it down"; the pop-up retention read found weak tile clicks here). Kit k3.
+export const SITE_TAKEOVER_ON = false;
 
 const loaded = new Map<string, Promise<Rails | null>>();
 function load(region: string): Promise<Rails | null> {
