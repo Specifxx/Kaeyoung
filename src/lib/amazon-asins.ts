@@ -54,10 +54,11 @@ export function searchWords(p: { brand?: string; name: string; size?: string | n
  * (ten ASINs each). AMAZON_SEARCH_BUDGET / AMAZON_BUILD_CALLS can only lower these.
  * 2026-11-26 (owner): the US search goes from 600 to 200 a day (it used about 20); the network keeps the room for Amazon's
  * revenue-based limit after about 8 Dec.
+ * 2026-12-29 (owner, 2026-12-29: each site's share of the network's Amazon calls is its share of buy clicks): 25 a day in the US, 8 elsewhere.
  */
 export const AMAZON_BUDGET = {
-  search: { US: 200, other: 300 },
-  build: { US: 100, other: 60 },
+  search: { US: 10, other: 3 },
+  build: { US: 15, other: 5 },
 } as const;
 
 export function amazonBudget(kind: keyof typeof AMAZON_BUDGET, code: RegionCode, env: Record<string, string | undefined> = process.env): number {
