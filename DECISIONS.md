@@ -2399,3 +2399,11 @@ No placement here sent an impression, so no click rate per placement could be wo
 repo of the programme) watches every element with `data-ad` or `data-place` and sends ONE `ad_seen` {k: placement, w: 5} per page
 view when it is half in view, from 1 page view in 5 (Vercel bills per event; a reader multiplies by w). `AdSeenTracker` in the
 layout starts it on each page view. Hidden placements never count. Rift Compare's placement table reads it beside buy_click.
+
+## 2026-12-29 · Amazon's API is shared out by buy clicks (owner)
+
+Bill: "We should give the API based on the ratio of buy clicks a site gets." Every site shares one Amazon allowance per country, and
+since about 8 December Amazon sizes it by what the API's links sell. The 28 days to 28 December set each site's share of about 3,300
+US calls and 1,000 calls in each other country (searches in one import plus price calls in one build). Here: US 10 searches and 15 price calls, 3 and 5 elsewhere (was 200/100 and 300/60). The site is paused; this holds if it comes back.
+The numbers are ceilings: an environment variable can only lower them, and prices, matching and links work as before. This replaces the
+splits of 2026-11-19 and later. To change it, take fresh buy-click totals for all sites and change every site together.
